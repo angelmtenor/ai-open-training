@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Microservices that talk to each other · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html" aria-current=page><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="11-microservices">
+<h1 id="11--microservices-that-talk-to-each-other">11 — Microservices that talk to each other</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 2</span><span class="pill">~3 h</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Making systems secure and reliable">2.4</span></div>
+<blockquote>
+<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
+walkthrough and reference code are in progress.</p>
+<p><strong>Goal:</strong> split CRM Copilot into small services that call each other reliably: crm-api, prediction, llm-gateway and rag.</p>
+<p><strong>Level 2 (Services and architecture) · Rung 2 (local microservices) · ~3 h · Skills Map 2.3, 2.4</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Separate services can be deployed, scaled and owned independently, but every network call can now be slow or fail. Building the habits for that (contracts, timeouts, retries, graceful degradation) is what makes a distributed system dependable.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li>Service contracts: shared Pydantic models vs OpenAPI-generated clients</li>
+<li>HTTP clients with <code>httpx</code>: timeouts, retries with back-off, connection reuse</li>
+<li>Failure handling: fallbacks (the rule-based score when prediction is down), circuit-breaker idea</li>
+<li>The LLM gateway pattern: one service owns provider keys, routing, budgets and logging</li>
+<li>Correlation IDs across services</li>
+<li>Running several services locally with one command (<code>make run-all</code>)</li>
+</ul>
+<h2 id="lab-plan">Lab plan</h2>
+<ol>
+<li><code>prediction</code> service serving the module 04 model</li>
+<li><code>llm-gateway</code> service: the Messages API (<code>/v1/messages</code>) over Claude or Ollama, with a token budget, as decided in module 09</li>
+<li><code>rag</code> service: <code>/ask</code> over a scenario index</li>
+<li><code>crm-api</code> calls prediction and the LLM gateway for <code>/customers/{id}/insight</code></li>
+<li>Kill a service while the others run and observe the fallback; add correlation IDs to logs</li>
+</ol>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li>Contract test that fails when prediction changes its response</li>
+<li>A cache in crm-api for repeated insights</li>
+<li>Rate-limit the LLM gateway per client</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="11-microservices:0"> All services start with one command and pass their tests</label></li>
+<li class="task"><label><input type="checkbox" data-key="11-microservices:1"> Stopping prediction degrades the insight instead of failing it</label></li>
+<li class="task"><label><input type="checkbox" data-key="11-microservices:2"> No service except the gateway holds an LLM API key</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://www.python-httpx.org/">HTTPX</a></li>
+<li><a href="https://microservices.io/patterns/">Microservices patterns</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="10-first-microservice.html">← 10 Your first microservice</a><a class="next" href="12-docker-compose-app.html">12 A full app with Docker Compose →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

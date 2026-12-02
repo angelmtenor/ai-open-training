@@ -1,0 +1,29 @@
+# macOS dev environment for AI Open Training.
+# Usage:  brew bundle --file=modules/00-environment/macos/Brewfile
+#
+# Docker on macOS needs a Linux VM. This file installs Colima (free, open source) + the docker CLI.
+# Prefer Docker Desktop or OrbStack? Comment out the "Docker via Colima" lines and install that instead.
+
+# Core tools
+brew "git"
+brew "make"          # GNU make 4.x as `gmake`; Apple's /usr/bin/make (3.81) also works for this course
+brew "curl"
+brew "jq"
+brew "uv"
+brew "nvm"           # then: nvm install --lts (see module 00 README)
+brew "gh"
+
+# Docker via Colima
+brew "colima"
+brew "docker"
+brew "docker-compose"
+brew "docker-buildx"
+
+# Optional: local LLMs and Kubernetes (later modules)
+brew "ollama"
+brew "kubectl"
+brew "k3d"
+
+# Apps
+cask "visual-studio-code"
+cask "claude-code"

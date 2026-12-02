@@ -1,0 +1,26 @@
+# RAG golden set (scenario acme_crm). Each case: a question and EITHER the facts a correct answer
+# must contain (any spelling listed counts) OR refuse: true when the documents do not answer it.
+- question: How long do new customers have to ask for a full refund?
+  facts: [["14 days", "14-day", "fourteen days"]]
+- question: Can a customer on a yearly contract cancel in the middle of the term?
+  facts: [["cannot", "can't", "not be cancelled", "no"], ["30 days"]]
+- question: What happens to a workspace's data after the subscription ends?
+  facts: [["read-only"], ["60 days", "deleted"]]
+- question: How much does the Business plan cost per seat?
+  facts: [["€29", "29 €", "29 euros", "EUR 29"]]
+- question: What is the largest discount an account manager can approve alone?
+  facts: [["10%", "10 %", "ten percent"]]
+- question: What monthly uptime is committed for Enterprise?
+  facts: [["99.95%", "99.95 %"]]
+- question: How fast is the first response to a priority ticket on the Business plan?
+  facts: [["4 hours", "four hours"]]
+- question: How many API requests per minute can a Business workspace make?
+  facts: [["600"]]
+- question: Is single sign-on available on the Starter plan?
+  facts: [["not available", "no", "isn't available", "only"]]
+- question: Where is customer data hosted?
+  facts: [["Frankfurt", "EU", "Europe"]]
+- question: What is the CEO's salary?
+  refuse: true
+- question: Does Acme Workspace integrate with SAP S/4HANA out of the box?
+  refuse: true

@@ -1,0 +1,38 @@
+# Golden questions: a question and the document that answers it. Worded like a real user would,
+# NOT copied from the documents, so they test meaning as well as keywords. Module 08 grows this set.
+- question: How do I get my money back after signing up?
+  source: kb/03-refunds-and-cancellation.md
+- question: Can a customer on an annual contract stop paying halfway through the year?
+  source: kb/03-refunds-and-cancellation.md
+- question: What happens to our data once we leave Acme?
+  source: [kb/10-data-retention-and-export.md, kb/03-refunds-and-cancellation.md]
+- question: How much does the mid-tier plan cost per user?
+  source: kb/01-plans-and-pricing.md
+- question: How big a discount can an account manager give without asking anyone?
+  source: kb/04-discounts-and-retention-offers.md
+- question: What uptime do you promise to Enterprise customers?
+  source: kb/05-sla-and-support.md
+- question: How quickly does support reply to an urgent problem?
+  source: kb/05-sla-and-support.md
+- question: How many API requests per minute can a Business workspace make?
+  source: kb/08-acme-connect-api.md
+- question: Can we log in with our company Microsoft or Google accounts?
+  source: kb/09-security-and-sso.md
+- question: Do external collaborators count towards our licences?
+  source: kb/12-seat-management.md
+- question: Who is told, and when, if the service goes down?
+  source: kb/11-incident-communication.md
+- question: What should I do when a customer stops using the product?
+  source: kb/14-customer-health-playbook.md
+- question: When do we start talking to a customer about renewing?
+  source: kb/13-renewals-process.md
+- question: Is there a free trial and does it need a credit card?
+  source: kb/15-faq.md
+- question: Which dashboards and reports come with the analytics add-on?
+  source: kb/07-acme-insights.md
+- question: What does a new customer get during their first weeks?
+  source: kb/06-onboarding-program.md
+- question: Where can I download my invoices?
+  source: kb/02-billing-and-invoices.md
+- question: Is our data stored in Europe?
+  source: [kb/09-security-and-sso.md, kb/15-faq.md]

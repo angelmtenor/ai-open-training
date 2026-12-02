@@ -1,0 +1,49 @@
+[project]
+name = "crm-evals"
+version = "0.1.0"
+description = "Module 08 lab: evaluate the CRM Copilot's summaries, RAG answers and agent, with a quality gate."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "crm-llm",     # module 05: summaries
+    "crm-rag",     # module 06: RAG answers
+    "crm-agent",   # module 07: the agent
+    "pyyaml>=6.0",
+]
+
+[tool.uv.sources]
+crm-llm = { path = "../../05-llm-scripts/lab", editable = true }
+crm-rag = { path = "../../06-rag-scripts/lab", editable = true }
+crm-agent = { path = "../../07-agents-mcp-scripts/lab", editable = true }
+
+[project.scripts]
+crm-evals = "crm_evals.cli:main"
+
+[dependency-groups]
+dev = ["pyrefly>=0.53", "pytest>=8.3", "pytest-cov>=6.1", "ruff>=0.16", "types-pyyaml>=6.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q", "--cov=crm_evals", "--cov-report=term-missing", "--cov-fail-under=80"]

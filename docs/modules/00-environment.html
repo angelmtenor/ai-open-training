@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>00 Your development environment · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Foundations</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html" aria-current=page><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="00-environment">
+<h1 id="00--your-development-environment">00 — Your development environment</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 0</span><span class="pill">Rung —</span><span class="pill">~2 h</span><span class="chip" title="Scaling and operating in production">2.5</span><span class="chip" title="Coding agent foundations">3.5</span></div>
+<blockquote>
+<p><strong>Goal:</strong> a Linux development environment with VS Code, uv, Docker and a coding agent, checked by
+one script.</p>
+<p><strong>Level 0 · Rung — · ~2 h · Skills Map 2.5, 3.5</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Almost every AI system runs in production on Linux, in containers. If you develop on the same
+kind of system, "it works on my machine" stops being a problem, because your machine and the
+server behave the same way. This module gets you that environment once. Every later module
+assumes it.</p>
+<p>You need four things:</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>What it is for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ubuntu 26.04</strong></td>
+<td>The operating system the labs run on: in WSL, a VM, natively, or replaced by macOS</td>
+</tr>
+<tr>
+<td><strong>VS Code</strong></td>
+<td>The editor. It runs on your computer and connects to the Linux environment</td>
+</tr>
+<tr>
+<td><strong>uv + Docker</strong></td>
+<td>uv manages Python and its packages. Docker runs services in containers (from module 10)</td>
+</tr>
+<tr>
+<td><strong>Claude Code</strong></td>
+<td>A coding agent in the terminal. Module 02 teaches you to work with it</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pick-your-path">Pick your path</h2>
+<table>
+<thead>
+<tr>
+<th>You have…</th>
+<th>Do this</th>
+<th>Then</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Windows 10/11</strong></td>
+<td><a href="#path-a--windows-with-wsl-recommended-on-windows">Path A — WSL</a></td>
+<td><a href="#common-steps-all-linux-paths">Common steps</a></td>
+</tr>
+<tr>
+<td><strong>A Linux PC with Ubuntu</strong></td>
+<td>Nothing extra</td>
+<td><a href="#common-steps-all-linux-paths">Common steps</a></td>
+</tr>
+<tr>
+<td><strong>A VM</strong> (cloud, on-prem, or local with Multipass)</td>
+<td><a href="#path-b--a-virtual-machine">Path B — VM</a></td>
+<td><a href="#common-steps-all-linux-paths">Common steps</a></td>
+</tr>
+<tr>
+<td><strong>A Mac</strong></td>
+<td><a href="#path-c--macos">Path C — macOS</a></td>
+<td><a href="#verify">Verify</a></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Recommended base:</strong> Ubuntu 26.04 LTS. Ubuntu 24.04 also works, as do most Debian-based systems
+with small changes.</p>
+<p><strong>Hardware:</strong> 8 GB of RAM is enough for levels 0–1, which use only scripts. For Docker Compose and
+Kubernetes (levels 2–3), 16 GB is recommended. Keep at least 30 GB of disk free.</p>
+<h3 id="first-install-vs-code-on-your-computer">First: install VS Code on your computer</h3>
+<p>Install <a href="https://code.visualstudio.com/download">VS Code</a> on the machine in front of you, which
+is your Windows or macOS computer, not the WSL environment or the VM. Then add the extension
+that connects it to Linux:</p>
+<ul>
+<li>WSL → <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl">WSL extension</a></li>
+<li>VM → <a href="https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-ssh">Remote - SSH extension</a></li>
+</ul>
+<p>Also install the <strong>Python</strong> and <strong>Ruff</strong> extensions. VS Code installs them inside Linux when you
+first connect.</p>
+<hr />
+<h2 id="path-a--windows-with-wsl-recommended-on-windows">Path A — Windows with WSL (recommended on Windows)</h2>
+<p>WSL (Windows Subsystem for Linux) runs a real Ubuntu next to Windows. Enabling it needs
+administrator rights once.</p>
+<ol>
+<li>Open <strong>PowerShell as Administrator</strong> and list the available distributions:</li>
+</ol>
+<p><code>powershell
+   wsl --list --online</code></p>
+<ol start="2">
+<li>Install Ubuntu 26.04. Use the exact name from the list, for example <code>Ubuntu-26.04</code>:</li>
+</ol>
+<p><code>powershell
+   wsl --install -d Ubuntu-26.04</code></p>
+<p>Restart if asked. Ubuntu then opens and asks for a <strong>Linux username and password</strong>. These are
+   separate from your Windows account, and <code>sudo</code> will ask for this password.</p>
+<ol start="3">
+<li>
+<p><em>(Recommended)</em> Limit how much memory WSL can use. Copy
+   <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/00-environment/windows/wslconfig.example">windows/wslconfig.example</a> to <code>C:\Users\&lt;you&gt;\.wslconfig</code>, adjust
+   the values, and run <code>wsl --shutdown</code> in PowerShell.</p>
+</li>
+<li>
+<p>Open VS Code, press <code>F1</code> and choose <strong>WSL: Connect to WSL</strong>. From now on, use VS Code's
+   terminal (<code>Ctrl+`</code>): it is a Linux terminal.</p>
+</li>
+</ol>
+<blockquote>
+<p>⚠️ <strong>Keep your code in Linux.</strong> Clone repositories under your Linux home (<code>~/</code>), not under
+<code>/mnt/c/...</code>. Files on the Windows disk are 5–10× slower for git, Python and Docker.</p>
+</blockquote>
+<p><strong>Docker on WSL.</strong> Install <strong>Docker Engine inside Ubuntu</strong> with the script in the common steps.
+It is free and fast, and it behaves like a server. Docker Desktop with WSL integration also works.
+If you use it, skip <code>install_docker.sh</code>, and check that your organisation's licence allows it.</p>
+<p><strong>Claude Code on Windows</strong> also runs natively in PowerShell. In this course, install it inside WSL
+so that the agent works in the same Linux environment as your code.</p>
+<hr />
+<h2 id="path-b--a-virtual-machine">Path B — A virtual machine</h2>
+<p>Use this path when your company provides a cloud or on-prem VM, or when you want an isolated
+environment.</p>
+<ol>
+<li><strong>Create the VM:</strong> Ubuntu 26.04 LTS (minimal or server), 4 vCPUs, 16 GB RAM and 60 GB disk.
+   This works on any cloud (AWS, Azure, GCP…), on-prem virtualisation, or locally with
+   <a href="https://canonical.com/multipass">Multipass</a>:</li>
+</ol>
+<p><code>bash
+   multipass launch 26.04 --name ai-lab --cpus 4 --memory 16G --disk 60G   # see `multipass find`</code></p>
+<ol start="2">
+<li><strong>Use an SSH key, not a password.</strong> On your computer:</li>
+</ol>
+<p><code>bash
+   ssh-keygen -t ed25519 -C "ai-lab"          # press Enter to accept the defaults
+   ssh-copy-id &lt;user&gt;@&lt;vm-address&gt;            # or paste ~/.ssh/id_ed25519.pub into your cloud console</code></p>
+<ol start="3">
+<li>Add the VM to <code>~/.ssh/config</code> on your computer so that VS Code can find it:</li>
+</ol>
+<p><code>text
+   Host ai-lab
+       HostName &lt;vm-address&gt;
+       User &lt;user&gt;
+       IdentityFile ~/.ssh/id_ed25519</code></p>
+<ol start="4">
+<li>In VS Code press <code>F1</code> → <strong>Remote-SSH: Connect to Host…</strong> → <code>ai-lab</code>.</li>
+</ol>
+<blockquote>
+<p>💡 <strong>Web UIs on a VM.</strong> When a lab starts a web app on a port, for example 8000, VS Code
+forwards it automatically, so <code>http://localhost:8000</code> works on your computer. Do not open VM
+ports to the internet for these labs.</p>
+</blockquote>
+<hr />
+<h2 id="common-steps-all-linux-paths">Common steps (all Linux paths)</h2>
+<p>Run these in the Linux terminal (WSL, native Ubuntu or the VM).</p>
+<ol>
+<li><strong>Get the course:</strong></li>
+</ol>
+<p><code>bash
+   sudo apt-get update &amp;&amp; sudo apt-get install -y git
+   git clone https://github.com/angelmtenor/ai-open-training.git ~/ai-open-training
+   cd ~/ai-open-training/modules/00-environment/scripts</code></p>
+<ol start="2">
+<li><strong>System packages</strong> (git, make, compilers, Python build tools). Add <code>--gpu</code> on a machine
+   with an NVIDIA GPU (not on WSL):</li>
+</ol>
+<p><code>bash
+   sudo ./setup_sudo.sh</code></p>
+<ol start="3">
+<li><strong>Docker Engine + Compose</strong> from Docker's official repository:</li>
+</ol>
+<p><code>bash
+   sudo ./install_docker.sh</code></p>
+<p>Then <strong>close the terminal and open a new one</strong> so that your user can run <code>docker</code> without
+   <code>sudo</code>. On WSL, if the script says systemd is off, follow its hint.</p>
+<ol start="4">
+<li><strong>Your user's tools:</strong> uv, Python 3.14, Node.js LTS and Claude Code:</li>
+</ol>
+<p><code>bash
+   ./setup_user.sh</code></p>
+<p>Open a new terminal afterwards.</p>
+<ol start="5">
+<li><strong>Tell git who you are</strong>, if the script warned you:</li>
+</ol>
+<p><code>bash
+   git config --global user.name "Your Name"
+   git config --global user.email "you@example.com"</code></p>
+<p>Every script can be run again safely. Each one prints what it does and stops with a clear
+message if something fails. Read them: they are short, and reading scripts before running them is
+a good habit.</p>
+<hr />
+<h2 id="path-c--macos">Path C — macOS</h2>
+<p>macOS is already Unix, so you need no Linux layer for the scripts. Docker still needs a small
+Linux VM, and Colima provides one.</p>
+<ol>
+<li>Install <a href="https://brew.sh">Homebrew</a> if you don't have it, then the course's tool list:</li>
+</ol>
+<p><code>bash
+   git clone https://github.com/angelmtenor/ai-open-training.git ~/ai-open-training
+   cd ~/ai-open-training
+   brew bundle --file=modules/00-environment/macos/Brewfile</code></p>
+<ol start="2">
+<li>Start the Docker VM. Give it enough memory for the Compose labs:</li>
+</ol>
+<p><code>bash
+   colima start --cpu 4 --memory 8 --disk 60</code></p>
+<p>You prefer Docker Desktop or OrbStack? Install it instead and remove the Colima lines from the
+   Brewfile.</p>
+<ol start="3">
+<li>Python, Node.js LTS and git defaults:</li>
+</ol>
+<p><code>bash
+   ./modules/00-environment/scripts/setup_user.sh --no-claude   # Claude Code came from the Brewfile</code></p>
+<hr />
+<h2 id="claude-code-sign-in">Claude Code: sign in</h2>
+<p>Start it once in any folder and follow the login prompt:</p>
+<div class="highlight"><pre><span></span><code>claude
+</code></pre></div>
+
+<p>You can sign in with a Claude subscription (Pro/Max/Team/Enterprise) or with an Anthropic Console
+account (pay as you go). Run <code>claude doctor</code> if something looks wrong. Official setup guide:
+<a href="https://code.claude.com/docs/en/setup">code.claude.com/docs/en/setup</a>.</p>
+<blockquote>
+<p>Another coding agent (Copilot, Gemini CLI, Codex…) also works for most of the course. The ideas
+in module 02 apply to all of them, and the repo's <code>AGENTS.md</code> convention is shared.</p>
+</blockquote>
+<h2 id="llm-access-for-the-labs-from-module-05">LLM access for the labs (from module 05)</h2>
+<p>The LLM labs call a model through an API. Choose one option now, or wait until module 05:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Cost</th>
+<th>Setup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude API</strong></td>
+<td>Pay per use (a few cents for the whole course with small models)</td>
+<td>Create a key at <a href="https://console.anthropic.com">console.anthropic.com</a> → put it in the lab's <code>.env</code> as <code>ANTHROPIC_API_KEY=…</code></td>
+</tr>
+<tr>
+<td><strong>Local model with Ollama</strong></td>
+<td>Free, runs on your machine (slower without a GPU)</td>
+<td><code>curl -fsSL https://ollama.com/install.sh \| sh</code> (macOS: Brewfile), then <code>ollama pull</code> the model named in module 05</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🔐 A Claude subscription for Claude Code and an API key are <strong>separate things</strong>. Never paste a
+key into code or a chat. Keys go in a <code>.env</code> file, which git ignores.</p>
+</blockquote>
+<h2 id="verify">Verify</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training
+./modules/00-environment/scripts/check_env.sh
+</code></pre></div>
+
+<p>Expected result, with your own versions:</p>
+<div class="highlight"><pre><span></span><code>AI Open Training — environment check
+Platform: Ubuntu 26.04.1 LTS (WSL) · RAM: 16 GB · free disk: 120 GB
+
+Required
+  ✓ git              git version 2.53.0
+  ✓ make             GNU Make 4.4.1
+  ✓ curl             curl 8.18.0
+  ✓ uv               uv 0.12.13
+  ✓ python (uv)      Python 3.14.7
+  ✓ node             v24.11.0
+  ✓ docker           Docker version 29.8.0
+  ✓ docker compose   5.5.1
+  ✓ docker daemon    running, no sudo needed
+  ✓ claude           2.x.x (Claude Code)
+
+Optional (needed later)
+  ○ gh               optional — GitHub CLI — module 15 (CI/CD)
+  ...
+All required tools are ready. On to module 01!
+</code></pre></div>
+
+<p>Items marked <code>○</code> are optional and can wait.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>permission denied … docker.sock</code></td>
+<td>You are not in the <code>docker</code> group yet: open a new terminal (or <code>newgrp docker</code>)</td>
+</tr>
+<tr>
+<td><code>Cannot connect to the Docker daemon</code></td>
+<td>Linux/WSL: <code>sudo service docker start</code> · macOS: <code>colima start</code></td>
+</tr>
+<tr>
+<td><code>uv: command not found</code> right after setup</td>
+<td>Open a new terminal: <code>~/.local/bin</code> is added to PATH for new shells</td>
+</tr>
+<tr>
+<td>Everything is slow on WSL</td>
+<td>Your files are under <code>/mnt/c</code>. Move them to <code>~/</code></td>
+</tr>
+<tr>
+<td>Corporate network: SSL or certificate errors</td>
+<td>Your proxy inspects TLS. Ask IT for the root CA, install it (<code>sudo cp ca.crt /usr/local/share/ca-certificates/ &amp;&amp; sudo update-ca-certificates</code>) and set <code>SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt</code></td>
+</tr>
+<tr>
+<td>WSL uses too much memory</td>
+<td>Use <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/00-environment/windows/wslconfig.example">windows/wslconfig.example</a> and run <code>wsl --shutdown</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li>Read the three setup scripts and write down one thing each does that you would not have
+   thought of.</li>
+<li>Run <code>check_env.sh</code> from <code>/mnt/c/...</code> on WSL and read the warning it prints. Why does it
+   matter?</li>
+<li>Open the course folder in VS Code (<code>code ~/ai-open-training</code>) and find the bottom-left
+   indicator that shows you are connected to WSL or SSH.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="00-environment:0"> <code>check_env.sh</code> exits with <strong>All required tools are ready</strong></label></li>
+<li class="task"><label><input type="checkbox" data-key="00-environment:1"> VS Code is connected to your Linux environment, or runs locally on macOS</label></li>
+<li class="task"><label><input type="checkbox" data-key="00-environment:2"> <code>docker run --rm hello-world</code> works <strong>without</strong> <code>sudo</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="00-environment:3"> <code>claude</code> starts and you are signed in</label></li>
+<li class="task"><label><input type="checkbox" data-key="00-environment:4"> The course repo is cloned in your Linux home, not under <code>/mnt/c</code></label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://learn.microsoft.com/windows/wsl/">WSL documentation</a> · <a href="https://docs.docker.com/engine/install/ubuntu/">Docker Engine on Ubuntu</a> · <a href="https://docs.astral.sh/uv/">uv</a></li>
+<li><a href="https://code.visualstudio.com/docs/devcontainers/containers">VS Code Dev Containers</a>: a fourth
+  option where the whole environment is a container. It is more isolated but slower to rebuild.</li>
+<li><a href="https://code.claude.com/docs">Claude Code docs</a></li>
+</ul>
+<nav class="pager"><span></span><a class="next" href="01-python-tooling.html">01 Python projects done right →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

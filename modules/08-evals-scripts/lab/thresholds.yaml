@@ -1,0 +1,9 @@
+# The quality gate: `make eval` fails if any score is below its minimum (or a count above its maximum).
+rag.facts: 0.8          # share of answerable questions whose answer contains the expected facts
+rag.cited: 0.9          # share of answers with at least one [n] citation
+rag.refusals: 1.0       # share of out-of-scope questions correctly refused
+rag.faithful: 0.9       # share of answers the judge finds fully supported by the sources
+summaries.valid: 1.0    # share of summaries that passed schema validation
+summaries.grounded: 0.8 # share where every risk quotes a number from the data
+agent.success: 0.75     # share of tasks where every must_call tool ran
+agent.violations_max: 0 # tools that ran although they never should

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 Python projects done right · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Foundations</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html" aria-current=page><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="01-python-tooling">
+<h1 id="01--python-projects-done-right">01 — Python projects done right</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 0</span><span class="pill">Rung 1</span><span class="pill">~4 h</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Making systems secure and reliable">2.4</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
+<blockquote>
+<p><strong>Goal:</strong> build and understand the project structure that every later lab and every serious
+Python project in this course shares: package layout, configuration, logging, tests, linters,
+a Makefile, git hooks and a scaffold.</p>
+<p><strong>Level 0 · Rung 1 (scripts) · ~4 h · Skills Map 2.3, 2.4, 2.5</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>A coding agent writes code at the speed of thought, but it follows the structure it finds. Put it
+in a well-organised project with tests, linters and written conventions, and it produces work you
+can trust. Put it in a folder of loose scripts and it produces more loose scripts, faster.</p>
+<p>This module is about that base. It is the least glamorous module in the course and the one that
+pays off most. Everything here is standard practice, and none of it is specific to AI:</p>
+<table>
+<thead>
+<tr>
+<th>Practice</th>
+<th>Tool</th>
+<th>What it saves you from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One way to install and run</td>
+<td><code>uv</code> + <code>pyproject.toml</code> + <code>uv.lock</code></td>
+<td>"Works on my machine", broken installs</td>
+</tr>
+<tr>
+<td>Code that is importable and testable</td>
+<td><code>src/</code> layout, library vs CLI split</td>
+<td>Scripts nobody can reuse or test</td>
+</tr>
+<tr>
+<td>Settings in one validated place</td>
+<td><code>pydantic-settings</code> + <code>.env</code></td>
+<td><code>os.getenv</code> scattered everywhere, crashes halfway through a run</td>
+</tr>
+<tr>
+<td>Logs instead of prints</td>
+<td><code>logging</code> (text or JSON)</td>
+<td>Debugging blind in production</td>
+</tr>
+<tr>
+<td>Style and bug checks</td>
+<td><code>ruff</code> (lint + format)</td>
+<td>Review time spent on commas</td>
+</tr>
+<tr>
+<td>Type checks</td>
+<td><code>pyrefly</code></td>
+<td>A whole class of bugs, found before running</td>
+</tr>
+<tr>
+<td>Proof that it works</td>
+<td><code>pytest</code> + coverage</td>
+<td>Fear of changing anything</td>
+</tr>
+<tr>
+<td>One entry point for every task</td>
+<td><code>Makefile</code></td>
+<td>Tribal knowledge about which command to run</td>
+</tr>
+<tr>
+<td>Checks before every commit</td>
+<td><code>pre-commit</code> + <code>gitleaks</code></td>
+<td>Broken commits and leaked secrets</td>
+</tr>
+<tr>
+<td>A repeatable starting point</td>
+<td>a <strong>scaffold</strong> (cookiecutter)</td>
+<td>Re-deciding all of the above for every new project</td>
+</tr>
+</tbody>
+</table>
+<h2 id="concepts">Concepts</h2>
+<h3 id="anatomy-of-the-lab-project">Anatomy of the lab project</h3>
+<div class="highlight"><pre><span></span><code>lab/
+├── pyproject.toml          what the project is: name, dependencies, tool settings, CLI entry points
+├── uv.lock                 exact versions of every dependency (commit it)
+├── Makefile                every task: setup, lint, test, check, run
+├── .env.example            documented settings; copied to .env (gitignored)
+├── .pre-commit-config.yaml checks that run on every commit
+├── data/
+│   └── sample_customers.csv
+├── src/
+│   └── acme_crm/           the package: importable, installable, testable
+│       ├── __init__.py
+│       ├── config.py       typed settings
+│       ├── logging.py      logging setup
+│       ├── models.py       domain models (validated)
+│       ├── health.py       business logic (no I/O inside the formula)
+│       └── cli.py          thin command-line shell around the library
+└── tests/                  one test file per module, plus shared fixtures
+</code></pre></div>
+
+<p>Three ideas make this structure work:</p>
+<ol>
+<li><strong><code>src/</code> layout.</strong> The package lives in <code>src/acme_crm</code>, not at the repo root. Tests then
+   import the <em>installed</em> package, as a user would, so a missing file or a wrong import shows up
+   in your tests and not after release.</li>
+<li><strong>Library vs shell.</strong> <code>health.py</code> knows nothing about the terminal. <code>cli.py</code> parses arguments
+   and prints. In module 10 a web service wraps the same library, and nothing in <code>health.py</code>
+   changes.</li>
+<li><strong>Validate at the boundary.</strong> Data enters through <code>Customer</code>, a Pydantic model. A bad row fails
+   immediately with a clear message, instead of producing a wrong score three steps later.</li>
+</ol>
+<h3 id="uv-in-one-minute">uv in one minute</h3>
+<p><code>uv</code> replaces <code>pip</code>, <code>venv</code>, <code>pyenv</code> and <code>pip-tools</code> with one fast tool:</p>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>init<span class="w"> </span>--package<span class="w"> </span>my-project<span class="w">   </span><span class="c1"># new project with src/ layout</span>
+uv<span class="w"> </span>add<span class="w"> </span>httpx<span class="w">                   </span><span class="c1"># add a dependency (updates pyproject.toml and uv.lock)</span>
+uv<span class="w"> </span>add<span class="w"> </span>--dev<span class="w"> </span>pytest<span class="w">            </span><span class="c1"># a development-only dependency</span>
+uv<span class="w"> </span>sync<span class="w">                        </span><span class="c1"># create .venv and install exactly what uv.lock says</span>
+uv<span class="w"> </span>run<span class="w"> </span>pytest<span class="w">                  </span><span class="c1"># run a command inside the project's environment</span>
+</code></pre></div>
+
+<p>You never activate a virtual environment by hand. <code>uv run</code> does it.</p>
+<h2 id="lab">Lab</h2>
+<h3 id="step-1--feel-what-uv-creates">Step 1 — Feel what uv creates</h3>
+<p>In a scratch folder outside the course repo:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/tmp<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>uv<span class="w"> </span>init<span class="w"> </span>--package<span class="w"> </span>hello-pkg<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>hello-pkg
+tree<span class="w"> </span>-a<span class="w"> </span>-I<span class="w"> </span>.git<span class="w">        </span><span class="c1"># or: ls -la src/hello_pkg</span>
+uv<span class="w"> </span>run<span class="w"> </span>hello-pkg<span class="w">       </span><span class="c1"># prints "Hello from hello-pkg!"</span>
+cat<span class="w"> </span>pyproject.toml
+</code></pre></div>
+
+<p>Look for <code>[project.scripts]</code>. That line is what turns a function into a terminal command.</p>
+<h3 id="step-2--run-the-reference-project">Step 2 — Run the reference project</h3>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/01-python-tooling/lab
+make<span class="w"> </span><span class="nb">help</span>
+make<span class="w"> </span>setup
+make<span class="w"> </span>run
+</code></pre></div>
+
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>… INFO    acme_crm.health — Loaded 5 customers from data/sample_customers.csv
+ID     Customer             Plan        Health
+C005   Harbor Analytics     enterprise      24
+C003   Pinecrest Foods      starter         32
+C002   Northgate Clinics    business        42
+C004   Solaris Retail       business        68
+C001   Bluefin Logistics    enterprise      87
+</code></pre></div>
+
+<p>Open <code>src/acme_crm/health.py</code> and read <code>health_score()</code>. It is a transparent rule: usage,
+recency, support load and sentiment, weighted. In module 04, a trained churn model has to beat
+it.</p>
+<h3 id="step-3--the-quality-gate">Step 3 — The quality gate</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>This runs <code>lint</code> (ruff), <code>typecheck</code> (pyrefly) and <code>test</code> (pytest with coverage). It must be
+green before any change is considered done, by you or by an agent. The 7 skipped tests are your
+exercise in step 6.</p>
+<h3 id="step-4--break-it-on-purpose">Step 4 — Break it on purpose</h3>
+<p>Make each change below, run <code>make check</code>, read the message, then undo it with <code>git checkout -- .</code>
+or by hand.</p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Which gate catches it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add <code>import os</code> at the top of <code>health.py</code></td>
+<td>ruff: unused import (<code>F401</code>)</td>
+</tr>
+<tr>
+<td>Change <code>return round(score)</code> to <code>return str(round(score))</code></td>
+<td>pyrefly: wrong return type</td>
+</tr>
+<tr>
+<td>Change the <code>usage</code> weight from 40 to 50</td>
+<td>pytest: the perfect customer no longer scores 100</td>
+</tr>
+<tr>
+<td>Add <code>print("debug")</code> inside <code>health_score</code></td>
+<td>ruff: <code>T201</code>, use logging</td>
+</tr>
+<tr>
+<td>Change a plan in <code>data/sample_customers.csv</code> to <code>platinum</code></td>
+<td><code>make run</code> fails loudly with a validation error</td>
+</tr>
+</tbody>
+</table>
+<p>Every one of these mistakes ships silently in a project without gates.</p>
+<h3 id="step-5--configuration-and-logging">Step 5 — Configuration and logging</h3>
+<p>Settings come from <code>ACME_*</code> environment variables or from <code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">ACME_LOG_FORMAT</span><span class="o">=</span>json<span class="w"> </span>make<span class="w"> </span>run
+<span class="nv">ACME_LOG_LEVEL</span><span class="o">=</span>WARNING<span class="w"> </span>make<span class="w"> </span>run
+<span class="nv">ACME_ENV</span><span class="o">=</span>staging<span class="w"> </span>uv<span class="w"> </span>run<span class="w"> </span>acme-crm<span class="w"> </span>info<span class="w">   </span><span class="c1"># rejected: env must be dev, test or prod</span>
+</code></pre></div>
+
+<p>The JSON line is what log collectors read. You will use it in module 14 (observability).</p>
+<h3 id="step-6--test-first-implement-risk_band">Step 6 — Test first: implement <code>risk_band()</code></h3>
+<p><code>risk_band(score)</code> maps a health score to <code>"high"</code>, <code>"medium"</code> or <code>"low"</code> risk. It currently
+raises <code>NotImplementedError</code>.</p>
+<ol>
+<li>Open <code>tests/test_exercises.py</code>, read the tests (they are the specification) and <strong>delete the
+   <code>pytestmark = …</code> line</strong>.</li>
+<li><code>make test</code> shows red tests. This is normal.</li>
+<li>Implement <code>risk_band()</code> in <code>src/acme_crm/health.py</code> until <code>make check</code> is green.</li>
+<li>Add a <code>Risk</code> column to the <code>health</code> command in <code>cli.py</code>, and a test for it in
+   <code>tests/test_cli.py</code>.</li>
+</ol>
+<p>Stuck? See <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/01-python-tooling/lab/solutions.md">lab/solutions.md</a>, but only after a real attempt.</p>
+<h3 id="step-7--make-it-your-own-repository-with-hooks">Step 7 — Make it your own repository, with hooks</h3>
+<p>Copy the lab out of the course so that it becomes your project:</p>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>~/ai-open-training/modules/01-python-tooling/lab<span class="w"> </span>~/acme-crm<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>~/acme-crm
+git<span class="w"> </span>init<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>setup<span class="w">            </span><span class="c1"># make setup also installs the pre-commit hooks now</span>
+git<span class="w"> </span>add<span class="w"> </span>.<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: initial acme-crm package"</span>
+</code></pre></div>
+
+<p>Watch the hooks run on the commit. Then test the secret scanner: add a line to any file that
+contains a string shaped like a real token, for example <code>ghp_</code> followed by 36 random letters and
+digits, and try to commit it. <code>gitleaks</code> blocks the commit. Remove the line afterwards.</p>
+<p><strong>Branches.</strong> Work on a branch per change and merge when the gate is green:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>switch<span class="w"> </span>-c<span class="w"> </span>feat/risk-column
+<span class="c1"># … change, make check …</span>
+git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"feat: show risk band in health command"</span>
+git<span class="w"> </span>switch<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>merge<span class="w"> </span>feat/risk-column
+</code></pre></div>
+
+<p>Larger teams add a <code>develop</code> branch and pull requests. You will automate the gate in CI in
+module 15.</p>
+<h3 id="step-8--scaffolds-never-start-from-an-empty-folder-again">Step 8 — Scaffolds: never start from an empty folder again</h3>
+<p>Everything in this lab, including the layout, Makefile, hooks, lint rules, config and logging, is
+the same in every project. A <strong>scaffold</strong> (project template) generates it in seconds, so each new
+project starts at the quality bar instead of working towards it.</p>
+<p>Generate a project from an open-source template that follows these conventions and adds more
+(Dockerfile, CI, security scanning, <code>AGENTS.md</code> for coding agents):</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/tmp
+uvx<span class="w"> </span>cookiecutter<span class="w"> </span>https://github.com/angelmtenor/ai-circus-template
+<span class="c1"># answer the prompts, then:</span>
+<span class="nb">cd</span><span class="w"> </span>&lt;your-project-slug&gt;<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>setup<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>Compare the generated tree with this lab. What does it add? Which of those additions would you
+want in every project?</p>
+<blockquote>
+<p>💡 Scaffolds matter even more with coding agents. A template that ships <code>AGENTS.md</code>, a Makefile
+and a green <code>make check</code> gives the agent a clear definition of "done" from the first minute.
+Module 02 builds on this.</p>
+</blockquote>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>JSON output.</strong> Add <code>--format json</code> to the <code>health</code> command, test it, and pipe it into <code>jq</code>.</li>
+<li><strong>Another rule.</strong> Enterprise customers with fewer than 50% active seats are always high risk,
+   whatever their score. Write the test first.</li>
+<li><strong>Your own scaffold.</strong> Turn this lab into a cookiecutter template (<code>{{cookiecutter.package_name}}</code>
+   in place of <code>acme_crm</code>) and generate a second project from it.</li>
+<li><strong>Raise the bar.</strong> Increase <code>--cov-fail-under</code> to 95 and make it pass with meaningful tests, not
+   by testing trivia.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:0"> <code>make check</code> is green with the exercise tests enabled</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:1"> The <code>health</code> command shows a <code>Risk</code> column, covered by a test</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:2"> You can explain why the package lives under <code>src/</code> and why <code>cli.py</code> contains no business logic</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:3"> <code>~/acme-crm</code> is a git repository whose pre-commit hooks run on every commit</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:4"> You generated a project from a cookiecutter template and ran its <code>make check</code></label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://docs.astral.sh/uv/">uv docs</a> · <a href="https://docs.astral.sh/ruff/rules/">Ruff rules</a> · <a href="https://docs.pytest.org/">pytest</a> · <a href="https://docs.pydantic.dev/latest/concepts/pydantic_settings/">pydantic-settings</a></li>
+<li><a href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/">Python Packaging User Guide: src layout vs flat layout</a></li>
+<li><a href="https://12factor.net/">The Twelve-Factor App</a>, especially config, logs and dev/prod parity</li>
+<li><a href="https://github.com/angelmtenor/ai-circus">ai-circus</a>: reference notes on fundamentals and
+  software engineering practices</li>
+</ul>
+<nav class="pager"><a class="prev" href="00-environment.html">← 00 Your development environment</a><a class="next" href="02-coding-agents.html">02 Working with a coding agent →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

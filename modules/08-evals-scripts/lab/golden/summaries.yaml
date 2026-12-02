@@ -1,0 +1,8 @@
+# Summary golden set: a mix of situations, picked with module 04's churn model (risk on 2026-06-30).
+# The checks are properties every good summary must have, whatever the wording.
+- customer_id: C0754   # highest risk: low usage, NPS 6, both champions left
+- customer_id: C0871   # high risk, high MRR
+- customer_id: C0691   # high risk, Starter plan
+- customer_id: C0304   # medium risk
+- customer_id: C0883   # low risk, Business
+- customer_id: C1199   # low risk, the largest Enterprise account

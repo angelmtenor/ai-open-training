@@ -1,0 +1,66 @@
+[project]
+name = "acme-crm"
+version = "0.1.0"
+description = "Module 01 lab: a small, well-structured Python package for the CRM Copilot case study."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic>=2.11",
+    "pydantic-settings>=2.9",
+]
+
+[project.scripts]
+acme-crm = "acme_crm.cli:main"
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.2",
+    "pyrefly>=0.53",
+    "pytest>=8.3",
+    "pytest-cov>=6.1",
+    "ruff>=0.16",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# ── Ruff: linter + formatter ────────────────────────────────────────────────
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = [
+    "E", "W",  # pycodestyle
+    "F",       # pyflakes: unused imports, undefined names
+    "I",       # import order
+    "UP",      # modern syntax for the target Python
+    "B",       # likely bugs
+    "SIM",     # simpler code
+    "S",       # security (bandit)
+    "D",       # docstrings
+    "ANN",     # type annotations
+    "T20",     # no stray print() — use logging (the CLI opts in explicitly)
+    "RUF",     # ruff's own rules
+]
+ignore = ["D203", "D213"]  # pick one docstring style (google, below)
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ANN"]  # asserts are fine in tests; no docstrings required
+
+# ── Type checking ───────────────────────────────────────────────────────────
+[tool.pyrefly]
+project-includes = ["src"]
+
+# ── Tests + coverage ────────────────────────────────────────────────────────
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q", "--cov=acme_crm", "--cov-report=term-missing", "--cov-fail-under=80"]
+
+[tool.coverage.run]
+branch = true

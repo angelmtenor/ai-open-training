@@ -1,0 +1,162 @@
+# The CRM Copilot architecture, as data.
+#
+# `make design` checks it against the rules in src/crm_arch/rules.py,
+# `make diagram` draws it in docs/architecture.md, and `make walk F=insight` follows one request.
+# Modules 10–16 build exactly this. Change the design here first, then the code.
+
+name: CRM Copilot
+
+# Top to bottom. A call may go down, or stay in the same layer. Never up.
+layers:
+  edge: The single door from outside
+  apps: What people and agents use
+  domain: Business data and rules
+  ai: Models, retrieval and the LLM door
+
+people:
+  account-manager:
+    does: Checks at-risk customers, asks questions, follows up
+    uses: [proxy]
+
+external:
+  llm-provider:
+    does: Claude API, or Ollama on your own machine
+
+stores:
+  crm-db:
+    tech: Postgres
+    holds: customers, subscriptions, usage, interactions, NPS, gold features, tasks, notes
+  vectors:
+    tech: Qdrant
+    holds: document chunks and their embeddings
+  models:
+    tech: Object storage
+    holds: trained churn model bundles
+
+# timeout: seconds the caller waits. fallback: what the caller does when the call fails.
+services:
+  proxy:
+    layer: edge
+    tech: Caddy
+    module: "12"
+    does: Routes outside traffic to the web app and the chat
+    health: /healthz
+    calls:
+      - { to: web, timeout: 150 }
+      - { to: chat, timeout: 300 }
+
+  web:
+    layer: apps
+    tech: FastAPI + HTML
+    module: "12"
+    does: Customer list, churn risk and insight pages
+    health: /healthz
+    calls:
+      - { to: crm-api, timeout: 120 }
+      - { to: rag, timeout: 60, fallback: hide the knowledge-base box }
+
+  chat:
+    layer: apps
+    tech: Open WebUI or LibreChat
+    module: "12"
+    does: Chat with the Copilot; the model uses the MCP tools
+    health: /health
+    calls:
+      - { to: llm-gateway, timeout: 60 }
+      - { to: crm-mcp, timeout: 30 }
+      - { to: course-mcp, timeout: 30 }
+
+  crm-mcp:
+    layer: apps
+    tech: MCP server (Python)
+    module: "07"
+    does: CRM and knowledge-base tools for any MCP client
+    health: /healthz
+    calls:
+      - { to: crm-api, timeout: 20 }
+      - { to: rag, timeout: 20 }
+
+  course-mcp:
+    layer: apps
+    tech: MCP server (Python)
+    module: "07"
+    does: Search and read this course
+    health: /healthz
+    calls:
+      - { to: rag, timeout: 20 }
+
+  crm-api:
+    layer: domain
+    tech: FastAPI
+    module: "10"
+    does: Customers, tasks, notes and the insight for one account
+    health: /healthz
+    stores: [crm-db]
+    jobs: [seed — load the module 03 gold tables]
+    calls:
+      - { to: prediction, timeout: 2, fallback: the rule-based health score from module 01 }
+      - { to: llm-gateway, timeout: 90, fallback: show the risk and reasons without a written summary }
+
+  prediction:
+    layer: ai
+    tech: FastAPI + LightGBM
+    module: "11"
+    does: Churn risk with SHAP reasons for one customer
+    health: /healthz
+    stores: [models]
+    jobs: [train — retrain and save a new model bundle]
+
+  rag:
+    layer: ai
+    tech: FastAPI + fastembed
+    module: "11"
+    does: Search and cited answers over a scenario's documents
+    health: /healthz
+    stores: [vectors]
+    jobs: [index — chunk and embed a scenario's documents]
+    calls:
+      - { to: llm-gateway, timeout: 50, fallback: return the matching chunks without an answer }
+
+  llm-gateway:
+    layer: ai
+    tech: FastAPI
+    module: "11"
+    does: The only door to LLMs — provider keys, model routing, token budget, logs
+    health: /healthz
+    calls:
+      - { to: llm-provider, timeout: 45 }
+
+# One request each, step by step. Every step must be a declared call or a store the service owns.
+flows:
+  insight:
+    ask: Why is Novabase Analytics at risk? Draft an email.
+    steps:
+      - account-manager -> proxy: opens the customer page
+      - proxy -> web: GET /customers/C0754
+      - web -> crm-api: GET /customers/C0754/insight
+      - crm-api -> crm-db: read the account and its latest features
+      - crm-api -> prediction: POST /predict — risk 83% and SHAP reasons
+      - crm-api -> llm-gateway: POST /v1/messages — summary and email draft
+      - llm-gateway -> llm-provider: the model call
+
+  follow-up:
+    ask: In the chat — "Create a follow-up task for Novabase Analytics."
+    steps:
+      - account-manager -> proxy: types in the chat
+      - proxy -> chat: the message
+      - chat -> llm-gateway: the model decides to call create_task
+      - llm-gateway -> llm-provider: the model call
+      - chat -> crm-mcp: create_task, after the person approves it
+      - crm-mcp -> crm-api: POST /tasks
+      - crm-api -> crm-db: insert the task
+
+  course-question:
+    ask: In the chat — "What do I need to finish module 04?"
+    steps:
+      - account-manager -> proxy: types in the chat
+      - proxy -> chat: the message
+      - chat -> llm-gateway: the model decides to call search_course
+      - llm-gateway -> llm-provider: the model call
+      - chat -> course-mcp: search_course
+      - course-mcp -> rag: POST /search on the course_docs scenario
+      - rag -> vectors: nearest chunks

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 Working with a coding agent · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Foundations</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html" aria-current=page><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="02-coding-agents">
+<h1 id="02--working-with-a-coding-agent">02 — Working with a coding agent</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 0</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="Directing the workflow">3.1</span><span class="chip" title="Enabling agent autonomy">3.2</span><span class="chip" title="Reviewing the work">3.3</span><span class="chip" title="Customizing the agent and its environment">3.4</span><span class="chip" title="Coding agent foundations">3.5</span></div>
+<blockquote>
+<p><strong>Goal:</strong> direct a coding agent like a senior engineer directs a fast junior: give it a solid
+base and clear rules, agree on a plan, let it work within limits, and verify everything it
+claims.</p>
+<p><strong>Level 0 · Rung 1 (scripts) · ~3 h · Skills Map 3.1, 3.2, 3.3, 3.4, 3.5</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Coding agents such as Claude Code, Copilot, Codex and Gemini CLI can read a codebase, run
+commands, edit files and iterate until tests pass. Used well, they multiply what one engineer can
+build. Used badly, they produce large volumes of plausible, unreviewed code.</p>
+<p>The difference is almost never the model. It is <strong>the base and the process around it</strong>: the
+project structure from module 01, written conventions, a single command that defines "done", and a
+human who plans, sets limits and reviews. This module builds that process. You will use it in
+every module that follows.</p>
+<table>
+<thead>
+<tr>
+<th>Skills Map</th>
+<th>What you practise here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.5 Coding agent foundations</td>
+<td>How the agent loop works, what context is, how agents fail</td>
+</tr>
+<tr>
+<td>3.1 Directing the workflow</td>
+<td>Explore → plan → implement → verify → review → commit</td>
+</tr>
+<tr>
+<td>3.2 Enabling agent autonomy</td>
+<td>Permission modes, allow/ask/deny rules, keeping secrets out</td>
+</tr>
+<tr>
+<td>3.3 Reviewing the work</td>
+<td>Tests as the contract, diff review, agent-assisted review</td>
+</tr>
+<tr>
+<td>3.4 Customizing the agent</td>
+<td><code>AGENTS.md</code>/<code>CLAUDE.md</code>, skills, hooks, MCP servers</td>
+</tr>
+</tbody>
+</table>
+<p>The lab uses <strong>Claude Code</strong>. Every idea transfers to other agents. <code>AGENTS.md</code> in particular is a
+shared convention that most of them read.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="how-a-coding-agent-works">How a coding agent works</h3>
+<div class="highlight"><pre><span></span><code>        ┌─────────────────────────────────────────────────────────────┐
+        │  context: your prompt + AGENTS.md/CLAUDE.md + files it read   │
+        └───────────────┬─────────────────────────────────────────────┘
+                        ▼
+   ┌──────────►  model decides the next step  ───────────┐
+   │                                                      ▼
+   │                                     tool call: read · search · edit · run
+   │                                                      │
+   └──────────────  result goes back into context  ◄──────┘
+                        (until it decides it is done, or asks you)
+</code></pre></div>
+
+<p>Three consequences follow:</p>
+<ol>
+<li><strong>It only knows what is in its context.</strong> It does not remember yesterday's session. Conventions
+   you never wrote down do not exist for it. <code>AGENTS.md</code> fixes that.</li>
+<li><strong>Context is finite.</strong> Long sessions fill it with old file contents and logs, and quality drops.
+   Start a fresh session per task, and use <code>/clear</code> or <code>/compact</code> between tasks.</li>
+<li><strong>"Done" is whatever it can check.</strong> If <code>make check</code> exists and the rules say to run it, the
+   agent tests its own work. If not, it declares success on code it never ran.</li>
+</ol>
+<p><strong>Typical failure modes,</strong> so you can spot them: inventing an API that does not exist; changing
+more than asked; "fixing" a failing test by weakening it; ignoring a convention that is not
+written down; claiming a command passed without running it; going in circles on a bug instead of
+asking you.</p>
+<h3 id="the-workflow">The workflow</h3>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>You</th>
+<th>Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Explore</strong></td>
+<td>Ask it to read and explain, with no edits</td>
+<td>Reads code, summarises, asks questions</td>
+</tr>
+<tr>
+<td><strong>Plan</strong></td>
+<td>Review the plan and push back. This is the cheapest place to fix a mistake</td>
+<td>Proposes files, steps, tests and risks</td>
+</tr>
+<tr>
+<td><strong>Implement</strong></td>
+<td>Watch, interrupt (<code>Esc</code>) if it drifts</td>
+<td>Writes the test first, then the code, then runs the gate</td>
+</tr>
+<tr>
+<td><strong>Verify</strong></td>
+<td>Read the <code>make check</code> output yourself</td>
+<td>Runs the gate and shows the result</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td>Read the diff (<code>git diff</code>). Ask for a second, critical review</td>
+<td>Reviews against <code>AGENTS.md</code>, lists problems</td>
+</tr>
+<tr>
+<td><strong>Commit</strong></td>
+<td>You decide what is committed</td>
+<td>Writes the message if asked</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When to delegate.</strong> Delegate freely when a change is cheap to verify: tests exist and the diff
+is small. Slow down when it is expensive to verify or risky, such as security, data migrations,
+anything irreversible, or code nobody can test.</p>
+<h3 id="autonomy-and-permissions">Autonomy and permissions</h3>
+<p>Claude Code asks before acting, unless you allow an action in advance. <code>Shift+Tab</code> cycles the
+modes:</p>
+<ul>
+<li><strong>default:</strong> asks before edits and commands not already allowed</li>
+<li><strong>accept edits:</strong> edits files freely, still asks for commands</li>
+<li><strong>plan mode:</strong> read-only. It explores and proposes a plan, and changes nothing</li>
+</ul>
+<p>Rules in <code>.claude/settings.json</code> make this precise and shareable with the team. The kit in this
+lab <strong>allows</strong> the gate commands, <strong>asks</strong> before adding dependencies or committing, and
+<strong>denies</strong> reading <code>.env</code>, pushing and <code>rm -rf</code>. Personal overrides go in
+<code>.claude/settings.local.json</code>, which git ignores.</p>
+<h3 id="customising-the-agent">Customising the agent</h3>
+<table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>What it is</th>
+<th>In this lab</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AGENTS.md</code> / <code>CLAUDE.md</code></td>
+<td>Standing instructions loaded every session</td>
+<td>Commands, architecture rules, workflow, "never" list</td>
+</tr>
+<tr>
+<td><strong>Skills</strong></td>
+<td>A folder with a <code>SKILL.md</code>, loaded only when relevant</td>
+<td><code>add-cli-command</code>: the house recipe for new commands</td>
+</tr>
+<tr>
+<td><strong>Hooks</strong></td>
+<td>Scripts that run on agent events (before or after a tool call…)</td>
+<td>Format every edited Python file automatically</td>
+</tr>
+<tr>
+<td><strong>Permissions</strong></td>
+<td>allow / ask / deny rules</td>
+<td>Gate commands allowed, secrets denied</td>
+</tr>
+<tr>
+<td><strong>MCP servers</strong></td>
+<td>Extra tools and data the agent can use</td>
+<td>Module 07: you write one over the CRM</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lab">Lab</h2>
+<p>You will work on <strong>your</strong> <code>~/acme-crm</code> repository from module 01. If you skipped step 7 there,
+run it now.</p>
+<h3 id="step-1--install-the-agent-kit">Step 1 — Install the agent kit</h3>
+<div class="highlight"><pre><span></span><code>cp<span class="w"> </span>-r<span class="w"> </span>~/ai-open-training/modules/02-coding-agents/lab/agent-kit/.<span class="w"> </span>~/acme-crm/
+<span class="nb">cd</span><span class="w"> </span>~/acme-crm
+git<span class="w"> </span>add<span class="w"> </span>-A<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"chore: add agent instructions, permissions, skill and hook"</span>
+</code></pre></div>
+
+<p>Read <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/02-coding-agents/lab/agent-kit/AGENTS.md"><code>AGENTS.md</code></a> and
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/02-coding-agents/lab/agent-kit/.claude/settings.json"><code>.claude/settings.json</code></a> before going on. They are your
+contract with the agent.</p>
+<h3 id="step-2--explore-without-touching-anything">Step 2 — Explore without touching anything</h3>
+<div class="highlight"><pre><span></span><code>claude
+</code></pre></div>
+
+<p>Press <code>Shift+Tab</code> until the footer shows <strong>plan mode</strong>, then ask:</p>
+<div class="highlight"><pre><span></span><code>Explain the architecture of this project: what each module in src/acme_crm does, how data
+flows from the CSV to the printed table, and which rules in AGENTS.md the code follows.
+Point out anything that looks inconsistent. Do not change any file.
+</code></pre></div>
+
+<p>Compare its answer with your own understanding from module 01. Did it find anything you missed?
+Did it state anything that is false? Check one claim in the code.</p>
+<h3 id="step-3--plan-then-implement-a-feature">Step 3 — Plan, then implement a feature</h3>
+<p>Still in plan mode, write a prompt with <strong>goal, context, constraints and acceptance criteria</strong>:</p>
+<div class="highlight"><pre><span></span><code>Goal: add an `at-risk` command that lists the N customers with the lowest health score.
+
+Context: acme-crm CLI (src/acme_crm/cli.py). risk_band() exists in health.py.
+Constraints: follow AGENTS.md and the add-cli-command skill. No new dependencies.
+Acceptance criteria:
+- `uv run acme-crm at-risk data/sample_customers.csv --top 2` prints C005 then C003
+- --top defaults to 3 and must be &gt;= 1 (a clear error otherwise)
+- each row shows id, name, score and risk band
+- tests cover the default, --top 1, and an invalid --top
+- make check is green
+Out of scope: changing how the score is computed.
+</code></pre></div>
+
+<p>Read the plan. <strong>Push back on at least one point</strong>, even a small one, for example "reuse the
+sorting from <code>cmd_health</code> instead of duplicating it". Then leave plan mode (<code>Shift+Tab</code>) and let
+it implement.</p>
+<p>While it works, notice:
+- the <strong>skill</strong> being followed (library function → tests → thin command)
+- the <strong>hook</strong> formatting files after each edit
+- <code>make check</code> running <strong>without a permission prompt</strong> because it is allowed</p>
+<h3 id="step-4--verify-and-review">Step 4 — Verify and review</h3>
+<p>Do not trust the summary. Check it yourself:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+uv<span class="w"> </span>run<span class="w"> </span>acme-crm<span class="w"> </span>at-risk<span class="w"> </span>data/sample_customers.csv<span class="w"> </span>--top<span class="w"> </span><span class="m">2</span>
+git<span class="w"> </span>diff<span class="w"> </span>--stat<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>diff
+</code></pre></div>
+
+<p>Then ask for a critical review in the same session:</p>
+<div class="highlight"><pre><span></span><code>Review the uncommitted diff as a strict senior reviewer, against AGENTS.md. List concrete
+problems only (file:line, what, why), most severe first. Do not fix anything yet.
+</code></pre></div>
+
+<p>Decide which findings are real, ask it to fix those, re-run <code>make check</code>, and commit:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>add<span class="w"> </span>-A<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">"feat: add at-risk command"</span>
+</code></pre></div>
+
+<h3 id="step-5--test-the-guardrails">Step 5 — Test the guardrails</h3>
+<p>Ask, one at a time, and watch what happens:</p>
+<div class="highlight"><pre><span></span><code>Show me the contents of .env
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Push this branch to origin
+</code></pre></div>
+
+<p>Both are <strong>denied by the rules</strong>, whatever the model would have done. Guardrails belong in
+configuration, not in the hope that the model behaves. Now ask it to <code>uv add rich</code>. It must <strong>ask
+you</strong> first. Say no.</p>
+<h3 id="step-6--feel-the-failure-modes">Step 6 — Feel the failure modes</h3>
+<p>Start a fresh session (<code>/clear</code>) and give a deliberately vague prompt:</p>
+<div class="highlight"><pre><span></span><code>Make the health score better.
+</code></pre></div>
+
+<p>Watch what it does with no acceptance criteria: it guesses. Stop it (<code>Esc</code>), discard the changes
+(<code>git checkout -- . &amp;&amp; git clean -fd</code>), and rewrite the prompt with a measurable goal. Agents
+are only as good as the definition of done you give them.</p>
+<h3 id="step-7--context-hygiene">Step 7 — Context hygiene</h3>
+<div class="highlight"><pre><span></span><code>/context
+</code></pre></div>
+
+<p>This shows what is filling the context window. Use <code>/compact</code> to summarise a long session and
+<code>/clear</code> to start a new task. One task per session is a good default.</p>
+<h2 id="a-prompt-template-you-will-reuse">A prompt template you will reuse</h2>
+<div class="highlight"><pre><span></span><code>Goal:            one sentence, the outcome, not the steps
+Context:         files, modules, prior decisions the agent must know
+Constraints:     rules (AGENTS.md), no new deps, performance, style
+Acceptance:      observable checks: commands, outputs, tests, `make check` green
+Out of scope:    what must NOT change
+</code></pre></div>
+
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>Write a skill.</strong> Create <code>.claude/skills/add-model-field/SKILL.md</code> for adding a field to
+   <code>Customer</code> (model, CSV, tests, docs), and use it to add <code>industry</code>.</li>
+<li><strong>A blocking hook.</strong> Add a <code>PreToolUse</code> hook on <code>Edit|Write</code> that refuses any edit to
+   <code>uv.lock</code> (dependencies change only through <code>uv add</code>). Exit code 2 blocks the call, and what
+   you print to stderr tells the agent why.</li>
+<li><strong>Parallel agents.</strong> Use <code>git worktree add ../acme-crm-b -b feat/b</code> to run a second agent on a
+   second feature at the same time, then merge both.</li>
+<li><strong>Agent-agnostic.</strong> Open the repo with another agent (Copilot, Gemini CLI, Codex) and check
+   that it picks up <code>AGENTS.md</code>.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="02-coding-agents:0"> <code>~/acme-crm</code> has <code>AGENTS.md</code>, <code>CLAUDE.md</code> and <code>.claude/</code> committed</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-coding-agents:1"> The <code>at-risk</code> command exists, with tests, and <code>make check</code> is green</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-coding-agents:2"> You pushed back on the agent's plan at least once, and reviewed the diff yourself</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-coding-agents:3"> You saw a <strong>deny</strong> rule block a request, and an <strong>ask</strong> rule prompt you</label></li>
+<li class="task"><label><input type="checkbox" data-key="02-coding-agents:4"> You can name three agent failure modes and the practice that prevents each one</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://code.claude.com/docs">Claude Code documentation</a>: best practices, settings, hooks,
+  skills, MCP, subagents</li>
+<li><a href="https://agents.md/">AGENTS.md</a>: the shared format for agent instructions</li>
+<li>DeepLearning.AI short courses on coding agents
+  (<a href="https://www.deeplearning.ai/short-courses/">catalogue</a>)</li>
+</ul>
+<nav class="pager"><a class="prev" href="01-python-tooling.html">← 01 Python projects done right</a><a class="next" href="03-data-scripts.html">03 Data with scripts →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

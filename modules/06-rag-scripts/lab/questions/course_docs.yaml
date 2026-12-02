@@ -1,0 +1,21 @@
+# Golden questions about this course. Paths are relative to the repository root.
+- question: What do I need to install on Windows before starting?
+  source: modules/00-environment/README.md
+- question: What is the runtime ladder?
+  source: README.md
+- question: How are labs graded?
+  source: assessment/README.md
+- question: How do I keep track of which modules I finished?
+  source: [assessment/README.md, README.md]
+- question: Why should I split training and test data by date?
+  source: [modules/04-ml-scripts/README.md, modules/03-data-scripts/README.md]
+- question: What is a data contract and what happens to rows that break it?
+  source: modules/03-data-scripts/README.md
+- question: How do I switch from Claude to a local model?
+  source: modules/05-llm-scripts/README.md
+- question: What does an AGENTS.md file do?
+  source: modules/02-coding-agents/README.md
+- question: How should a Python project be laid out?
+  source: modules/01-python-tooling/README.md
+- question: What does SHAP tell me about a prediction?
+  source: modules/04-ml-scripts/README.md

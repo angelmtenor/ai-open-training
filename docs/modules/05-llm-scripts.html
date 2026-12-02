@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 LLM foundations with scripts · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">AI with scripts</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html" aria-current=page><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="05-llm-scripts">
+<h1 id="05--llm-foundations-with-scripts">05 — LLM foundations with scripts</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 1</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="LLM foundations">1.1</span></div>
+<blockquote>
+<p><strong>Goal:</strong> use an LLM from code and understand what actually happens, with Claude or a local
+model behind the same small client.</p>
+<p><strong>Level 1 (AI with scripts) · Rung 1 (scripts) · ~3 h · Skills Map 1.1</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>An LLM call looks like any other API call, but it has unusual properties. It is <strong>probabilistic</strong>
+(the same question can get different answers), <strong>priced per token</strong>, <strong>limited by its context
+window</strong>, and it can <strong>follow instructions and ask to call your functions</strong>. Knowing these
+mechanics is what separates a demo from a feature you can rely on.</p>
+<p>In this module the CRM Copilot learns to talk: summarise an account, draft an email, and answer
+questions by looking data up.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="one-call-end-to-end">One call, end to end</h3>
+<div class="highlight"><pre><span></span><code>your code ──► messages.create(model, system, messages, tools?) ──► Claude API  (or Ollama on your laptop)
+          ◄── reply: content blocks (text, tool_use…) + usage (input/output tokens) + stop_reason
+</code></pre></div>
+
+<ul>
+<li><strong>System prompt:</strong> standing instructions ("You are the CRM Copilot… use only the data given").</li>
+<li><strong>Messages:</strong> the conversation so far, alternating <code>user</code> and <code>assistant</code>. The model has no
+  memory: your code sends the whole conversation every time.</li>
+<li><strong>Stop reason:</strong> why it stopped: <code>end_turn</code> (finished), <code>tool_use</code> (it wants a tool),
+  <code>max_tokens</code> (cut off: raise the limit).</li>
+</ul>
+<h3 id="tokens-and-cost">Tokens and cost</h3>
+<p>Models read and write <strong>tokens</strong>, pieces of words (roughly 4 characters of English). You pay per
+token, separately for input and output, and the <strong>context window</strong> caps how many fit in one call.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Input</th>
+<th>Output</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>claude-opus-5-5</code> (default)</td>
+<td>$4 / million tokens</td>
+<td>$20 / million</td>
+<td>Best quality</td>
+</tr>
+<tr>
+<td><code>claude-sonnet-5-5</code></td>
+<td>$2</td>
+<td>$10</td>
+<td>Most production work</td>
+</tr>
+<tr>
+<td><code>claude-haiku-5-5</code></td>
+<td>$0.10</td>
+<td>$0.50</td>
+<td>High volume, simple tasks</td>
+</tr>
+<tr>
+<td><code>qwen3:4b</code> on Ollama</td>
+<td>free</td>
+<td>free</td>
+<td>Offline, private, slower and weaker</td>
+</tr>
+</tbody>
+</table>
+<p>A call with 1,000 input and 200 output tokens on Opus costs 1,000 × $4/M + 200 × $20/M = <strong>$0.008</strong>.
+Cheap once, real money at 10,000 customers a day. <strong>Always print the tokens and the cost.</strong></p>
+<h3 id="one-client-any-provider">One client, any provider</h3>
+<p>Ollama (version 0.14 or later) speaks the same Messages API as Claude. So the lab uses only the
+official <code>anthropic</code> SDK, and switching provider means changing the base URL and the model name in
+<code>.env</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># Claude: reads ANTHROPIC_API_KEY</span>
+<span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">()</span>
+<span class="c1"># Local model on Ollama: no key</span>
+<span class="n">anthropic</span><span class="o">.</span><span class="n">Anthropic</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="s2">"http://localhost:11434"</span><span class="p">,</span> <span class="n">api_key</span><span class="o">=</span><span class="s2">"ollama"</span><span class="p">)</span>
+</code></pre></div>
+
+<h3 id="structured-output-data-not-prose">Structured output: data, not prose</h3>
+<p>When your code needs to <em>use</em> the answer, ask for JSON that matches a <strong>Pydantic</strong> model, then
+<strong>validate</strong> it. If validation fails, show the model its own error and ask again, once. This
+pattern works with any provider. Claude can also enforce the format on its side
+(<code>client.messages.parse(..., output_format=Model)</code>), but you still validate.</p>
+<h3 id="tool-calling">Tool calling</h3>
+<p>The model cannot read your CRM. Instead you describe <strong>tools</strong> (name, description, input
+schema). The model replies "call <code>get_account</code> with <code>C0754</code>", <strong>your code</strong> runs it and sends the
+result back, and the loop repeats until the model answers. The model only ever <em>asks</em>; your code
+decides what each tool really does. Module 07 builds agents on this loop.</p>
+<h3 id="prompts-are-code">Prompts are code</h3>
+<p>Prompts live in <a href="https://github.com/angelmtenor/ai-open-training/tree/main/modules/05-llm-scripts/lab/prompts"><code>prompts/</code></a> as files, under version control, with <code>$placeholders</code>
+for the data. A prompt change is reviewed and tested like a code change (module 08).</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/05-llm-scripts/lab
+make<span class="w"> </span>setup<span class="w">          </span><span class="c1"># creates .env from .env.example</span>
+</code></pre></div>
+
+<p>Open <code>.env</code> and choose <strong>one</strong> option:</p>
+<ul>
+<li><strong>Claude API:</strong> paste your key after <code>ANTHROPIC_API_KEY=</code>. The whole lab costs well under $1
+  with the default model, and a few cents with <code>LLM_MODEL=claude-haiku-5-5</code>.</li>
+<li><strong>Ollama (free, local):</strong> install it (module 00), run <code>ollama pull qwen3:4b</code>, then set
+  <code>LLM_PROVIDER=ollama</code> and <code>LLM_MODEL=qwen3:4b</code>.</li>
+</ul>
+<p>The outputs below are examples. <strong>Your text and numbers will differ</strong>: that is the first lesson.</p>
+<h3 id="step-1--one-call-with-its-price-tag">Step 1 — One call, with its price tag</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>hello
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Customer churn is the share of customers who stop paying in a given period; it matters because
+winning a new customer costs far more than keeping one, so churn quietly caps a SaaS company's growth.
+
+claude-opus-5-5 · 31 in / 118 out tokens · 3.2 s · $0.0025
+</code></pre></div>
+
+<p>Run it three times. The wording changes each time. Why might output tokens be higher than the
+visible text? (Hint: the model can think before answering, and thinking tokens are billed as
+output.)</p>
+<h3 id="step-2--structured-output">Step 2 — Structured output</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>summary<span class="w"> </span><span class="nv">ID</span><span class="o">=</span>C0754
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"customer_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C0754"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"health"</span><span class="p">:</span><span class="w"> </span><span class="s2">"at_risk"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"summary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Business plan, 22 seats, €606 MRR. Only a third of seats were active over the last three months, the last NPS was a 6 citing sync problems, and two internal champions left in May and June."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"risks"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"33% of seats active"</span><span class="p">,</span><span class="w"> </span><span class="s2">"NPS 6 (detractor): 'Too many sync problems'"</span><span class="p">,</span><span class="w"> </span><span class="s2">"No champion since 2026-06-14"</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"next_action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Identify a new main contact and offer an adoption session this week."</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>Read <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/src/crm_llm/crm.py"><code>crm.py</code></a> to see the account brief the model received, and
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/prompts/summary.md"><code>prompts/summary.md</code></a> for the instructions. Then read <code>ask_json</code> in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/src/crm_llm/llm.py"><code>llm.py</code></a>: validate, and on failure, retry once with the error.</p>
+<p>Compare with module 04: <code>make predict ID=C0754</code> there gave the same top reasons (low usage, NPS 6),
+from SHAP. <strong>The ML model ranks; the LLM explains and drafts.</strong></p>
+<h3 id="step-3--draft-an-email">Step 3 — Draft an email</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>email<span class="w"> </span><span class="nv">ID</span><span class="o">=</span>C0754
+</code></pre></div>
+
+<p>Check it against <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/prompts/email.md"><code>prompts/email.md</code></a>. Does it avoid internal words like
+"churn risk" or NPS? Edit the prompt (for example, ask for Spanish or a shorter text) and run it
+again. You changed the behaviour without touching Python.</p>
+<h3 id="step-4--tool-calling">Step 4 — Tool calling</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>ask<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"How is Novabase Analytics doing, and what should I do this week?"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>INFO    tool call: find_customers({"query": "Novabase Analytics"})
+INFO    tool call: get_account({"customer_id": "C0754"})
+Novabase Analytics (C0754) is at risk: only 33% of its 22 seats were active in the last three
+months, the last NPS was 6, and both champions have left. This week: find the new main contact
+and offer an adoption session.
+</code></pre></div>
+
+<p>The model chose which tools to call and in which order. Read <code>ask_with_tools</code> in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/src/crm_llm/assistant.py"><code>assistant.py</code></a>: about 20 lines. Then ask about a company that
+does not exist. Does it make one up, or say it found nothing?</p>
+<h3 id="step-5--estimate-before-you-scale">Step 5 — Estimate before you scale</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>cost
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>one summary: claude-opus-5-5 · 1012 in / 402 out tokens · 6.1 s · $0.0121
+all 789 active customers: ~$9.55 and ~80 min
+</code></pre></div>
+
+<p>Measure one, multiply. Now set <code>LLM_MODEL=claude-haiku-5-5</code> and run it again. Is the summary
+still good enough? Module 08 replaces "looks fine to me" with an evaluation.</p>
+<h3 id="step-6--swap-the-provider">Step 6 — Swap the provider</h3>
+<p>Switch <code>.env</code> to the other option (Claude ↔ Ollama) and repeat steps 1, 2 and 4. Note quality,
+speed and cost in a small table. Small local models often break the JSON (watch the retry) or
+skip a tool call.</p>
+<h3 id="step-7--tests-without-an-api-key">Step 7 — Tests without an API key</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>The tests use a <strong>fake client</strong> (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/05-llm-scripts/lab/tests/conftest.py"><code>tests/conftest.py</code></a>) that returns
+scripted replies. Tests must be fast, free and repeatable, so they never call a paid API. The fake
+also lets you test the hard paths, such as invalid JSON or a tool loop that never ends.</p>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>Streaming.</strong> Print the email token by token with <code>client.messages.stream(...)</code>. When does
+   streaming matter for users?</li>
+<li><strong>A disk cache.</strong> Cache replies by a hash of (model, system, messages). Run <code>make cost</code> twice
+   and measure what you saved. When is caching LLM answers wrong?</li>
+<li><strong>Citations.</strong> Make the summary say which interactions (by date) each risk comes from.</li>
+<li><strong>A third tool.</strong> Add <code>list_tickets(customer_id)</code> and ask a question that needs it.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="05-llm-scripts:0"> The same commands run with Claude and with a local model, by changing only <code>.env</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="05-llm-scripts:1"> You saw a structured output being validated, and you know what happens when it is invalid</label></li>
+<li class="task"><label><input type="checkbox" data-key="05-llm-scripts:2"> You traced a tool call from the model's request to your code and back</label></li>
+<li class="task"><label><input type="checkbox" data-key="05-llm-scripts:3"> You can estimate the cost of a script before running it on every customer</label></li>
+<li class="task"><label><input type="checkbox" data-key="05-llm-scripts:4"> <code>make check</code> is green without an API key</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://platform.claude.com/docs/">Claude API documentation</a></li>
+<li><a href="https://docs.ollama.com/api/anthropic-compatibility">Ollama's Anthropic API compatibility</a></li>
+<li><a href="https://docs.pydantic.dev/latest/concepts/models/">Pydantic models</a></li>
+<li><a href="https://www.deeplearning.ai/short-courses/">DeepLearning.AI short courses</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="04-ml-scripts.html">← 04 Machine learning with scripts</a><a class="next" href="06-rag-scripts.html">06 RAG with scripts →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

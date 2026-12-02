@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Security, reliability and CI/CD · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html" aria-current=page><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="15-security-cicd">
+<h1 id="15--security-reliability-and-cicd">15 — Security, reliability and CI/CD</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 3</span><span class="pill">Rung 3</span><span class="pill">~4 h</span><span class="chip" title="Making systems secure and reliable">2.4</span><span class="chip" title="Scaling and operating in production">2.5</span><span class="chip" title="Reviewing the work">3.3</span></div>
+<blockquote>
+<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
+walkthrough and reference code are in progress.</p>
+<p><strong>Goal:</strong> make CRM Copilot secure and reliable by default, and ship every change through an automated pipeline.</p>
+<p><strong>Level 3 (Production) · Rung 3 (Docker Compose) · ~4 h · Skills Map 2.4, 2.5, 3.3</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>AI systems handle customer data, call paid APIs and can take actions. One leaked key, one unauthenticated endpoint or one untested change can be very expensive. Security and reliability are cheapest when they are automated and run on every commit.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li>Authentication and authorisation: tokens (OIDC/JWT) with an identity provider (Keycloak), and per-service checks</li>
+<li>Secrets: <code>.env</code> locally, secret stores in deployment, never in images or git</li>
+<li>Supply chain: lockfiles, <code>uv audit</code>, Dependabot, image scanning (Trivy), SBOMs</li>
+<li>LLM-specific risks: prompt injection, data exfiltration through tools, excessive agency (OWASP LLM Top 10)</li>
+<li>Testing strategy: unit, contract, integration, end-to-end, evals</li>
+<li>CI/CD with GitHub Actions: lint → test → eval → build → scan → publish</li>
+<li>Reliability: timeouts, retries, graceful degradation, backups</li>
+</ul>
+<h2 id="lab-plan">Lab plan</h2>
+<ol>
+<li>Add Keycloak to the stack; protect crm-api and the UI with sign-in</li>
+<li>Move secrets out of compose files; scan the repo with gitleaks</li>
+<li>A GitHub Actions pipeline: <code>make check</code>, <code>make eval</code>, build images, Trivy scan, publish to GHCR</li>
+<li>Red-team the agent with a prompt injection hidden in a customer note, then add a defence</li>
+<li>Branch protection: no merge unless the pipeline is green</li>
+</ol>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li>Role-based access: an analyst can read, a manager can update</li>
+<li>Nightly backup and a tested restore</li>
+<li>Fail the pipeline on any HIGH image vulnerability</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="15-security-cicd:0"> Every endpoint requires a valid token</label></li>
+<li class="task"><label><input type="checkbox" data-key="15-security-cicd:1"> A pull request runs tests, evals and scans automatically</label></li>
+<li class="task"><label><input type="checkbox" data-key="15-security-cicd:2"> The prompt-injection test is part of the eval suite</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://genai.owasp.org/">OWASP Top 10 for LLM Applications</a></li>
+<li><a href="https://docs.github.com/actions">GitHub Actions</a></li>
+<li><a href="https://trivy.dev/">Trivy</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="14-observability.html">← 14 Observability</a><a class="next" href="16-kubernetes.html">16 Infrastructure with Kubernetes →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

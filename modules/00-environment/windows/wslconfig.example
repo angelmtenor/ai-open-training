@@ -1,0 +1,13 @@
+# Copy to C:\Users\<you>\.wslconfig, then run `wsl --shutdown` in PowerShell and reopen Ubuntu.
+# Limits how much of the PC WSL may use. Adjust to your machine (leave ~4 GB for Windows).
+[wsl2]
+memory=12GB
+processors=6
+swap=4GB
+# Mirrored networking: localhost works both ways between Windows and WSL.
+networkingMode=mirrored
+
+[experimental]
+# Give unused memory back to Windows.
+autoMemoryReclaim=gradual
+sparseVhd=true

@@ -1,0 +1,3523 @@
+customer_id,date,score,comment
+C0001,2025-03-31,10,
+C0001,2025-06-30,7,
+C0001,2026-03-31,6,
+C0001,2026-06-30,8,"Good, but a bit expensive."
+C0001,2026-12-31,8,"Works, some features missing."
+C0002,2025-12-31,8,"Works, some features missing."
+C0002,2026-03-31,9,
+C0002,2026-09-30,8,"Works, some features missing."
+C0002,2026-12-31,5,Too many sync problems.
+C0003,2025-03-31,10,
+C0003,2025-06-30,10,"Great tool, the team loves it."
+C0003,2025-09-30,10,
+C0003,2025-12-31,10,Saves us hours every week.
+C0003,2026-12-31,10,"Great tool, the team loves it."
+C0004,2025-03-31,8,"Works, some features missing."
+C0004,2025-12-31,9,"Great tool, the team loves it."
+C0004,2026-06-30,9,Easy to use and support is fast.
+C0004,2026-09-30,7,"OK overall, reporting could be faster."
+C0005,2026-09-30,6,Not worth the price for us.
+C0006,2025-03-31,6,Support takes too long.
+C0006,2025-09-30,10,
+C0006,2025-12-31,7,"Works, some features missing."
+C0006,2026-06-30,6,Not worth the price for us.
+C0006,2026-12-31,7,"OK overall, reporting could be faster."
+C0007,2025-06-30,8,"OK overall, reporting could be faster."
+C0007,2025-09-30,8,"Works, some features missing."
+C0007,2026-09-30,8,"Works, some features missing."
+C0007,2026-12-31,7,
+C0008,2025-12-31,10,"Great tool, the team loves it."
+C0008,2026-03-31,10,
+C0008,2026-12-31,9,Saves us hours every week.
+C0009,2026-09-30,7,"OK overall, reporting could be faster."
+C0009,2026-12-31,8,"Good, but a bit expensive."
+C0010,2026-09-30,9,
+C0011,2025-03-31,7,"OK overall, reporting could be faster."
+C0011,2025-09-30,8,"Good, but a bit expensive."
+C0011,2026-03-31,8,
+C0011,2026-06-30,8,
+C0011,2026-09-30,4,
+C0011,2026-12-31,5,Too many sync problems.
+C0012,2025-03-31,6,Not worth the price for us.
+C0013,2026-06-30,10,
+C0014,2025-03-31,6,Too many sync problems.
+C0015,2025-03-31,9,
+C0015,2026-03-31,8,
+C0015,2026-12-31,10,
+C0016,2026-06-30,9,Easy to use and support is fast.
+C0016,2026-09-30,9,"Great tool, the team loves it."
+C0016,2026-12-31,10,"Great tool, the team loves it."
+C0017,2025-03-31,6,
+C0018,2025-03-31,7,"Works, some features missing."
+C0018,2025-06-30,8,
+C0018,2025-09-30,7,
+C0018,2026-03-31,6,Hard to get the team to use it.
+C0018,2026-09-30,7,
+C0018,2026-12-31,8,"OK overall, reporting could be faster."
+C0019,2025-06-30,6,
+C0019,2025-09-30,8,"OK overall, reporting could be faster."
+C0019,2025-12-31,9,"Great tool, the team loves it."
+C0019,2026-03-31,7,"Good, but a bit expensive."
+C0019,2026-06-30,9,Easy to use and support is fast.
+C0019,2026-12-31,10,
+C0020,2025-06-30,8,"OK overall, reporting could be faster."
+C0020,2025-12-31,9,
+C0020,2026-09-30,7,"Good, but a bit expensive."
+C0020,2026-12-31,8,"Good, but a bit expensive."
+C0022,2025-03-31,7,"Works, some features missing."
+C0022,2025-09-30,7,"Works, some features missing."
+C0022,2026-06-30,3,Not worth the price for us.
+C0023,2025-03-31,6,Support takes too long.
+C0024,2025-03-31,9,Saves us hours every week.
+C0024,2025-06-30,8,"Good, but a bit expensive."
+C0024,2025-12-31,9,Easy to use and support is fast.
+C0024,2026-06-30,8,"OK overall, reporting could be faster."
+C0024,2026-09-30,7,"Works, some features missing."
+C0024,2026-12-31,7,
+C0025,2025-03-31,9,
+C0025,2025-06-30,9,
+C0025,2025-09-30,9,
+C0025,2025-12-31,9,"Great tool, the team loves it."
+C0025,2026-03-31,7,"Works, some features missing."
+C0025,2026-06-30,9,Easy to use and support is fast.
+C0025,2026-09-30,6,
+C0026,2026-03-31,8,"Good, but a bit expensive."
+C0026,2026-06-30,9,
+C0027,2025-03-31,7,
+C0027,2025-06-30,9,Easy to use and support is fast.
+C0027,2026-09-30,7,"OK overall, reporting could be faster."
+C0027,2026-12-31,8,"Good, but a bit expensive."
+C0028,2025-09-30,10,Easy to use and support is fast.
+C0028,2025-12-31,8,"OK overall, reporting could be faster."
+C0028,2026-09-30,5,
+C0028,2026-12-31,5,
+C0029,2025-06-30,7,
+C0029,2025-09-30,6,Not worth the price for us.
+C0029,2026-03-31,6,
+C0029,2026-09-30,8,
+C0030,2025-06-30,8,
+C0030,2025-09-30,7,
+C0030,2026-06-30,8,"OK overall, reporting could be faster."
+C0030,2026-09-30,8,"OK overall, reporting could be faster."
+C0031,2025-03-31,9,"Great tool, the team loves it."
+C0031,2025-06-30,10,
+C0031,2025-09-30,8,"OK overall, reporting could be faster."
+C0031,2025-12-31,8,"Works, some features missing."
+C0031,2026-03-31,8,
+C0032,2025-06-30,6,
+C0032,2026-03-31,4,Too many sync problems.
+C0033,2025-03-31,8,
+C0033,2025-06-30,9,Easy to use and support is fast.
+C0033,2025-09-30,9,Easy to use and support is fast.
+C0033,2026-06-30,8,"OK overall, reporting could be faster."
+C0033,2026-09-30,6,Hard to get the team to use it.
+C0033,2026-12-31,8,"Good, but a bit expensive."
+C0034,2025-06-30,5,Too many sync problems.
+C0035,2026-03-31,9,"Great tool, the team loves it."
+C0035,2026-06-30,9,Easy to use and support is fast.
+C0036,2026-06-30,10,Saves us hours every week.
+C0036,2026-12-31,8,
+C0037,2025-03-31,10,Saves us hours every week.
+C0037,2025-12-31,9,"Great tool, the team loves it."
+C0037,2026-06-30,9,Saves us hours every week.
+C0037,2026-09-30,7,
+C0037,2026-12-31,9,
+C0038,2025-03-31,10,Saves us hours every week.
+C0038,2025-06-30,9,Easy to use and support is fast.
+C0038,2026-06-30,10,
+C0038,2026-09-30,10,"Great tool, the team loves it."
+C0038,2026-12-31,8,"Good, but a bit expensive."
+C0039,2026-09-30,9,
+C0039,2026-12-31,9,"Great tool, the team loves it."
+C0040,2025-06-30,6,Not worth the price for us.
+C0040,2025-12-31,8,
+C0040,2026-03-31,7,"Works, some features missing."
+C0040,2026-06-30,7,"Good, but a bit expensive."
+C0040,2026-12-31,6,Too many sync problems.
+C0041,2026-03-31,8,
+C0042,2025-03-31,7,
+C0042,2025-09-30,8,"OK overall, reporting could be faster."
+C0042,2025-12-31,6,Support takes too long.
+C0043,2026-06-30,9,
+C0044,2025-06-30,7,
+C0044,2025-09-30,7,"Good, but a bit expensive."
+C0044,2026-03-31,7,"Good, but a bit expensive."
+C0044,2026-06-30,8,"Good, but a bit expensive."
+C0045,2025-12-31,9,"Great tool, the team loves it."
+C0045,2026-06-30,6,
+C0045,2026-09-30,7,"Good, but a bit expensive."
+C0046,2025-03-31,6,Hard to get the team to use it.
+C0046,2025-06-30,6,
+C0046,2025-12-31,6,
+C0047,2025-03-31,6,
+C0047,2025-06-30,3,
+C0048,2025-03-31,9,
+C0048,2025-06-30,7,
+C0049,2025-06-30,8,
+C0049,2025-09-30,5,Hard to get the team to use it.
+C0049,2025-12-31,6,Hard to get the team to use it.
+C0049,2026-03-31,5,Hard to get the team to use it.
+C0050,2025-03-31,7,
+C0050,2025-06-30,9,Easy to use and support is fast.
+C0050,2025-09-30,8,"Good, but a bit expensive."
+C0050,2026-09-30,8,
+C0051,2026-12-31,8,
+C0052,2025-03-31,5,Too many sync problems.
+C0054,2025-03-31,6,Support takes too long.
+C0055,2026-03-31,10,Easy to use and support is fast.
+C0056,2025-03-31,10,
+C0056,2025-06-30,8,"Works, some features missing."
+C0056,2025-09-30,8,"OK overall, reporting could be faster."
+C0056,2026-06-30,8,"Good, but a bit expensive."
+C0056,2026-09-30,8,"Good, but a bit expensive."
+C0057,2025-03-31,9,
+C0057,2025-06-30,9,Saves us hours every week.
+C0057,2025-09-30,9,
+C0057,2026-09-30,10,
+C0058,2026-09-30,10,Easy to use and support is fast.
+C0058,2026-12-31,9,Saves us hours every week.
+C0059,2026-12-31,5,
+C0060,2025-06-30,10,"Great tool, the team loves it."
+C0060,2025-12-31,10,Saves us hours every week.
+C0060,2026-09-30,9,Easy to use and support is fast.
+C0061,2025-03-31,8,
+C0061,2025-09-30,8,
+C0061,2025-12-31,7,
+C0061,2026-03-31,7,
+C0061,2026-06-30,6,
+C0063,2026-09-30,9,"Great tool, the team loves it."
+C0064,2025-03-31,10,"Great tool, the team loves it."
+C0064,2025-06-30,8,"Good, but a bit expensive."
+C0065,2025-06-30,5,Not worth the price for us.
+C0065,2025-09-30,7,"OK overall, reporting could be faster."
+C0065,2025-12-31,6,
+C0065,2026-03-31,6,Too many sync problems.
+C0066,2025-06-30,7,"Good, but a bit expensive."
+C0066,2025-09-30,5,
+C0066,2026-03-31,3,
+C0067,2026-06-30,10,"Great tool, the team loves it."
+C0067,2026-12-31,7,"Good, but a bit expensive."
+C0068,2025-03-31,7,"Works, some features missing."
+C0069,2025-12-31,6,
+C0069,2026-06-30,9,"Great tool, the team loves it."
+C0069,2026-09-30,6,Too many sync problems.
+C0069,2026-12-31,6,Support takes too long.
+C0070,2025-03-31,8,"Works, some features missing."
+C0070,2025-09-30,7,"Works, some features missing."
+C0070,2025-12-31,7,
+C0070,2026-03-31,6,Support takes too long.
+C0070,2026-06-30,10,
+C0070,2026-12-31,8,
+C0071,2026-03-31,7,
+C0071,2026-06-30,6,Too many sync problems.
+C0071,2026-09-30,8,
+C0071,2026-12-31,6,Support takes too long.
+C0072,2026-06-30,10,Saves us hours every week.
+C0072,2026-09-30,10,Easy to use and support is fast.
+C0072,2026-12-31,9,"Great tool, the team loves it."
+C0073,2025-03-31,9,Easy to use and support is fast.
+C0073,2025-06-30,7,"Works, some features missing."
+C0073,2025-09-30,8,
+C0073,2025-12-31,9,
+C0073,2026-03-31,7,
+C0073,2026-06-30,8,"Works, some features missing."
+C0073,2026-09-30,10,Easy to use and support is fast.
+C0073,2026-12-31,7,"OK overall, reporting could be faster."
+C0074,2025-09-30,6,Not worth the price for us.
+C0075,2026-12-31,9,
+C0076,2025-03-31,8,"Good, but a bit expensive."
+C0076,2025-12-31,6,Too many sync problems.
+C0077,2025-03-31,8,
+C0078,2026-03-31,9,
+C0078,2026-06-30,9,"Great tool, the team loves it."
+C0078,2026-12-31,8,
+C0079,2025-06-30,7,
+C0079,2026-03-31,7,"OK overall, reporting could be faster."
+C0079,2026-06-30,8,"Good, but a bit expensive."
+C0079,2026-12-31,7,"OK overall, reporting could be faster."
+C0080,2025-09-30,7,"Works, some features missing."
+C0080,2025-12-31,6,
+C0080,2026-03-31,4,Hard to get the team to use it.
+C0081,2026-09-30,5,Not worth the price for us.
+C0082,2026-03-31,9,
+C0082,2026-06-30,9,Easy to use and support is fast.
+C0082,2026-09-30,10,Saves us hours every week.
+C0082,2026-12-31,10,Easy to use and support is fast.
+C0083,2025-03-31,7,
+C0083,2025-09-30,4,
+C0083,2025-12-31,5,
+C0084,2025-09-30,6,Too many sync problems.
+C0084,2026-03-31,7,
+C0085,2025-06-30,9,
+C0085,2025-09-30,8,"OK overall, reporting could be faster."
+C0085,2025-12-31,4,
+C0085,2026-03-31,6,Too many sync problems.
+C0087,2025-09-30,10,
+C0087,2025-12-31,10,Saves us hours every week.
+C0087,2026-12-31,5,Support takes too long.
+C0088,2025-06-30,10,Saves us hours every week.
+C0088,2025-12-31,8,
+C0089,2026-03-31,5,
+C0090,2025-12-31,7,
+C0090,2026-06-30,9,Saves us hours every week.
+C0091,2025-03-31,8,"Good, but a bit expensive."
+C0091,2025-09-30,9,Saves us hours every week.
+C0091,2025-12-31,9,"Great tool, the team loves it."
+C0091,2026-09-30,8,"Works, some features missing."
+C0091,2026-12-31,9,"Great tool, the team loves it."
+C0092,2025-03-31,7,
+C0092,2025-06-30,8,
+C0092,2026-06-30,6,Hard to get the team to use it.
+C0093,2026-03-31,10,
+C0093,2026-09-30,9,Saves us hours every week.
+C0094,2025-03-31,10,Easy to use and support is fast.
+C0094,2025-06-30,8,
+C0094,2025-09-30,9,Saves us hours every week.
+C0094,2025-12-31,9,
+C0094,2026-06-30,8,"OK overall, reporting could be faster."
+C0094,2026-09-30,9,Saves us hours every week.
+C0095,2025-03-31,8,"OK overall, reporting could be faster."
+C0096,2025-09-30,10,Easy to use and support is fast.
+C0096,2026-06-30,7,"OK overall, reporting could be faster."
+C0097,2025-06-30,8,
+C0097,2025-09-30,10,
+C0097,2025-12-31,8,
+C0097,2026-03-31,5,Too many sync problems.
+C0097,2026-06-30,8,"OK overall, reporting could be faster."
+C0100,2026-06-30,10,"Great tool, the team loves it."
+C0100,2026-09-30,10,Easy to use and support is fast.
+C0100,2026-12-31,9,
+C0101,2025-06-30,7,"Works, some features missing."
+C0101,2025-12-31,6,Hard to get the team to use it.
+C0101,2026-03-31,6,Not worth the price for us.
+C0102,2025-06-30,8,"OK overall, reporting could be faster."
+C0102,2025-12-31,6,Not worth the price for us.
+C0103,2026-03-31,8,"OK overall, reporting could be faster."
+C0103,2026-06-30,6,Hard to get the team to use it.
+C0103,2026-09-30,7,
+C0103,2026-12-31,7,
+C0104,2025-03-31,9,
+C0104,2025-09-30,10,
+C0104,2025-12-31,7,"Good, but a bit expensive."
+C0104,2026-03-31,8,"Good, but a bit expensive."
+C0104,2026-06-30,9,Easy to use and support is fast.
+C0104,2026-12-31,6,Support takes too long.
+C0105,2026-09-30,7,"OK overall, reporting could be faster."
+C0105,2026-12-31,9,Saves us hours every week.
+C0106,2025-03-31,7,
+C0106,2025-09-30,7,"OK overall, reporting could be faster."
+C0106,2025-12-31,7,
+C0107,2025-12-31,8,
+C0107,2026-03-31,9,Easy to use and support is fast.
+C0107,2026-06-30,5,Too many sync problems.
+C0107,2026-09-30,4,Too many sync problems.
+C0108,2025-03-31,7,"Works, some features missing."
+C0109,2026-09-30,6,
+C0109,2026-12-31,7,"OK overall, reporting could be faster."
+C0111,2026-09-30,8,
+C0111,2026-12-31,9,"Great tool, the team loves it."
+C0112,2026-09-30,6,Too many sync problems.
+C0112,2026-12-31,8,
+C0113,2025-03-31,8,"Good, but a bit expensive."
+C0113,2025-06-30,7,"Works, some features missing."
+C0113,2025-09-30,8,
+C0113,2025-12-31,8,
+C0113,2026-03-31,9,Saves us hours every week.
+C0113,2026-12-31,4,
+C0114,2025-03-31,7,
+C0114,2025-06-30,8,"OK overall, reporting could be faster."
+C0114,2025-09-30,6,Hard to get the team to use it.
+C0114,2025-12-31,5,Too many sync problems.
+C0114,2026-03-31,5,
+C0115,2025-06-30,8,"Works, some features missing."
+C0115,2025-09-30,9,
+C0115,2025-12-31,8,
+C0115,2026-03-31,8,"Good, but a bit expensive."
+C0115,2026-06-30,7,
+C0115,2026-09-30,7,"Good, but a bit expensive."
+C0115,2026-12-31,5,Support takes too long.
+C0116,2026-03-31,7,"Works, some features missing."
+C0116,2026-06-30,6,Hard to get the team to use it.
+C0117,2025-03-31,9,
+C0117,2025-12-31,8,
+C0117,2026-06-30,10,Saves us hours every week.
+C0118,2025-03-31,7,
+C0118,2025-06-30,10,Easy to use and support is fast.
+C0118,2026-06-30,8,
+C0118,2026-09-30,8,"OK overall, reporting could be faster."
+C0119,2025-03-31,6,
+C0119,2025-06-30,7,
+C0119,2025-09-30,8,"Works, some features missing."
+C0119,2025-12-31,4,
+C0119,2026-03-31,5,Too many sync problems.
+C0119,2026-06-30,7,
+C0119,2026-09-30,6,
+C0119,2026-12-31,3,
+C0120,2026-06-30,8,"Works, some features missing."
+C0121,2025-03-31,5,Not worth the price for us.
+C0122,2026-03-31,7,
+C0122,2026-06-30,7,"Works, some features missing."
+C0122,2026-09-30,5,
+C0123,2026-03-31,7,
+C0123,2026-06-30,8,"OK overall, reporting could be faster."
+C0123,2026-09-30,8,"Good, but a bit expensive."
+C0123,2026-12-31,8,"Good, but a bit expensive."
+C0124,2025-03-31,5,
+C0124,2025-09-30,7,"OK overall, reporting could be faster."
+C0124,2026-06-30,8,"Good, but a bit expensive."
+C0124,2026-09-30,8,"Good, but a bit expensive."
+C0125,2025-09-30,7,"Good, but a bit expensive."
+C0125,2025-12-31,9,Saves us hours every week.
+C0125,2026-06-30,10,Easy to use and support is fast.
+C0125,2026-09-30,7,"OK overall, reporting could be faster."
+C0126,2025-03-31,6,Not worth the price for us.
+C0127,2025-03-31,7,
+C0127,2025-06-30,8,
+C0127,2026-03-31,10,Easy to use and support is fast.
+C0127,2026-12-31,7,
+C0128,2025-06-30,7,"OK overall, reporting could be faster."
+C0128,2025-09-30,7,"Works, some features missing."
+C0128,2026-03-31,6,Hard to get the team to use it.
+C0129,2025-03-31,4,
+C0129,2025-06-30,6,Not worth the price for us.
+C0130,2025-03-31,8,"Works, some features missing."
+C0130,2025-06-30,7,"OK overall, reporting could be faster."
+C0130,2025-09-30,5,Support takes too long.
+C0130,2025-12-31,3,Not worth the price for us.
+C0131,2026-09-30,7,
+C0132,2025-06-30,9,"Great tool, the team loves it."
+C0132,2026-06-30,9,Saves us hours every week.
+C0132,2026-09-30,9,Saves us hours every week.
+C0132,2026-12-31,9,"Great tool, the team loves it."
+C0133,2025-03-31,7,
+C0133,2025-06-30,8,"OK overall, reporting could be faster."
+C0133,2025-09-30,8,
+C0134,2026-09-30,8,
+C0135,2025-03-31,6,Hard to get the team to use it.
+C0135,2025-06-30,7,
+C0135,2025-09-30,5,Hard to get the team to use it.
+C0135,2025-12-31,4,
+C0136,2025-03-31,10,
+C0136,2025-09-30,10,Saves us hours every week.
+C0136,2026-03-31,9,"Great tool, the team loves it."
+C0136,2026-06-30,8,
+C0136,2026-12-31,9,Saves us hours every week.
+C0137,2025-03-31,5,Not worth the price for us.
+C0137,2025-06-30,7,
+C0137,2025-09-30,5,
+C0138,2025-03-31,9,
+C0138,2025-06-30,6,
+C0138,2025-09-30,7,"Works, some features missing."
+C0138,2026-03-31,7,"Good, but a bit expensive."
+C0138,2026-09-30,6,
+C0138,2026-12-31,7,"OK overall, reporting could be faster."
+C0139,2025-03-31,10,"Great tool, the team loves it."
+C0139,2025-06-30,9,
+C0139,2026-03-31,7,
+C0139,2026-09-30,9,Saves us hours every week.
+C0139,2026-12-31,8,
+C0140,2026-09-30,5,Too many sync problems.
+C0140,2026-12-31,9,Saves us hours every week.
+C0142,2025-03-31,10,Easy to use and support is fast.
+C0142,2025-06-30,9,"Great tool, the team loves it."
+C0142,2025-12-31,8,
+C0142,2026-03-31,8,"Works, some features missing."
+C0142,2026-09-30,10,Saves us hours every week.
+C0142,2026-12-31,8,
+C0143,2025-03-31,9,Easy to use and support is fast.
+C0143,2025-09-30,6,Too many sync problems.
+C0143,2025-12-31,7,"Good, but a bit expensive."
+C0143,2026-12-31,7,
+C0144,2025-06-30,6,
+C0144,2025-12-31,8,
+C0145,2025-09-30,10,Saves us hours every week.
+C0145,2026-09-30,10,Saves us hours every week.
+C0145,2026-12-31,8,"OK overall, reporting could be faster."
+C0146,2025-12-31,10,"Great tool, the team loves it."
+C0146,2026-03-31,9,
+C0146,2026-06-30,9,
+C0146,2026-09-30,8,"OK overall, reporting could be faster."
+C0147,2025-12-31,7,"Good, but a bit expensive."
+C0147,2026-03-31,8,"OK overall, reporting could be faster."
+C0147,2026-06-30,8,"Good, but a bit expensive."
+C0147,2026-09-30,8,"Works, some features missing."
+C0148,2025-06-30,7,"Good, but a bit expensive."
+C0149,2025-09-30,7,
+C0149,2026-03-31,5,Support takes too long.
+C0149,2026-06-30,6,Support takes too long.
+C0149,2026-09-30,8,"OK overall, reporting could be faster."
+C0149,2026-12-31,7,
+C0150,2025-06-30,10,Saves us hours every week.
+C0150,2025-12-31,10,"Great tool, the team loves it."
+C0150,2026-03-31,10,Easy to use and support is fast.
+C0150,2026-06-30,9,Easy to use and support is fast.
+C0150,2026-09-30,10,"Great tool, the team loves it."
+C0150,2026-12-31,10,Saves us hours every week.
+C0152,2025-06-30,10,Saves us hours every week.
+C0152,2026-03-31,10,
+C0152,2026-06-30,5,Support takes too long.
+C0153,2025-06-30,7,"Works, some features missing."
+C0153,2026-06-30,8,"Works, some features missing."
+C0153,2026-12-31,6,
+C0154,2025-03-31,8,"OK overall, reporting could be faster."
+C0154,2025-06-30,6,Support takes too long.
+C0154,2025-09-30,5,
+C0154,2025-12-31,5,
+C0155,2025-09-30,10,
+C0155,2026-03-31,8,
+C0155,2026-06-30,7,"OK overall, reporting could be faster."
+C0155,2026-09-30,7,"Works, some features missing."
+C0156,2025-12-31,10,Saves us hours every week.
+C0156,2026-06-30,9,Saves us hours every week.
+C0156,2026-09-30,9,"Great tool, the team loves it."
+C0157,2026-12-31,6,Support takes too long.
+C0158,2025-03-31,7,
+C0159,2025-03-31,8,"Good, but a bit expensive."
+C0159,2025-09-30,9,"Great tool, the team loves it."
+C0159,2025-12-31,9,
+C0159,2026-03-31,10,Easy to use and support is fast.
+C0159,2026-12-31,6,Not worth the price for us.
+C0160,2025-09-30,5,
+C0160,2026-03-31,6,Too many sync problems.
+C0161,2025-09-30,10,Saves us hours every week.
+C0161,2026-03-31,10,Easy to use and support is fast.
+C0161,2026-09-30,7,"OK overall, reporting could be faster."
+C0161,2026-12-31,6,
+C0162,2025-06-30,8,"OK overall, reporting could be faster."
+C0162,2025-09-30,7,
+C0162,2026-03-31,8,"Good, but a bit expensive."
+C0162,2026-12-31,8,
+C0163,2026-03-31,9,
+C0163,2026-12-31,8,"Works, some features missing."
+C0164,2025-03-31,8,
+C0164,2025-06-30,9,Saves us hours every week.
+C0164,2025-12-31,6,
+C0166,2025-12-31,10,Saves us hours every week.
+C0166,2026-03-31,9,
+C0166,2026-06-30,7,"OK overall, reporting could be faster."
+C0166,2026-09-30,9,"Great tool, the team loves it."
+C0167,2026-06-30,10,Saves us hours every week.
+C0167,2026-09-30,8,
+C0168,2025-03-31,9,Saves us hours every week.
+C0168,2025-06-30,9,Easy to use and support is fast.
+C0168,2025-12-31,5,Not worth the price for us.
+C0168,2026-03-31,5,
+C0168,2026-06-30,7,"Works, some features missing."
+C0169,2025-09-30,5,Too many sync problems.
+C0169,2026-06-30,6,
+C0169,2026-12-31,7,"Works, some features missing."
+C0170,2025-12-31,10,
+C0170,2026-12-31,9,
+C0171,2025-06-30,5,
+C0171,2025-09-30,4,
+C0172,2025-03-31,10,"Great tool, the team loves it."
+C0172,2025-06-30,9,"Great tool, the team loves it."
+C0172,2025-09-30,8,"Good, but a bit expensive."
+C0172,2025-12-31,6,Hard to get the team to use it.
+C0172,2026-03-31,6,Too many sync problems.
+C0172,2026-06-30,7,"Good, but a bit expensive."
+C0172,2026-09-30,9,"Great tool, the team loves it."
+C0172,2026-12-31,9,
+C0173,2026-09-30,7,"OK overall, reporting could be faster."
+C0174,2025-12-31,4,Hard to get the team to use it.
+C0175,2026-06-30,10,Saves us hours every week.
+C0175,2026-09-30,8,
+C0175,2026-12-31,9,Saves us hours every week.
+C0176,2026-03-31,10,Saves us hours every week.
+C0176,2026-06-30,10,"Great tool, the team loves it."
+C0177,2025-06-30,6,
+C0177,2025-12-31,7,"Good, but a bit expensive."
+C0178,2026-06-30,8,
+C0178,2026-09-30,8,
+C0178,2026-12-31,8,
+C0179,2025-09-30,9,Easy to use and support is fast.
+C0179,2025-12-31,7,
+C0179,2026-03-31,7,
+C0179,2026-06-30,8,
+C0180,2025-03-31,8,"OK overall, reporting could be faster."
+C0180,2025-09-30,6,Too many sync problems.
+C0181,2026-06-30,7,
+C0181,2026-09-30,7,
+C0181,2026-12-31,9,Easy to use and support is fast.
+C0182,2026-06-30,8,"Works, some features missing."
+C0183,2025-03-31,5,Hard to get the team to use it.
+C0183,2025-12-31,9,Easy to use and support is fast.
+C0183,2026-03-31,9,
+C0183,2026-06-30,8,"Works, some features missing."
+C0183,2026-09-30,6,Not worth the price for us.
+C0184,2025-03-31,6,Hard to get the team to use it.
+C0184,2025-09-30,8,
+C0184,2025-12-31,8,"Works, some features missing."
+C0184,2026-03-31,7,"Good, but a bit expensive."
+C0184,2026-09-30,5,Too many sync problems.
+C0185,2025-06-30,8,"Works, some features missing."
+C0185,2025-12-31,9,"Great tool, the team loves it."
+C0185,2026-06-30,7,"Works, some features missing."
+C0185,2026-09-30,9,Easy to use and support is fast.
+C0185,2026-12-31,7,"OK overall, reporting could be faster."
+C0186,2026-06-30,6,
+C0186,2026-09-30,7,
+C0186,2026-12-31,6,Support takes too long.
+C0187,2025-06-30,7,"Works, some features missing."
+C0187,2025-12-31,5,Support takes too long.
+C0187,2026-03-31,5,Hard to get the team to use it.
+C0187,2026-06-30,5,Hard to get the team to use it.
+C0188,2025-03-31,10,
+C0188,2025-12-31,8,"OK overall, reporting could be faster."
+C0188,2026-06-30,8,"Works, some features missing."
+C0188,2026-09-30,7,"Good, but a bit expensive."
+C0189,2025-06-30,8,"Good, but a bit expensive."
+C0189,2026-06-30,5,
+C0191,2025-06-30,10,"Great tool, the team loves it."
+C0191,2025-09-30,10,
+C0191,2026-03-31,9,
+C0191,2026-06-30,7,"OK overall, reporting could be faster."
+C0192,2026-09-30,10,
+C0192,2026-12-31,9,
+C0193,2025-03-31,9,Saves us hours every week.
+C0193,2025-06-30,5,Not worth the price for us.
+C0194,2025-03-31,7,"Good, but a bit expensive."
+C0194,2025-06-30,7,"Works, some features missing."
+C0194,2025-09-30,7,"Good, but a bit expensive."
+C0194,2026-03-31,8,"OK overall, reporting could be faster."
+C0196,2025-03-31,7,
+C0196,2025-09-30,6,
+C0196,2025-12-31,6,Support takes too long.
+C0197,2025-09-30,7,"Works, some features missing."
+C0197,2026-06-30,7,
+C0198,2025-03-31,5,Not worth the price for us.
+C0198,2025-06-30,7,"OK overall, reporting could be faster."
+C0198,2026-03-31,3,
+C0198,2026-06-30,5,Hard to get the team to use it.
+C0199,2025-12-31,10,Easy to use and support is fast.
+C0199,2026-12-31,9,Easy to use and support is fast.
+C0200,2025-03-31,9,"Great tool, the team loves it."
+C0200,2026-03-31,10,Saves us hours every week.
+C0200,2026-09-30,9,"Great tool, the team loves it."
+C0200,2026-12-31,8,"Good, but a bit expensive."
+C0201,2025-06-30,9,
+C0201,2025-09-30,8,"OK overall, reporting could be faster."
+C0201,2026-03-31,5,Hard to get the team to use it.
+C0201,2026-09-30,7,"Good, but a bit expensive."
+C0202,2026-06-30,7,"OK overall, reporting could be faster."
+C0202,2026-09-30,7,"OK overall, reporting could be faster."
+C0202,2026-12-31,7,
+C0203,2025-03-31,8,"Works, some features missing."
+C0203,2025-06-30,8,"Good, but a bit expensive."
+C0203,2025-09-30,8,"OK overall, reporting could be faster."
+C0203,2026-12-31,4,
+C0204,2025-12-31,6,Too many sync problems.
+C0206,2026-06-30,7,
+C0206,2026-09-30,7,"Works, some features missing."
+C0206,2026-12-31,6,
+C0207,2025-03-31,5,Support takes too long.
+C0208,2026-03-31,7,"Works, some features missing."
+C0208,2026-06-30,8,"OK overall, reporting could be faster."
+C0208,2026-12-31,8,
+C0209,2025-03-31,10,
+C0209,2025-12-31,10,
+C0209,2026-03-31,8,"Good, but a bit expensive."
+C0209,2026-12-31,8,
+C0210,2025-06-30,8,"OK overall, reporting could be faster."
+C0210,2025-09-30,6,Not worth the price for us.
+C0211,2026-06-30,10,Easy to use and support is fast.
+C0211,2026-12-31,9,Saves us hours every week.
+C0212,2026-09-30,7,"Good, but a bit expensive."
+C0213,2025-03-31,8,
+C0213,2025-06-30,10,Saves us hours every week.
+C0213,2025-12-31,10,
+C0213,2026-03-31,8,"Works, some features missing."
+C0213,2026-06-30,6,
+C0214,2025-03-31,9,
+C0214,2025-06-30,10,"Great tool, the team loves it."
+C0214,2026-03-31,7,
+C0214,2026-12-31,5,Not worth the price for us.
+C0215,2025-06-30,7,
+C0215,2025-09-30,6,
+C0215,2025-12-31,6,Not worth the price for us.
+C0215,2026-03-31,7,"Works, some features missing."
+C0215,2026-06-30,5,
+C0216,2025-03-31,10,"Great tool, the team loves it."
+C0216,2025-09-30,10,"Great tool, the team loves it."
+C0216,2026-06-30,10,Saves us hours every week.
+C0217,2025-03-31,8,"Works, some features missing."
+C0217,2026-06-30,8,
+C0217,2026-09-30,9,
+C0217,2026-12-31,6,
+C0218,2025-12-31,8,
+C0218,2026-03-31,8,"OK overall, reporting could be faster."
+C0218,2026-09-30,7,"Works, some features missing."
+C0219,2025-03-31,10,Easy to use and support is fast.
+C0219,2025-09-30,9,Easy to use and support is fast.
+C0219,2026-03-31,7,"Works, some features missing."
+C0220,2025-03-31,9,Easy to use and support is fast.
+C0220,2026-12-31,9,
+C0221,2025-03-31,8,
+C0223,2025-09-30,10,
+C0223,2025-12-31,9,Easy to use and support is fast.
+C0223,2026-06-30,9,"Great tool, the team loves it."
+C0223,2026-12-31,8,
+C0224,2025-12-31,8,"Good, but a bit expensive."
+C0224,2026-06-30,8,"Good, but a bit expensive."
+C0225,2026-06-30,10,Easy to use and support is fast.
+C0225,2026-09-30,7,
+C0225,2026-12-31,7,
+C0226,2025-06-30,7,"OK overall, reporting could be faster."
+C0227,2026-09-30,8,"OK overall, reporting could be faster."
+C0227,2026-12-31,8,"Works, some features missing."
+C0229,2025-06-30,6,Not worth the price for us.
+C0229,2025-09-30,5,
+C0229,2025-12-31,5,Support takes too long.
+C0229,2026-03-31,3,Support takes too long.
+C0230,2026-06-30,7,
+C0230,2026-09-30,7,"OK overall, reporting could be faster."
+C0230,2026-12-31,7,"OK overall, reporting could be faster."
+C0231,2025-09-30,6,Too many sync problems.
+C0232,2025-03-31,7,"Works, some features missing."
+C0232,2025-06-30,8,"OK overall, reporting could be faster."
+C0232,2025-09-30,7,"Good, but a bit expensive."
+C0232,2026-03-31,7,"OK overall, reporting could be faster."
+C0232,2026-06-30,7,"Works, some features missing."
+C0232,2026-12-31,7,
+C0233,2025-03-31,5,Not worth the price for us.
+C0234,2026-09-30,7,"OK overall, reporting could be faster."
+C0236,2025-03-31,8,"Good, but a bit expensive."
+C0236,2026-03-31,7,
+C0237,2025-12-31,9,Saves us hours every week.
+C0237,2026-03-31,10,
+C0237,2026-06-30,8,"Good, but a bit expensive."
+C0237,2026-09-30,7,"OK overall, reporting could be faster."
+C0237,2026-12-31,5,
+C0238,2025-03-31,8,"OK overall, reporting could be faster."
+C0238,2025-12-31,8,"Good, but a bit expensive."
+C0238,2026-06-30,6,Support takes too long.
+C0239,2026-03-31,9,
+C0239,2026-09-30,8,"OK overall, reporting could be faster."
+C0239,2026-12-31,7,
+C0240,2026-09-30,7,"Works, some features missing."
+C0241,2025-06-30,9,
+C0241,2025-09-30,9,
+C0241,2026-03-31,8,
+C0241,2026-09-30,10,
+C0242,2025-03-31,10,
+C0242,2025-09-30,5,
+C0242,2025-12-31,7,
+C0242,2026-06-30,8,
+C0242,2026-09-30,7,"Good, but a bit expensive."
+C0242,2026-12-31,6,Not worth the price for us.
+C0243,2025-09-30,10,
+C0243,2025-12-31,10,Easy to use and support is fast.
+C0243,2026-03-31,10,
+C0243,2026-06-30,8,"OK overall, reporting could be faster."
+C0243,2026-09-30,8,"Works, some features missing."
+C0244,2026-03-31,9,Saves us hours every week.
+C0244,2026-06-30,7,
+C0246,2025-03-31,10,Easy to use and support is fast.
+C0246,2025-12-31,9,"Great tool, the team loves it."
+C0246,2026-03-31,10,
+C0246,2026-06-30,10,
+C0246,2026-12-31,10,
+C0247,2025-12-31,9,Saves us hours every week.
+C0247,2026-12-31,9,Saves us hours every week.
+C0248,2025-03-31,9,"Great tool, the team loves it."
+C0248,2026-06-30,6,
+C0248,2026-12-31,7,"Good, but a bit expensive."
+C0249,2025-03-31,8,"OK overall, reporting could be faster."
+C0249,2025-06-30,10,Easy to use and support is fast.
+C0249,2025-09-30,8,
+C0249,2026-06-30,7,"Works, some features missing."
+C0249,2026-12-31,8,"Good, but a bit expensive."
+C0250,2025-06-30,8,"OK overall, reporting could be faster."
+C0250,2026-03-31,7,"Good, but a bit expensive."
+C0250,2026-06-30,6,Not worth the price for us.
+C0250,2026-09-30,8,
+C0251,2025-06-30,5,Support takes too long.
+C0251,2025-12-31,7,"Good, but a bit expensive."
+C0251,2026-03-31,6,
+C0251,2026-06-30,8,
+C0251,2026-09-30,4,Support takes too long.
+C0253,2025-03-31,10,Easy to use and support is fast.
+C0253,2025-06-30,10,Easy to use and support is fast.
+C0253,2025-09-30,10,
+C0253,2026-03-31,10,Easy to use and support is fast.
+C0253,2026-06-30,10,Easy to use and support is fast.
+C0253,2026-09-30,10,"Great tool, the team loves it."
+C0254,2025-03-31,6,Hard to get the team to use it.
+C0255,2025-03-31,7,"Works, some features missing."
+C0255,2025-12-31,6,Support takes too long.
+C0255,2026-09-30,9,
+C0256,2025-06-30,7,
+C0256,2025-09-30,9,"Great tool, the team loves it."
+C0256,2026-06-30,8,"OK overall, reporting could be faster."
+C0256,2026-09-30,9,
+C0256,2026-12-31,10,
+C0257,2025-12-31,6,
+C0257,2026-03-31,5,Hard to get the team to use it.
+C0257,2026-06-30,5,Support takes too long.
+C0257,2026-09-30,7,"Good, but a bit expensive."
+C0258,2025-12-31,10,
+C0258,2026-06-30,8,"Works, some features missing."
+C0258,2026-09-30,10,Easy to use and support is fast.
+C0259,2025-03-31,4,
+C0260,2025-03-31,7,"OK overall, reporting could be faster."
+C0260,2025-06-30,5,
+C0261,2025-06-30,6,Not worth the price for us.
+C0261,2025-12-31,7,
+C0261,2026-03-31,8,"Good, but a bit expensive."
+C0261,2026-06-30,9,Saves us hours every week.
+C0262,2025-06-30,8,
+C0262,2025-09-30,9,
+C0262,2026-03-31,8,
+C0262,2026-06-30,4,Not worth the price for us.
+C0262,2026-09-30,8,"Good, but a bit expensive."
+C0263,2025-12-31,6,Too many sync problems.
+C0264,2026-09-30,7,"Works, some features missing."
+C0264,2026-12-31,8,
+C0265,2026-03-31,7,"Works, some features missing."
+C0265,2026-06-30,8,
+C0265,2026-12-31,9,
+C0267,2025-09-30,7,"Works, some features missing."
+C0267,2025-12-31,6,
+C0267,2026-09-30,7,"Works, some features missing."
+C0268,2026-06-30,10,
+C0268,2026-09-30,9,Easy to use and support is fast.
+C0268,2026-12-31,9,Easy to use and support is fast.
+C0269,2025-03-31,9,Easy to use and support is fast.
+C0269,2025-06-30,8,"OK overall, reporting could be faster."
+C0269,2026-03-31,2,Not worth the price for us.
+C0270,2025-06-30,9,
+C0270,2025-09-30,6,
+C0270,2025-12-31,5,Too many sync problems.
+C0270,2026-03-31,4,Too many sync problems.
+C0270,2026-06-30,3,Too many sync problems.
+C0270,2026-12-31,3,Support takes too long.
+C0271,2025-03-31,6,
+C0271,2025-06-30,6,
+C0272,2025-06-30,5,Hard to get the team to use it.
+C0273,2025-09-30,8,
+C0273,2025-12-31,7,
+C0273,2026-03-31,7,"Good, but a bit expensive."
+C0274,2025-06-30,8,"Good, but a bit expensive."
+C0274,2025-09-30,7,
+C0274,2025-12-31,8,
+C0274,2026-06-30,6,Too many sync problems.
+C0277,2025-03-31,7,"OK overall, reporting could be faster."
+C0277,2025-06-30,9,Easy to use and support is fast.
+C0278,2026-12-31,9,Saves us hours every week.
+C0279,2025-03-31,9,Easy to use and support is fast.
+C0279,2025-09-30,8,"Works, some features missing."
+C0279,2025-12-31,8,"Good, but a bit expensive."
+C0279,2026-03-31,9,Easy to use and support is fast.
+C0279,2026-06-30,8,"Works, some features missing."
+C0280,2026-06-30,10,
+C0281,2025-03-31,6,Not worth the price for us.
+C0281,2025-12-31,6,Support takes too long.
+C0281,2026-03-31,6,Too many sync problems.
+C0281,2026-09-30,6,
+C0282,2025-03-31,7,
+C0282,2025-06-30,8,"OK overall, reporting could be faster."
+C0282,2026-12-31,7,"OK overall, reporting could be faster."
+C0283,2025-12-31,7,"OK overall, reporting could be faster."
+C0283,2026-06-30,5,Not worth the price for us.
+C0284,2025-03-31,9,"Great tool, the team loves it."
+C0284,2025-06-30,9,"Great tool, the team loves it."
+C0284,2025-12-31,9,Saves us hours every week.
+C0285,2026-03-31,8,"OK overall, reporting could be faster."
+C0286,2025-03-31,8,"Works, some features missing."
+C0286,2025-06-30,9,Easy to use and support is fast.
+C0286,2025-09-30,7,"OK overall, reporting could be faster."
+C0286,2026-09-30,8,
+C0286,2026-12-31,8,"Works, some features missing."
+C0288,2025-12-31,6,
+C0288,2026-09-30,8,
+C0288,2026-12-31,8,
+C0289,2025-03-31,10,
+C0289,2025-06-30,9,Saves us hours every week.
+C0289,2025-09-30,9,"Great tool, the team loves it."
+C0289,2025-12-31,9,
+C0289,2026-06-30,7,"Works, some features missing."
+C0289,2026-12-31,8,
+C0290,2025-09-30,10,
+C0290,2026-06-30,7,
+C0290,2026-09-30,8,"Good, but a bit expensive."
+C0290,2026-12-31,8,"Good, but a bit expensive."
+C0291,2025-03-31,7,"Works, some features missing."
+C0291,2025-06-30,8,
+C0291,2026-06-30,8,"Good, but a bit expensive."
+C0291,2026-12-31,9,
+C0292,2025-12-31,7,"Works, some features missing."
+C0292,2026-06-30,7,"Works, some features missing."
+C0292,2026-09-30,8,"OK overall, reporting could be faster."
+C0293,2025-09-30,5,
+C0293,2026-06-30,5,
+C0294,2025-06-30,9,
+C0294,2025-09-30,7,"Good, but a bit expensive."
+C0294,2025-12-31,5,Too many sync problems.
+C0296,2025-09-30,9,"Great tool, the team loves it."
+C0296,2026-03-31,10,Saves us hours every week.
+C0296,2026-06-30,10,
+C0296,2026-09-30,7,"OK overall, reporting could be faster."
+C0297,2026-06-30,7,"Good, but a bit expensive."
+C0297,2026-09-30,8,"OK overall, reporting could be faster."
+C0297,2026-12-31,6,
+C0298,2025-09-30,7,"Good, but a bit expensive."
+C0298,2025-12-31,7,"Good, but a bit expensive."
+C0298,2026-03-31,7,"OK overall, reporting could be faster."
+C0298,2026-06-30,8,"Good, but a bit expensive."
+C0299,2025-03-31,8,
+C0299,2025-09-30,8,"OK overall, reporting could be faster."
+C0299,2025-12-31,9,
+C0299,2026-06-30,8,"Works, some features missing."
+C0300,2025-06-30,10,Saves us hours every week.
+C0300,2025-09-30,8,"OK overall, reporting could be faster."
+C0300,2025-12-31,10,"Great tool, the team loves it."
+C0300,2026-03-31,8,"Works, some features missing."
+C0300,2026-09-30,7,"OK overall, reporting could be faster."
+C0300,2026-12-31,5,Not worth the price for us.
+C0301,2025-03-31,10,Saves us hours every week.
+C0301,2025-06-30,6,Hard to get the team to use it.
+C0301,2025-09-30,7,
+C0302,2026-03-31,7,
+C0303,2025-03-31,10,Easy to use and support is fast.
+C0303,2026-06-30,7,"Works, some features missing."
+C0304,2025-03-31,9,
+C0304,2025-09-30,7,"Good, but a bit expensive."
+C0304,2026-03-31,9,Easy to use and support is fast.
+C0304,2026-06-30,10,
+C0304,2026-09-30,10,"Great tool, the team loves it."
+C0305,2025-03-31,8,"Works, some features missing."
+C0305,2025-06-30,7,"Works, some features missing."
+C0305,2025-09-30,7,
+C0306,2025-03-31,9,
+C0306,2025-06-30,9,
+C0306,2025-09-30,8,"OK overall, reporting could be faster."
+C0306,2025-12-31,7,"Good, but a bit expensive."
+C0307,2025-06-30,8,"OK overall, reporting could be faster."
+C0307,2025-12-31,10,"Great tool, the team loves it."
+C0308,2026-03-31,10,Saves us hours every week.
+C0308,2026-09-30,9,Saves us hours every week.
+C0309,2025-06-30,7,"OK overall, reporting could be faster."
+C0309,2025-09-30,7,
+C0309,2025-12-31,6,Too many sync problems.
+C0310,2026-09-30,9,
+C0310,2026-12-31,8,"Good, but a bit expensive."
+C0311,2025-09-30,10,"Great tool, the team loves it."
+C0311,2025-12-31,10,
+C0311,2026-03-31,10,
+C0311,2026-06-30,9,"Great tool, the team loves it."
+C0311,2026-09-30,8,"OK overall, reporting could be faster."
+C0311,2026-12-31,6,Hard to get the team to use it.
+C0312,2025-09-30,8,"Good, but a bit expensive."
+C0312,2025-12-31,9,"Great tool, the team loves it."
+C0312,2026-03-31,8,
+C0312,2026-09-30,9,"Great tool, the team loves it."
+C0313,2025-06-30,9,Easy to use and support is fast.
+C0314,2025-09-30,7,"OK overall, reporting could be faster."
+C0314,2026-03-31,7,
+C0315,2025-09-30,8,
+C0315,2026-03-31,9,
+C0315,2026-06-30,7,"OK overall, reporting could be faster."
+C0315,2026-09-30,8,"Works, some features missing."
+C0315,2026-12-31,7,
+C0316,2025-03-31,9,"Great tool, the team loves it."
+C0316,2025-06-30,10,
+C0316,2025-12-31,9,"Great tool, the team loves it."
+C0316,2026-03-31,9,
+C0316,2026-09-30,9,
+C0316,2026-12-31,8,
+C0317,2025-09-30,9,"Great tool, the team loves it."
+C0317,2025-12-31,8,
+C0317,2026-06-30,8,"Good, but a bit expensive."
+C0318,2026-09-30,9,"Great tool, the team loves it."
+C0319,2025-12-31,6,
+C0319,2026-03-31,7,"Works, some features missing."
+C0319,2026-06-30,7,"OK overall, reporting could be faster."
+C0320,2025-03-31,9,
+C0320,2025-06-30,8,"Good, but a bit expensive."
+C0320,2025-12-31,9,
+C0320,2026-03-31,8,"OK overall, reporting could be faster."
+C0320,2026-06-30,7,
+C0320,2026-09-30,7,
+C0321,2026-06-30,6,Not worth the price for us.
+C0322,2025-06-30,7,
+C0322,2025-12-31,5,
+C0322,2026-06-30,7,
+C0322,2026-12-31,7,"Good, but a bit expensive."
+C0323,2025-03-31,6,Not worth the price for us.
+C0323,2025-06-30,7,"OK overall, reporting could be faster."
+C0324,2025-06-30,8,
+C0324,2025-12-31,8,
+C0324,2026-03-31,7,"Good, but a bit expensive."
+C0324,2026-09-30,9,
+C0324,2026-12-31,6,Too many sync problems.
+C0325,2026-06-30,8,"Good, but a bit expensive."
+C0325,2026-12-31,7,
+C0326,2025-03-31,10,Saves us hours every week.
+C0326,2025-06-30,9,
+C0326,2025-09-30,10,
+C0327,2026-03-31,6,Hard to get the team to use it.
+C0328,2025-03-31,10,Saves us hours every week.
+C0328,2025-12-31,10,
+C0328,2026-03-31,10,
+C0328,2026-06-30,9,"Great tool, the team loves it."
+C0329,2025-06-30,8,"OK overall, reporting could be faster."
+C0329,2025-12-31,9,
+C0329,2026-06-30,9,
+C0329,2026-09-30,9,
+C0330,2026-12-31,9,Saves us hours every week.
+C0331,2026-03-31,6,
+C0331,2026-06-30,8,
+C0331,2026-12-31,6,Hard to get the team to use it.
+C0332,2025-03-31,8,
+C0332,2025-06-30,7,
+C0332,2025-09-30,4,
+C0332,2026-03-31,7,"Good, but a bit expensive."
+C0332,2026-09-30,8,
+C0332,2026-12-31,9,
+C0333,2025-03-31,8,"OK overall, reporting could be faster."
+C0333,2025-12-31,7,
+C0334,2026-03-31,7,
+C0335,2025-06-30,9,"Great tool, the team loves it."
+C0335,2026-09-30,9,"Great tool, the team loves it."
+C0337,2025-03-31,8,
+C0337,2025-06-30,6,Not worth the price for us.
+C0337,2025-09-30,8,
+C0337,2025-12-31,8,"OK overall, reporting could be faster."
+C0337,2026-03-31,7,
+C0337,2026-06-30,7,
+C0337,2026-12-31,6,
+C0338,2025-12-31,6,Hard to get the team to use it.
+C0338,2026-03-31,8,"Good, but a bit expensive."
+C0340,2025-03-31,10,Saves us hours every week.
+C0340,2025-12-31,7,"Good, but a bit expensive."
+C0340,2026-03-31,6,
+C0340,2026-09-30,7,"Good, but a bit expensive."
+C0341,2025-03-31,9,Saves us hours every week.
+C0341,2025-06-30,8,"Good, but a bit expensive."
+C0341,2026-09-30,9,Easy to use and support is fast.
+C0342,2025-06-30,5,Not worth the price for us.
+C0343,2026-06-30,10,
+C0343,2026-09-30,10,Easy to use and support is fast.
+C0343,2026-12-31,10,
+C0344,2025-06-30,7,
+C0344,2025-09-30,7,"Good, but a bit expensive."
+C0344,2026-03-31,8,"OK overall, reporting could be faster."
+C0344,2026-06-30,6,Hard to get the team to use it.
+C0344,2026-09-30,7,"OK overall, reporting could be faster."
+C0345,2025-06-30,10,Saves us hours every week.
+C0345,2025-09-30,10,Easy to use and support is fast.
+C0345,2026-06-30,8,"Good, but a bit expensive."
+C0345,2026-09-30,8,"Good, but a bit expensive."
+C0345,2026-12-31,9,Saves us hours every week.
+C0348,2025-12-31,7,"OK overall, reporting could be faster."
+C0350,2025-03-31,9,
+C0350,2025-06-30,8,"OK overall, reporting could be faster."
+C0350,2025-09-30,8,"OK overall, reporting could be faster."
+C0350,2025-12-31,8,
+C0350,2026-03-31,7,"OK overall, reporting could be faster."
+C0350,2026-06-30,5,Too many sync problems.
+C0350,2026-12-31,7,"Good, but a bit expensive."
+C0351,2025-03-31,8,
+C0351,2025-12-31,10,
+C0351,2026-03-31,8,"Works, some features missing."
+C0351,2026-06-30,10,"Great tool, the team loves it."
+C0351,2026-12-31,7,"OK overall, reporting could be faster."
+C0352,2026-06-30,6,Hard to get the team to use it.
+C0352,2026-12-31,8,"Good, but a bit expensive."
+C0353,2025-12-31,7,"OK overall, reporting could be faster."
+C0353,2026-03-31,7,
+C0353,2026-06-30,8,"Good, but a bit expensive."
+C0354,2025-03-31,10,
+C0354,2025-06-30,10,
+C0354,2026-06-30,8,
+C0355,2025-03-31,9,Saves us hours every week.
+C0355,2025-09-30,10,"Great tool, the team loves it."
+C0355,2025-12-31,9,Saves us hours every week.
+C0355,2026-03-31,7,
+C0355,2026-06-30,8,"Good, but a bit expensive."
+C0355,2026-09-30,7,"Works, some features missing."
+C0355,2026-12-31,7,"OK overall, reporting could be faster."
+C0356,2025-03-31,7,"Works, some features missing."
+C0356,2025-06-30,9,Easy to use and support is fast.
+C0356,2025-12-31,10,Easy to use and support is fast.
+C0356,2026-09-30,7,
+C0356,2026-12-31,9,
+C0357,2025-03-31,8,"Good, but a bit expensive."
+C0357,2025-06-30,8,
+C0358,2025-06-30,9,Saves us hours every week.
+C0358,2026-03-31,10,Saves us hours every week.
+C0358,2026-12-31,7,
+C0359,2025-03-31,8,
+C0359,2025-06-30,8,"Good, but a bit expensive."
+C0360,2025-06-30,8,
+C0360,2026-12-31,6,Support takes too long.
+C0361,2025-03-31,5,Hard to get the team to use it.
+C0361,2025-06-30,6,
+C0362,2025-06-30,9,Easy to use and support is fast.
+C0362,2025-09-30,9,Saves us hours every week.
+C0362,2025-12-31,10,
+C0362,2026-03-31,10,Easy to use and support is fast.
+C0362,2026-06-30,10,"Great tool, the team loves it."
+C0362,2026-09-30,10,
+C0362,2026-12-31,7,
+C0363,2025-09-30,7,"OK overall, reporting could be faster."
+C0363,2026-03-31,6,
+C0365,2025-03-31,8,"OK overall, reporting could be faster."
+C0365,2025-06-30,5,
+C0365,2025-09-30,7,
+C0365,2025-12-31,5,
+C0366,2025-03-31,7,"Works, some features missing."
+C0366,2025-06-30,7,
+C0366,2026-06-30,6,Hard to get the team to use it.
+C0367,2025-09-30,8,"Good, but a bit expensive."
+C0367,2026-03-31,9,Saves us hours every week.
+C0367,2026-06-30,8,"OK overall, reporting could be faster."
+C0367,2026-09-30,9,Saves us hours every week.
+C0368,2026-06-30,9,
+C0368,2026-09-30,7,
+C0368,2026-12-31,8,"Works, some features missing."
+C0369,2025-09-30,8,"OK overall, reporting could be faster."
+C0370,2025-06-30,6,Not worth the price for us.
+C0371,2025-09-30,10,
+C0371,2025-12-31,9,"Great tool, the team loves it."
+C0371,2026-03-31,8,
+C0371,2026-09-30,9,
+C0372,2026-03-31,9,
+C0372,2026-06-30,9,
+C0372,2026-09-30,8,
+C0372,2026-12-31,8,"OK overall, reporting could be faster."
+C0373,2026-09-30,10,Easy to use and support is fast.
+C0373,2026-12-31,10,
+C0375,2025-09-30,7,"Good, but a bit expensive."
+C0375,2025-12-31,7,"Good, but a bit expensive."
+C0375,2026-03-31,10,"Great tool, the team loves it."
+C0375,2026-09-30,7,"OK overall, reporting could be faster."
+C0376,2025-09-30,5,Too many sync problems.
+C0376,2025-12-31,5,Support takes too long.
+C0377,2026-09-30,10,"Great tool, the team loves it."
+C0377,2026-12-31,9,
+C0378,2025-03-31,10,Easy to use and support is fast.
+C0378,2025-06-30,10,"Great tool, the team loves it."
+C0378,2025-09-30,7,"Works, some features missing."
+C0378,2026-03-31,7,"Good, but a bit expensive."
+C0378,2026-06-30,4,Support takes too long.
+C0378,2026-12-31,9,Saves us hours every week.
+C0379,2025-03-31,10,Saves us hours every week.
+C0379,2025-06-30,8,"OK overall, reporting could be faster."
+C0379,2025-09-30,8,
+C0379,2025-12-31,5,Hard to get the team to use it.
+C0379,2026-06-30,7,"OK overall, reporting could be faster."
+C0379,2026-09-30,6,
+C0380,2026-06-30,7,
+C0380,2026-09-30,7,
+C0380,2026-12-31,7,"OK overall, reporting could be faster."
+C0382,2025-09-30,7,"Works, some features missing."
+C0382,2025-12-31,8,"OK overall, reporting could be faster."
+C0382,2026-03-31,6,Support takes too long.
+C0383,2025-06-30,7,"OK overall, reporting could be faster."
+C0383,2025-09-30,8,"Works, some features missing."
+C0383,2026-03-31,8,"Works, some features missing."
+C0384,2026-06-30,8,"Good, but a bit expensive."
+C0384,2026-09-30,6,Too many sync problems.
+C0385,2025-06-30,8,
+C0385,2025-12-31,5,
+C0386,2025-03-31,9,"Great tool, the team loves it."
+C0387,2026-06-30,7,
+C0388,2025-03-31,9,Easy to use and support is fast.
+C0388,2025-06-30,8,
+C0389,2025-12-31,10,
+C0389,2026-06-30,10,
+C0389,2026-09-30,9,Easy to use and support is fast.
+C0390,2025-03-31,9,"Great tool, the team loves it."
+C0390,2025-09-30,7,"OK overall, reporting could be faster."
+C0390,2025-12-31,7,"Good, but a bit expensive."
+C0390,2026-03-31,9,Saves us hours every week.
+C0390,2026-06-30,9,
+C0390,2026-09-30,7,
+C0390,2026-12-31,10,Easy to use and support is fast.
+C0391,2025-09-30,8,"Good, but a bit expensive."
+C0391,2025-12-31,8,"OK overall, reporting could be faster."
+C0391,2026-06-30,5,
+C0392,2025-06-30,6,Not worth the price for us.
+C0392,2026-03-31,7,"Good, but a bit expensive."
+C0392,2026-06-30,8,"OK overall, reporting could be faster."
+C0392,2026-12-31,9,Easy to use and support is fast.
+C0393,2026-03-31,9,
+C0393,2026-06-30,10,Saves us hours every week.
+C0393,2026-12-31,7,"Works, some features missing."
+C0394,2026-06-30,7,
+C0394,2026-12-31,7,
+C0395,2025-03-31,8,"Good, but a bit expensive."
+C0395,2025-06-30,7,"OK overall, reporting could be faster."
+C0395,2025-09-30,7,
+C0395,2026-06-30,6,Support takes too long.
+C0395,2026-12-31,8,
+C0396,2025-03-31,8,
+C0396,2025-09-30,9,"Great tool, the team loves it."
+C0396,2025-12-31,10,"Great tool, the team loves it."
+C0396,2026-03-31,9,"Great tool, the team loves it."
+C0396,2026-06-30,9,Easy to use and support is fast.
+C0396,2026-09-30,8,"Works, some features missing."
+C0397,2025-12-31,8,"OK overall, reporting could be faster."
+C0397,2026-09-30,8,
+C0397,2026-12-31,6,
+C0398,2025-03-31,10,
+C0398,2025-09-30,7,
+C0398,2026-03-31,8,
+C0398,2026-06-30,7,
+C0399,2025-03-31,9,
+C0399,2025-12-31,8,
+C0399,2026-09-30,7,"Works, some features missing."
+C0400,2025-09-30,10,"Great tool, the team loves it."
+C0400,2025-12-31,9,
+C0400,2026-03-31,9,
+C0400,2026-06-30,10,
+C0400,2026-09-30,9,Easy to use and support is fast.
+C0402,2025-09-30,6,Not worth the price for us.
+C0402,2026-06-30,6,
+C0402,2026-09-30,6,
+C0403,2025-06-30,9,Saves us hours every week.
+C0403,2025-09-30,10,
+C0403,2025-12-31,9,
+C0403,2026-03-31,10,"Great tool, the team loves it."
+C0404,2025-03-31,9,
+C0404,2025-06-30,9,
+C0404,2025-09-30,10,Easy to use and support is fast.
+C0404,2025-12-31,8,
+C0404,2026-03-31,9,"Great tool, the team loves it."
+C0405,2025-03-31,7,"Good, but a bit expensive."
+C0405,2025-09-30,6,Too many sync problems.
+C0405,2025-12-31,7,"Works, some features missing."
+C0406,2025-09-30,8,
+C0406,2025-12-31,5,
+C0406,2026-06-30,7,"OK overall, reporting could be faster."
+C0407,2026-09-30,8,"Good, but a bit expensive."
+C0408,2025-06-30,9,
+C0408,2026-03-31,8,"Good, but a bit expensive."
+C0408,2026-06-30,10,Easy to use and support is fast.
+C0408,2026-09-30,9,"Great tool, the team loves it."
+C0408,2026-12-31,10,"Great tool, the team loves it."
+C0409,2025-06-30,8,
+C0409,2025-12-31,8,"Good, but a bit expensive."
+C0409,2026-06-30,10,"Great tool, the team loves it."
+C0409,2026-12-31,9,
+C0410,2025-06-30,8,"OK overall, reporting could be faster."
+C0410,2025-12-31,8,
+C0411,2025-03-31,5,Too many sync problems.
+C0412,2026-03-31,5,Too many sync problems.
+C0412,2026-06-30,8,
+C0413,2026-09-30,6,Too many sync problems.
+C0414,2025-06-30,6,Hard to get the team to use it.
+C0414,2025-09-30,6,
+C0414,2025-12-31,6,
+C0414,2026-03-31,10,
+C0414,2026-06-30,8,"OK overall, reporting could be faster."
+C0414,2026-09-30,6,Hard to get the team to use it.
+C0414,2026-12-31,6,Not worth the price for us.
+C0415,2026-09-30,9,Saves us hours every week.
+C0416,2025-06-30,9,
+C0416,2026-06-30,10,"Great tool, the team loves it."
+C0416,2026-12-31,4,Too many sync problems.
+C0417,2025-12-31,9,
+C0417,2026-03-31,8,
+C0417,2026-06-30,10,"Great tool, the team loves it."
+C0417,2026-09-30,8,"Good, but a bit expensive."
+C0418,2025-03-31,8,"Good, but a bit expensive."
+C0419,2025-06-30,9,
+C0419,2025-09-30,8,"Works, some features missing."
+C0419,2026-03-31,8,
+C0419,2026-06-30,9,
+C0421,2025-03-31,10,"Great tool, the team loves it."
+C0421,2025-06-30,10,
+C0421,2026-03-31,10,Saves us hours every week.
+C0422,2025-03-31,7,"Good, but a bit expensive."
+C0422,2025-06-30,5,
+C0423,2025-03-31,8,
+C0423,2025-06-30,7,
+C0423,2025-09-30,6,
+C0423,2025-12-31,8,"OK overall, reporting could be faster."
+C0423,2026-06-30,7,
+C0424,2025-12-31,9,Easy to use and support is fast.
+C0424,2026-06-30,8,
+C0424,2026-09-30,4,Support takes too long.
+C0425,2025-03-31,7,
+C0426,2025-03-31,9,
+C0426,2025-06-30,8,"OK overall, reporting could be faster."
+C0426,2025-09-30,10,Easy to use and support is fast.
+C0426,2025-12-31,7,"OK overall, reporting could be faster."
+C0427,2025-06-30,9,Saves us hours every week.
+C0427,2025-09-30,9,Easy to use and support is fast.
+C0427,2025-12-31,6,
+C0427,2026-03-31,8,"Works, some features missing."
+C0427,2026-06-30,7,"Works, some features missing."
+C0428,2025-03-31,5,Support takes too long.
+C0428,2026-06-30,6,
+C0429,2026-06-30,9,Saves us hours every week.
+C0429,2026-09-30,4,
+C0430,2025-06-30,9,"Great tool, the team loves it."
+C0430,2025-12-31,7,
+C0430,2026-03-31,7,
+C0430,2026-06-30,6,
+C0430,2026-09-30,6,
+C0431,2025-03-31,7,"OK overall, reporting could be faster."
+C0431,2025-12-31,6,Too many sync problems.
+C0432,2025-03-31,8,
+C0432,2025-06-30,6,
+C0433,2025-03-31,7,
+C0434,2025-06-30,9,
+C0435,2025-06-30,8,
+C0435,2026-09-30,8,"Good, but a bit expensive."
+C0435,2026-12-31,8,
+C0436,2025-12-31,7,"OK overall, reporting could be faster."
+C0436,2026-03-31,9,Easy to use and support is fast.
+C0436,2026-06-30,6,Not worth the price for us.
+C0436,2026-09-30,7,"Works, some features missing."
+C0436,2026-12-31,9,
+C0437,2025-09-30,6,Too many sync problems.
+C0437,2025-12-31,8,"OK overall, reporting could be faster."
+C0437,2026-03-31,8,"Works, some features missing."
+C0437,2026-06-30,9,
+C0438,2025-12-31,8,"Works, some features missing."
+C0438,2026-06-30,6,Hard to get the team to use it.
+C0439,2025-12-31,6,
+C0439,2026-09-30,8,"OK overall, reporting could be faster."
+C0440,2025-06-30,9,"Great tool, the team loves it."
+C0440,2025-09-30,7,
+C0440,2025-12-31,6,Not worth the price for us.
+C0441,2025-09-30,5,
+C0442,2025-03-31,8,"OK overall, reporting could be faster."
+C0442,2025-12-31,7,
+C0442,2026-03-31,8,
+C0443,2025-03-31,9,Easy to use and support is fast.
+C0443,2025-06-30,6,Support takes too long.
+C0443,2025-09-30,5,
+C0443,2025-12-31,8,
+C0443,2026-03-31,6,Hard to get the team to use it.
+C0443,2026-06-30,8,"Good, but a bit expensive."
+C0443,2026-09-30,9,"Great tool, the team loves it."
+C0443,2026-12-31,6,Hard to get the team to use it.
+C0444,2025-06-30,6,
+C0444,2025-09-30,9,"Great tool, the team loves it."
+C0444,2025-12-31,8,
+C0444,2026-06-30,8,"OK overall, reporting could be faster."
+C0444,2026-09-30,5,Hard to get the team to use it.
+C0445,2026-09-30,10,
+C0445,2026-12-31,10,Saves us hours every week.
+C0446,2026-03-31,6,
+C0446,2026-09-30,6,Hard to get the team to use it.
+C0446,2026-12-31,6,Support takes too long.
+C0447,2025-06-30,9,Saves us hours every week.
+C0447,2025-09-30,7,
+C0447,2025-12-31,10,
+C0447,2026-06-30,5,Hard to get the team to use it.
+C0449,2025-06-30,10,"Great tool, the team loves it."
+C0449,2025-09-30,9,
+C0449,2026-03-31,9,Easy to use and support is fast.
+C0449,2026-06-30,9,"Great tool, the team loves it."
+C0449,2026-09-30,10,
+C0449,2026-12-31,8,"Works, some features missing."
+C0450,2025-03-31,7,"Works, some features missing."
+C0450,2025-06-30,6,Support takes too long.
+C0450,2025-09-30,8,"Works, some features missing."
+C0450,2025-12-31,9,Easy to use and support is fast.
+C0450,2026-03-31,6,Hard to get the team to use it.
+C0450,2026-09-30,6,
+C0451,2025-06-30,8,"Works, some features missing."
+C0451,2026-12-31,8,"OK overall, reporting could be faster."
+C0452,2026-06-30,7,
+C0452,2026-09-30,3,
+C0453,2025-09-30,10,Saves us hours every week.
+C0453,2026-03-31,7,
+C0453,2026-06-30,7,
+C0453,2026-12-31,7,"OK overall, reporting could be faster."
+C0454,2025-06-30,7,"Works, some features missing."
+C0454,2025-09-30,7,
+C0454,2026-06-30,8,
+C0454,2026-09-30,6,
+C0454,2026-12-31,5,
+C0455,2025-06-30,9,
+C0455,2025-12-31,8,"Good, but a bit expensive."
+C0456,2025-09-30,7,"Works, some features missing."
+C0456,2025-12-31,9,Easy to use and support is fast.
+C0456,2026-03-31,5,Not worth the price for us.
+C0457,2026-12-31,9,"Great tool, the team loves it."
+C0458,2025-06-30,6,
+C0458,2025-09-30,8,"Good, but a bit expensive."
+C0458,2025-12-31,8,"Good, but a bit expensive."
+C0458,2026-09-30,8,
+C0458,2026-12-31,8,"OK overall, reporting could be faster."
+C0460,2025-12-31,8,"Works, some features missing."
+C0460,2026-03-31,6,Support takes too long.
+C0461,2025-06-30,9,Easy to use and support is fast.
+C0461,2026-03-31,6,Hard to get the team to use it.
+C0462,2025-06-30,8,
+C0462,2025-12-31,10,Easy to use and support is fast.
+C0462,2026-03-31,8,
+C0463,2025-03-31,6,
+C0463,2025-06-30,7,
+C0463,2026-03-31,9,Saves us hours every week.
+C0463,2026-09-30,6,Support takes too long.
+C0463,2026-12-31,9,Saves us hours every week.
+C0464,2025-03-31,10,
+C0464,2025-09-30,5,
+C0464,2025-12-31,5,Hard to get the team to use it.
+C0464,2026-06-30,5,Hard to get the team to use it.
+C0464,2026-09-30,6,Too many sync problems.
+C0465,2025-03-31,8,
+C0465,2025-06-30,9,
+C0465,2025-09-30,8,
+C0465,2026-03-31,7,"OK overall, reporting could be faster."
+C0465,2026-06-30,7,
+C0465,2026-09-30,6,Not worth the price for us.
+C0465,2026-12-31,8,
+C0466,2025-03-31,7,"Good, but a bit expensive."
+C0466,2025-06-30,7,
+C0466,2025-09-30,6,
+C0466,2026-03-31,6,Support takes too long.
+C0467,2025-03-31,9,"Great tool, the team loves it."
+C0467,2025-09-30,7,"Good, but a bit expensive."
+C0467,2025-12-31,7,"Works, some features missing."
+C0467,2026-03-31,7,
+C0467,2026-09-30,9,Saves us hours every week.
+C0467,2026-12-31,9,
+C0468,2025-03-31,10,
+C0468,2025-06-30,8,
+C0469,2025-03-31,6,
+C0470,2026-09-30,9,Saves us hours every week.
+C0470,2026-12-31,8,"Good, but a bit expensive."
+C0471,2025-03-31,9,"Great tool, the team loves it."
+C0471,2026-03-31,7,"Good, but a bit expensive."
+C0471,2026-06-30,10,
+C0471,2026-09-30,7,
+C0471,2026-12-31,8,"Works, some features missing."
+C0472,2025-03-31,7,"OK overall, reporting could be faster."
+C0472,2025-06-30,7,"Good, but a bit expensive."
+C0472,2025-09-30,5,Hard to get the team to use it.
+C0472,2025-12-31,6,
+C0473,2025-06-30,7,"Works, some features missing."
+C0474,2025-09-30,5,Too many sync problems.
+C0475,2026-03-31,7,"Works, some features missing."
+C0475,2026-06-30,8,"OK overall, reporting could be faster."
+C0475,2026-09-30,7,"Good, but a bit expensive."
+C0476,2025-12-31,8,"Works, some features missing."
+C0476,2026-06-30,6,
+C0477,2025-03-31,10,Saves us hours every week.
+C0477,2025-12-31,8,"Works, some features missing."
+C0477,2026-03-31,9,Saves us hours every week.
+C0478,2026-06-30,10,Saves us hours every week.
+C0478,2026-09-30,8,
+C0479,2025-09-30,9,
+C0479,2025-12-31,10,Saves us hours every week.
+C0479,2026-03-31,8,"OK overall, reporting could be faster."
+C0480,2025-12-31,7,"Works, some features missing."
+C0480,2026-06-30,9,
+C0480,2026-09-30,6,
+C0481,2025-03-31,6,Support takes too long.
+C0482,2025-06-30,7,"OK overall, reporting could be faster."
+C0482,2025-09-30,7,
+C0482,2025-12-31,7,"OK overall, reporting could be faster."
+C0482,2026-03-31,6,Support takes too long.
+C0483,2025-03-31,8,"OK overall, reporting could be faster."
+C0483,2025-09-30,6,Hard to get the team to use it.
+C0483,2025-12-31,6,
+C0484,2026-06-30,8,"OK overall, reporting could be faster."
+C0484,2026-12-31,8,"Works, some features missing."
+C0485,2025-03-31,7,"Works, some features missing."
+C0485,2025-09-30,7,"Good, but a bit expensive."
+C0485,2026-03-31,7,"Good, but a bit expensive."
+C0485,2026-06-30,9,
+C0485,2026-09-30,9,
+C0486,2025-09-30,3,
+C0486,2025-12-31,7,
+C0486,2026-06-30,7,
+C0486,2026-09-30,6,Too many sync problems.
+C0486,2026-12-31,7,"Works, some features missing."
+C0487,2025-03-31,10,
+C0487,2025-09-30,9,Saves us hours every week.
+C0487,2025-12-31,8,
+C0487,2026-03-31,10,"Great tool, the team loves it."
+C0487,2026-09-30,6,Not worth the price for us.
+C0488,2025-03-31,7,
+C0488,2025-06-30,4,
+C0488,2025-09-30,5,
+C0489,2025-03-31,9,"Great tool, the team loves it."
+C0489,2025-06-30,7,"Good, but a bit expensive."
+C0489,2025-09-30,7,
+C0489,2025-12-31,6,
+C0489,2026-03-31,7,"Good, but a bit expensive."
+C0490,2026-09-30,8,
+C0491,2026-06-30,9,
+C0491,2026-09-30,7,"Good, but a bit expensive."
+C0492,2025-03-31,8,
+C0493,2025-03-31,10,
+C0493,2025-06-30,10,
+C0493,2025-09-30,8,"Works, some features missing."
+C0493,2025-12-31,8,
+C0493,2026-03-31,8,
+C0493,2026-06-30,9,Easy to use and support is fast.
+C0495,2026-06-30,9,Saves us hours every week.
+C0496,2025-12-31,6,
+C0497,2025-03-31,10,"Great tool, the team loves it."
+C0497,2025-12-31,10,
+C0497,2026-03-31,10,Saves us hours every week.
+C0497,2026-12-31,5,Too many sync problems.
+C0498,2025-03-31,10,
+C0498,2025-06-30,8,"OK overall, reporting could be faster."
+C0498,2025-09-30,7,"Works, some features missing."
+C0498,2025-12-31,7,
+C0498,2026-06-30,8,
+C0498,2026-12-31,6,
+C0499,2025-06-30,9,
+C0499,2025-12-31,8,"Good, but a bit expensive."
+C0499,2026-03-31,10,
+C0499,2026-06-30,8,"Works, some features missing."
+C0499,2026-09-30,10,Easy to use and support is fast.
+C0499,2026-12-31,7,
+C0500,2025-06-30,6,Not worth the price for us.
+C0500,2025-09-30,8,
+C0500,2026-03-31,10,Easy to use and support is fast.
+C0500,2026-06-30,7,"Works, some features missing."
+C0501,2025-09-30,8,"OK overall, reporting could be faster."
+C0502,2025-03-31,10,
+C0502,2025-06-30,10,Saves us hours every week.
+C0502,2025-09-30,8,"Works, some features missing."
+C0502,2026-09-30,7,"OK overall, reporting could be faster."
+C0503,2025-06-30,8,
+C0503,2025-09-30,7,
+C0503,2025-12-31,6,Not worth the price for us.
+C0504,2025-03-31,10,"Great tool, the team loves it."
+C0504,2025-06-30,10,Easy to use and support is fast.
+C0505,2026-06-30,10,"Great tool, the team loves it."
+C0505,2026-09-30,10,Saves us hours every week.
+C0505,2026-12-31,9,"Great tool, the team loves it."
+C0507,2025-03-31,8,"Good, but a bit expensive."
+C0507,2025-06-30,8,"Works, some features missing."
+C0507,2025-09-30,9,"Great tool, the team loves it."
+C0507,2025-12-31,5,Not worth the price for us.
+C0507,2026-03-31,8,
+C0507,2026-06-30,8,"OK overall, reporting could be faster."
+C0508,2025-03-31,8,
+C0508,2025-09-30,10,
+C0508,2025-12-31,9,"Great tool, the team loves it."
+C0508,2026-06-30,10,"Great tool, the team loves it."
+C0508,2026-09-30,8,
+C0509,2025-12-31,7,"Good, but a bit expensive."
+C0509,2026-06-30,7,
+C0510,2026-06-30,10,
+C0510,2026-09-30,9,Saves us hours every week.
+C0510,2026-12-31,8,"OK overall, reporting could be faster."
+C0511,2025-03-31,9,Easy to use and support is fast.
+C0511,2025-06-30,6,
+C0511,2025-09-30,7,"Works, some features missing."
+C0511,2025-12-31,5,
+C0511,2026-06-30,5,Support takes too long.
+C0512,2025-06-30,7,
+C0512,2025-09-30,6,Too many sync problems.
+C0512,2025-12-31,5,
+C0513,2025-06-30,7,"Good, but a bit expensive."
+C0513,2025-12-31,6,
+C0514,2025-03-31,7,
+C0514,2025-06-30,7,"OK overall, reporting could be faster."
+C0515,2025-12-31,8,
+C0515,2026-09-30,8,"Works, some features missing."
+C0516,2025-03-31,8,
+C0516,2025-06-30,8,"Good, but a bit expensive."
+C0516,2025-12-31,7,"OK overall, reporting could be faster."
+C0516,2026-03-31,6,Support takes too long.
+C0517,2025-06-30,9,
+C0517,2025-09-30,8,
+C0517,2025-12-31,8,
+C0517,2026-03-31,9,Saves us hours every week.
+C0517,2026-12-31,8,
+C0518,2025-03-31,7,"Good, but a bit expensive."
+C0518,2025-06-30,5,Not worth the price for us.
+C0518,2025-09-30,4,
+C0519,2025-03-31,9,
+C0519,2025-06-30,9,
+C0519,2026-03-31,7,
+C0519,2026-06-30,8,
+C0519,2026-09-30,6,Support takes too long.
+C0520,2025-06-30,10,"Great tool, the team loves it."
+C0520,2026-06-30,6,Too many sync problems.
+C0520,2026-12-31,5,Not worth the price for us.
+C0521,2026-06-30,10,
+C0521,2026-09-30,9,Easy to use and support is fast.
+C0521,2026-12-31,9,Easy to use and support is fast.
+C0522,2025-03-31,8,"Good, but a bit expensive."
+C0522,2025-06-30,7,
+C0522,2026-06-30,9,
+C0522,2026-12-31,9,Saves us hours every week.
+C0525,2025-09-30,8,"Works, some features missing."
+C0525,2026-03-31,7,"Good, but a bit expensive."
+C0525,2026-12-31,7,
+C0526,2025-06-30,6,Hard to get the team to use it.
+C0527,2025-03-31,9,"Great tool, the team loves it."
+C0527,2025-09-30,10,"Great tool, the team loves it."
+C0527,2025-12-31,8,"OK overall, reporting could be faster."
+C0527,2026-06-30,9,Saves us hours every week.
+C0527,2026-09-30,9,
+C0527,2026-12-31,7,
+C0529,2025-06-30,8,
+C0530,2025-06-30,5,
+C0530,2025-09-30,6,
+C0530,2026-03-31,7,"OK overall, reporting could be faster."
+C0530,2026-06-30,7,"Good, but a bit expensive."
+C0532,2026-09-30,10,"Great tool, the team loves it."
+C0532,2026-12-31,10,Saves us hours every week.
+C0533,2026-09-30,7,"OK overall, reporting could be faster."
+C0533,2026-12-31,8,"Works, some features missing."
+C0534,2025-03-31,8,"Works, some features missing."
+C0534,2025-06-30,7,"Works, some features missing."
+C0534,2025-09-30,7,"Good, but a bit expensive."
+C0534,2025-12-31,7,
+C0535,2025-03-31,9,
+C0535,2025-06-30,10,"Great tool, the team loves it."
+C0535,2025-09-30,10,
+C0535,2025-12-31,10,
+C0535,2026-09-30,8,"OK overall, reporting could be faster."
+C0535,2026-12-31,7,
+C0536,2025-03-31,10,
+C0536,2025-06-30,8,
+C0536,2026-03-31,7,
+C0536,2026-06-30,6,Too many sync problems.
+C0537,2025-06-30,7,"Works, some features missing."
+C0538,2026-03-31,7,"Works, some features missing."
+C0538,2026-06-30,8,"OK overall, reporting could be faster."
+C0538,2026-09-30,6,Hard to get the team to use it.
+C0539,2026-12-31,9,Easy to use and support is fast.
+C0540,2025-12-31,10,"Great tool, the team loves it."
+C0540,2026-06-30,9,
+C0540,2026-09-30,10,Saves us hours every week.
+C0541,2025-09-30,9,Saves us hours every week.
+C0541,2025-12-31,9,Saves us hours every week.
+C0541,2026-06-30,9,Easy to use and support is fast.
+C0541,2026-09-30,9,Easy to use and support is fast.
+C0541,2026-12-31,8,"Good, but a bit expensive."
+C0543,2025-12-31,8,
+C0544,2026-09-30,9,Easy to use and support is fast.
+C0544,2026-12-31,10,"Great tool, the team loves it."
+C0545,2025-03-31,9,Saves us hours every week.
+C0545,2026-03-31,7,
+C0546,2025-06-30,8,
+C0546,2025-09-30,9,
+C0546,2025-12-31,10,Saves us hours every week.
+C0547,2025-03-31,10,Easy to use and support is fast.
+C0547,2025-06-30,10,Easy to use and support is fast.
+C0547,2025-12-31,9,Easy to use and support is fast.
+C0547,2026-12-31,9,
+C0548,2025-12-31,6,Support takes too long.
+C0548,2026-09-30,7,
+C0549,2025-06-30,7,
+C0549,2025-09-30,9,
+C0549,2026-09-30,9,
+C0549,2026-12-31,7,"Good, but a bit expensive."
+C0550,2025-12-31,9,
+C0550,2026-06-30,9,Easy to use and support is fast.
+C0550,2026-12-31,5,
+C0551,2025-03-31,7,"OK overall, reporting could be faster."
+C0551,2025-09-30,9,Saves us hours every week.
+C0551,2026-09-30,8,"Good, but a bit expensive."
+C0551,2026-12-31,6,Support takes too long.
+C0552,2025-03-31,7,"Works, some features missing."
+C0552,2025-12-31,6,
+C0552,2026-06-30,7,"OK overall, reporting could be faster."
+C0553,2025-03-31,9,Saves us hours every week.
+C0553,2025-06-30,9,"Great tool, the team loves it."
+C0554,2025-03-31,10,
+C0554,2025-09-30,10,Saves us hours every week.
+C0554,2025-12-31,10,Saves us hours every week.
+C0554,2026-03-31,9,Saves us hours every week.
+C0554,2026-06-30,8,"OK overall, reporting could be faster."
+C0555,2026-03-31,7,"Works, some features missing."
+C0555,2026-09-30,7,"Works, some features missing."
+C0555,2026-12-31,9,
+C0556,2025-06-30,8,"Good, but a bit expensive."
+C0556,2026-03-31,8,"Good, but a bit expensive."
+C0556,2026-06-30,3,
+C0556,2026-12-31,6,Not worth the price for us.
+C0557,2025-03-31,8,"Works, some features missing."
+C0557,2025-06-30,7,
+C0557,2026-03-31,10,Saves us hours every week.
+C0557,2026-12-31,7,
+C0558,2025-03-31,8,
+C0558,2025-12-31,9,Saves us hours every week.
+C0558,2026-03-31,8,"Good, but a bit expensive."
+C0558,2026-09-30,7,
+C0559,2026-06-30,8,"OK overall, reporting could be faster."
+C0559,2026-09-30,9,Easy to use and support is fast.
+C0560,2025-06-30,9,Easy to use and support is fast.
+C0560,2025-12-31,10,"Great tool, the team loves it."
+C0560,2026-06-30,9,Saves us hours every week.
+C0560,2026-09-30,8,
+C0560,2026-12-31,7,"OK overall, reporting could be faster."
+C0561,2025-03-31,6,
+C0561,2026-03-31,8,"Good, but a bit expensive."
+C0561,2026-06-30,8,
+C0561,2026-09-30,6,Too many sync problems.
+C0562,2025-03-31,8,
+C0562,2025-06-30,7,"OK overall, reporting could be faster."
+C0562,2026-03-31,8,"OK overall, reporting could be faster."
+C0563,2025-03-31,8,
+C0563,2025-06-30,6,
+C0564,2025-03-31,6,Too many sync problems.
+C0565,2026-03-31,5,Not worth the price for us.
+C0565,2026-06-30,7,
+C0565,2026-09-30,7,"Works, some features missing."
+C0565,2026-12-31,6,
+C0566,2025-03-31,8,"Good, but a bit expensive."
+C0566,2025-06-30,9,"Great tool, the team loves it."
+C0566,2026-03-31,9,Saves us hours every week.
+C0566,2026-06-30,10,
+C0566,2026-09-30,6,
+C0566,2026-12-31,8,
+C0568,2025-03-31,6,Hard to get the team to use it.
+C0568,2025-09-30,5,Too many sync problems.
+C0569,2026-06-30,6,
+C0569,2026-12-31,4,
+C0570,2025-03-31,9,Saves us hours every week.
+C0570,2025-06-30,10,Easy to use and support is fast.
+C0570,2025-12-31,10,Easy to use and support is fast.
+C0570,2026-03-31,10,Saves us hours every week.
+C0571,2025-03-31,10,
+C0571,2025-06-30,7,"Good, but a bit expensive."
+C0571,2025-12-31,5,Support takes too long.
+C0572,2025-03-31,10,"Great tool, the team loves it."
+C0573,2026-12-31,8,"Good, but a bit expensive."
+C0574,2026-12-31,9,
+C0575,2025-03-31,7,
+C0577,2025-03-31,8,"Works, some features missing."
+C0577,2025-06-30,9,
+C0577,2025-09-30,8,
+C0577,2026-03-31,6,Too many sync problems.
+C0577,2026-06-30,5,Support takes too long.
+C0579,2025-06-30,9,
+C0579,2025-09-30,9,Saves us hours every week.
+C0579,2025-12-31,9,"Great tool, the team loves it."
+C0579,2026-03-31,7,"OK overall, reporting could be faster."
+C0579,2026-09-30,9,Easy to use and support is fast.
+C0580,2025-09-30,6,Support takes too long.
+C0580,2025-12-31,7,
+C0581,2025-06-30,9,Easy to use and support is fast.
+C0581,2025-09-30,9,
+C0582,2026-03-31,8,"Good, but a bit expensive."
+C0582,2026-06-30,9,
+C0583,2025-12-31,9,
+C0583,2026-03-31,7,
+C0583,2026-06-30,6,Hard to get the team to use it.
+C0584,2025-03-31,9,Saves us hours every week.
+C0584,2025-06-30,10,Saves us hours every week.
+C0584,2026-03-31,7,
+C0584,2026-06-30,5,
+C0585,2026-09-30,7,"OK overall, reporting could be faster."
+C0585,2026-12-31,8,
+C0586,2026-06-30,7,"Works, some features missing."
+C0586,2026-12-31,8,"Good, but a bit expensive."
+C0587,2026-12-31,8,"Works, some features missing."
+C0588,2025-03-31,7,
+C0588,2025-06-30,7,
+C0588,2025-09-30,8,"OK overall, reporting could be faster."
+C0588,2025-12-31,8,"Works, some features missing."
+C0588,2026-09-30,9,Easy to use and support is fast.
+C0588,2026-12-31,9,"Great tool, the team loves it."
+C0590,2026-09-30,5,Hard to get the team to use it.
+C0590,2026-12-31,8,"OK overall, reporting could be faster."
+C0591,2026-09-30,10,Easy to use and support is fast.
+C0591,2026-12-31,8,"Works, some features missing."
+C0592,2025-03-31,6,
+C0594,2026-03-31,9,
+C0594,2026-12-31,8,"Good, but a bit expensive."
+C0596,2025-12-31,10,Saves us hours every week.
+C0596,2026-06-30,8,
+C0596,2026-09-30,8,
+C0597,2025-06-30,6,
+C0597,2026-06-30,4,
+C0598,2025-12-31,10,Easy to use and support is fast.
+C0598,2026-12-31,9,
+C0599,2025-03-31,10,"Great tool, the team loves it."
+C0599,2025-06-30,6,
+C0599,2025-12-31,6,
+C0599,2026-09-30,8,"Works, some features missing."
+C0599,2026-12-31,6,Too many sync problems.
+C0600,2025-03-31,6,Support takes too long.
+C0601,2025-03-31,9,
+C0601,2025-12-31,6,
+C0601,2026-03-31,5,Not worth the price for us.
+C0602,2025-03-31,6,Support takes too long.
+C0602,2025-06-30,3,
+C0603,2025-06-30,7,"Works, some features missing."
+C0603,2025-12-31,7,
+C0603,2026-06-30,5,
+C0604,2025-06-30,9,
+C0604,2026-03-31,7,
+C0605,2025-06-30,9,
+C0605,2025-09-30,8,"Works, some features missing."
+C0605,2026-03-31,8,
+C0605,2026-06-30,8,"OK overall, reporting could be faster."
+C0605,2026-09-30,6,Support takes too long.
+C0605,2026-12-31,7,
+C0606,2025-03-31,9,Saves us hours every week.
+C0606,2025-06-30,9,Easy to use and support is fast.
+C0606,2025-12-31,9,Saves us hours every week.
+C0606,2026-03-31,9,Saves us hours every week.
+C0606,2026-06-30,8,
+C0607,2025-03-31,6,
+C0607,2025-06-30,8,"OK overall, reporting could be faster."
+C0607,2025-09-30,8,"OK overall, reporting could be faster."
+C0607,2025-12-31,8,
+C0607,2026-03-31,8,"Works, some features missing."
+C0607,2026-06-30,9,
+C0607,2026-12-31,7,"Works, some features missing."
+C0608,2025-06-30,5,Support takes too long.
+C0609,2025-09-30,9,Easy to use and support is fast.
+C0609,2026-03-31,8,
+C0609,2026-06-30,9,"Great tool, the team loves it."
+C0609,2026-09-30,9,
+C0609,2026-12-31,9,
+C0610,2025-09-30,7,
+C0610,2025-12-31,7,
+C0610,2026-06-30,8,
+C0610,2026-12-31,6,
+C0611,2025-03-31,9,
+C0611,2025-09-30,10,
+C0611,2026-06-30,10,Saves us hours every week.
+C0611,2026-09-30,8,"Works, some features missing."
+C0612,2025-03-31,9,Saves us hours every week.
+C0612,2025-06-30,9,
+C0612,2025-09-30,8,
+C0612,2026-03-31,8,
+C0612,2026-06-30,9,
+C0612,2026-09-30,5,Hard to get the team to use it.
+C0613,2025-03-31,9,
+C0613,2025-09-30,9,
+C0613,2026-06-30,6,Support takes too long.
+C0614,2026-09-30,3,Not worth the price for us.
+C0615,2025-03-31,9,
+C0615,2025-06-30,10,
+C0615,2026-06-30,7,
+C0615,2026-12-31,5,
+C0616,2026-09-30,7,"OK overall, reporting could be faster."
+C0616,2026-12-31,8,"OK overall, reporting could be faster."
+C0617,2025-06-30,7,"Good, but a bit expensive."
+C0617,2025-09-30,6,Too many sync problems.
+C0617,2025-12-31,5,Support takes too long.
+C0617,2026-03-31,7,"Good, but a bit expensive."
+C0618,2026-06-30,8,"OK overall, reporting could be faster."
+C0618,2026-09-30,9,"Great tool, the team loves it."
+C0620,2025-03-31,8,
+C0620,2025-06-30,9,
+C0620,2025-09-30,7,
+C0621,2026-06-30,7,
+C0621,2026-09-30,7,
+C0622,2025-09-30,10,"Great tool, the team loves it."
+C0622,2025-12-31,9,
+C0622,2026-06-30,10,Easy to use and support is fast.
+C0622,2026-09-30,10,"Great tool, the team loves it."
+C0623,2025-06-30,10,
+C0623,2025-12-31,9,
+C0623,2026-03-31,10,Saves us hours every week.
+C0624,2025-03-31,10,Easy to use and support is fast.
+C0624,2025-09-30,9,
+C0624,2025-12-31,9,Easy to use and support is fast.
+C0624,2026-12-31,7,
+C0625,2025-09-30,6,Support takes too long.
+C0625,2026-03-31,7,"Works, some features missing."
+C0625,2026-09-30,5,Not worth the price for us.
+C0625,2026-12-31,6,
+C0626,2025-03-31,10,
+C0626,2025-06-30,10,
+C0626,2025-12-31,9,Easy to use and support is fast.
+C0626,2026-03-31,9,Saves us hours every week.
+C0626,2026-06-30,6,Not worth the price for us.
+C0626,2026-09-30,7,
+C0626,2026-12-31,7,"Good, but a bit expensive."
+C0627,2025-03-31,5,Support takes too long.
+C0627,2025-09-30,6,Hard to get the team to use it.
+C0627,2025-12-31,6,
+C0628,2025-03-31,7,
+C0628,2025-09-30,7,"Works, some features missing."
+C0628,2025-12-31,7,"Good, but a bit expensive."
+C0628,2026-03-31,6,
+C0629,2025-12-31,8,"Works, some features missing."
+C0629,2026-03-31,6,Hard to get the team to use it.
+C0630,2025-03-31,8,"Good, but a bit expensive."
+C0630,2025-12-31,6,
+C0631,2026-06-30,8,"OK overall, reporting could be faster."
+C0631,2026-09-30,5,Too many sync problems.
+C0632,2025-03-31,7,"Good, but a bit expensive."
+C0632,2025-06-30,8,"Good, but a bit expensive."
+C0632,2026-03-31,8,"Good, but a bit expensive."
+C0632,2026-06-30,4,Too many sync problems.
+C0633,2025-09-30,8,"Good, but a bit expensive."
+C0633,2026-03-31,9,Saves us hours every week.
+C0633,2026-06-30,7,
+C0633,2026-09-30,8,
+C0633,2026-12-31,8,
+C0634,2025-06-30,8,
+C0634,2025-09-30,9,"Great tool, the team loves it."
+C0634,2025-12-31,8,"OK overall, reporting could be faster."
+C0634,2026-03-31,8,"Works, some features missing."
+C0634,2026-06-30,10,"Great tool, the team loves it."
+C0634,2026-09-30,10,
+C0635,2025-03-31,9,"Great tool, the team loves it."
+C0635,2025-09-30,10,Easy to use and support is fast.
+C0635,2026-03-31,6,
+C0635,2026-09-30,6,Not worth the price for us.
+C0636,2025-03-31,10,Saves us hours every week.
+C0636,2025-06-30,10,
+C0636,2025-09-30,10,Easy to use and support is fast.
+C0636,2025-12-31,10,Saves us hours every week.
+C0636,2026-09-30,10,
+C0637,2025-06-30,7,"Works, some features missing."
+C0637,2025-09-30,7,"Good, but a bit expensive."
+C0637,2025-12-31,9,
+C0637,2026-12-31,8,"Good, but a bit expensive."
+C0638,2025-09-30,6,Hard to get the team to use it.
+C0639,2025-09-30,10,
+C0639,2025-12-31,10,Saves us hours every week.
+C0639,2026-03-31,8,"Good, but a bit expensive."
+C0639,2026-06-30,9,
+C0639,2026-09-30,9,Easy to use and support is fast.
+C0641,2025-03-31,6,Not worth the price for us.
+C0643,2025-06-30,7,"Works, some features missing."
+C0643,2025-12-31,9,
+C0643,2026-03-31,8,"Good, but a bit expensive."
+C0643,2026-06-30,9,Saves us hours every week.
+C0645,2025-06-30,9,
+C0645,2025-09-30,8,"OK overall, reporting could be faster."
+C0645,2026-06-30,7,
+C0645,2026-09-30,7,
+C0645,2026-12-31,7,"Good, but a bit expensive."
+C0646,2026-03-31,8,"Works, some features missing."
+C0647,2025-03-31,10,Easy to use and support is fast.
+C0648,2025-03-31,7,"OK overall, reporting could be faster."
+C0648,2025-06-30,10,
+C0648,2025-09-30,10,
+C0648,2025-12-31,8,
+C0648,2026-03-31,9,
+C0649,2026-06-30,7,
+C0649,2026-09-30,8,
+C0649,2026-12-31,8,
+C0650,2025-03-31,8,"Good, but a bit expensive."
+C0650,2025-06-30,7,
+C0650,2025-12-31,5,Hard to get the team to use it.
+C0650,2026-12-31,7,"Good, but a bit expensive."
+C0651,2025-09-30,9,
+C0651,2026-03-31,7,
+C0651,2026-09-30,10,
+C0651,2026-12-31,9,
+C0652,2026-09-30,8,"Good, but a bit expensive."
+C0652,2026-12-31,9,Easy to use and support is fast.
+C0653,2025-06-30,9,Saves us hours every week.
+C0653,2025-09-30,10,
+C0653,2025-12-31,8,"Works, some features missing."
+C0653,2026-06-30,9,Saves us hours every week.
+C0653,2026-12-31,10,
+C0654,2025-03-31,7,"Good, but a bit expensive."
+C0654,2025-06-30,9,"Great tool, the team loves it."
+C0654,2025-09-30,8,"Good, but a bit expensive."
+C0654,2026-06-30,6,
+C0654,2026-09-30,7,"OK overall, reporting could be faster."
+C0654,2026-12-31,8,
+C0655,2025-03-31,10,
+C0655,2025-09-30,9,"Great tool, the team loves it."
+C0655,2026-03-31,8,"Good, but a bit expensive."
+C0655,2026-09-30,7,"Good, but a bit expensive."
+C0656,2025-12-31,7,"OK overall, reporting could be faster."
+C0656,2026-06-30,8,"OK overall, reporting could be faster."
+C0656,2026-09-30,6,
+C0657,2026-03-31,5,
+C0658,2025-03-31,10,Easy to use and support is fast.
+C0658,2025-06-30,10,"Great tool, the team loves it."
+C0658,2025-09-30,9,Easy to use and support is fast.
+C0658,2025-12-31,9,Easy to use and support is fast.
+C0659,2025-06-30,7,"OK overall, reporting could be faster."
+C0659,2025-09-30,6,Too many sync problems.
+C0659,2025-12-31,5,Too many sync problems.
+C0659,2026-03-31,6,Support takes too long.
+C0659,2026-06-30,5,Not worth the price for us.
+C0660,2025-09-30,5,
+C0662,2026-06-30,7,"Works, some features missing."
+C0663,2025-09-30,7,"OK overall, reporting could be faster."
+C0663,2025-12-31,8,"Good, but a bit expensive."
+C0663,2026-03-31,7,
+C0664,2025-03-31,7,"Good, but a bit expensive."
+C0664,2025-06-30,10,Saves us hours every week.
+C0664,2025-12-31,7,
+C0664,2026-03-31,4,
+C0664,2026-06-30,7,
+C0666,2025-03-31,9,
+C0666,2025-06-30,8,
+C0666,2025-09-30,6,
+C0666,2025-12-31,7,
+C0666,2026-03-31,7,
+C0666,2026-06-30,7,"Works, some features missing."
+C0667,2025-06-30,8,"Works, some features missing."
+C0667,2025-09-30,6,
+C0667,2025-12-31,7,"Good, but a bit expensive."
+C0667,2026-09-30,8,
+C0668,2025-06-30,9,
+C0668,2025-09-30,10,
+C0668,2025-12-31,7,
+C0668,2026-03-31,9,
+C0668,2026-06-30,9,Saves us hours every week.
+C0668,2026-12-31,8,
+C0669,2025-03-31,8,"Works, some features missing."
+C0669,2025-09-30,10,
+C0669,2026-03-31,6,Too many sync problems.
+C0669,2026-09-30,7,"Good, but a bit expensive."
+C0669,2026-12-31,6,Support takes too long.
+C0670,2025-06-30,8,"Works, some features missing."
+C0670,2026-09-30,7,"Good, but a bit expensive."
+C0671,2025-03-31,6,
+C0671,2025-06-30,7,
+C0671,2025-12-31,6,
+C0672,2025-03-31,8,"Good, but a bit expensive."
+C0672,2025-06-30,8,"Good, but a bit expensive."
+C0673,2026-03-31,6,Hard to get the team to use it.
+C0673,2026-09-30,10,
+C0674,2025-03-31,7,"Good, but a bit expensive."
+C0674,2025-09-30,6,Too many sync problems.
+C0675,2025-12-31,7,"Works, some features missing."
+C0675,2026-06-30,8,"OK overall, reporting could be faster."
+C0675,2026-09-30,8,
+C0676,2025-03-31,10,"Great tool, the team loves it."
+C0676,2025-09-30,9,Easy to use and support is fast.
+C0676,2025-12-31,9,
+C0676,2026-03-31,8,"Works, some features missing."
+C0676,2026-12-31,9,"Great tool, the team loves it."
+C0677,2026-06-30,5,
+C0677,2026-09-30,8,
+C0677,2026-12-31,8,"OK overall, reporting could be faster."
+C0678,2025-03-31,7,"Good, but a bit expensive."
+C0679,2025-09-30,7,
+C0679,2025-12-31,5,
+C0680,2026-09-30,8,"Works, some features missing."
+C0680,2026-12-31,8,"Good, but a bit expensive."
+C0681,2025-06-30,5,
+C0681,2025-12-31,5,
+C0682,2025-03-31,8,"Good, but a bit expensive."
+C0682,2026-12-31,8,
+C0684,2025-03-31,6,Support takes too long.
+C0684,2025-12-31,10,"Great tool, the team loves it."
+C0684,2026-06-30,9,Easy to use and support is fast.
+C0684,2026-12-31,10,Saves us hours every week.
+C0685,2025-03-31,9,Saves us hours every week.
+C0685,2025-09-30,7,"Good, but a bit expensive."
+C0686,2026-06-30,9,Saves us hours every week.
+C0686,2026-12-31,10,
+C0687,2025-12-31,10,Saves us hours every week.
+C0687,2026-06-30,10,Easy to use and support is fast.
+C0687,2026-09-30,10,
+C0687,2026-12-31,10,
+C0690,2025-06-30,9,Saves us hours every week.
+C0690,2025-12-31,6,
+C0690,2026-03-31,8,
+C0691,2025-03-31,7,
+C0691,2026-03-31,6,Support takes too long.
+C0691,2026-06-30,5,Hard to get the team to use it.
+C0692,2025-03-31,7,"Works, some features missing."
+C0692,2025-09-30,8,"Good, but a bit expensive."
+C0692,2026-06-30,7,
+C0692,2026-09-30,9,"Great tool, the team loves it."
+C0692,2026-12-31,9,"Great tool, the team loves it."
+C0693,2025-03-31,10,"Great tool, the team loves it."
+C0693,2026-03-31,9,
+C0693,2026-12-31,9,
+C0694,2026-06-30,8,
+C0694,2026-09-30,8,
+C0694,2026-12-31,9,Easy to use and support is fast.
+C0695,2025-06-30,4,
+C0696,2026-06-30,10,
+C0696,2026-12-31,10,Saves us hours every week.
+C0697,2025-03-31,10,Saves us hours every week.
+C0697,2025-09-30,8,"OK overall, reporting could be faster."
+C0697,2025-12-31,9,Saves us hours every week.
+C0697,2026-03-31,7,
+C0697,2026-09-30,5,
+C0697,2026-12-31,6,Support takes too long.
+C0700,2025-03-31,7,"Works, some features missing."
+C0700,2025-06-30,8,
+C0700,2025-12-31,6,Support takes too long.
+C0700,2026-06-30,7,
+C0701,2025-03-31,8,"OK overall, reporting could be faster."
+C0701,2025-06-30,7,"Works, some features missing."
+C0701,2025-09-30,7,"OK overall, reporting could be faster."
+C0701,2025-12-31,9,
+C0701,2026-09-30,8,
+C0701,2026-12-31,8,
+C0702,2026-03-31,7,"OK overall, reporting could be faster."
+C0702,2026-09-30,6,Hard to get the team to use it.
+C0703,2026-09-30,7,
+C0704,2026-06-30,10,"Great tool, the team loves it."
+C0704,2026-09-30,10,"Great tool, the team loves it."
+C0705,2025-03-31,8,"Works, some features missing."
+C0705,2025-09-30,9,Saves us hours every week.
+C0706,2025-06-30,9,Saves us hours every week.
+C0706,2025-09-30,9,
+C0706,2025-12-31,8,"Works, some features missing."
+C0706,2026-06-30,6,Not worth the price for us.
+C0707,2025-09-30,5,Hard to get the team to use it.
+C0707,2025-12-31,5,Too many sync problems.
+C0708,2025-06-30,6,Not worth the price for us.
+C0709,2025-03-31,8,"Works, some features missing."
+C0709,2025-06-30,6,
+C0709,2025-09-30,7,"Works, some features missing."
+C0709,2025-12-31,8,"Good, but a bit expensive."
+C0709,2026-03-31,6,Not worth the price for us.
+C0710,2025-12-31,7,
+C0710,2026-03-31,7,
+C0710,2026-06-30,6,Support takes too long.
+C0710,2026-09-30,7,"OK overall, reporting could be faster."
+C0711,2026-06-30,9,"Great tool, the team loves it."
+C0711,2026-09-30,7,
+C0712,2026-09-30,10,Easy to use and support is fast.
+C0712,2026-12-31,10,Easy to use and support is fast.
+C0713,2025-03-31,10,"Great tool, the team loves it."
+C0713,2025-09-30,7,"OK overall, reporting could be faster."
+C0713,2025-12-31,7,
+C0713,2026-03-31,8,"OK overall, reporting could be faster."
+C0713,2026-06-30,7,"OK overall, reporting could be faster."
+C0714,2025-03-31,10,Easy to use and support is fast.
+C0714,2025-09-30,6,Hard to get the team to use it.
+C0715,2025-12-31,7,
+C0716,2025-09-30,6,Too many sync problems.
+C0716,2025-12-31,6,Too many sync problems.
+C0716,2026-03-31,7,"Good, but a bit expensive."
+C0716,2026-06-30,6,Support takes too long.
+C0716,2026-09-30,5,
+C0716,2026-12-31,3,Support takes too long.
+C0717,2026-09-30,8,
+C0717,2026-12-31,7,"Good, but a bit expensive."
+C0718,2025-06-30,10,
+C0718,2025-09-30,7,
+C0718,2025-12-31,8,"Good, but a bit expensive."
+C0718,2026-06-30,8,
+C0719,2026-12-31,9,"Great tool, the team loves it."
+C0720,2025-03-31,6,
+C0720,2025-09-30,5,
+C0720,2025-12-31,6,Not worth the price for us.
+C0721,2025-03-31,8,"Works, some features missing."
+C0722,2025-12-31,8,
+C0722,2026-03-31,6,Not worth the price for us.
+C0722,2026-06-30,7,"OK overall, reporting could be faster."
+C0722,2026-09-30,8,"Works, some features missing."
+C0723,2025-06-30,7,"Good, but a bit expensive."
+C0723,2025-09-30,8,
+C0723,2025-12-31,7,
+C0723,2026-09-30,8,"OK overall, reporting could be faster."
+C0723,2026-12-31,10,Saves us hours every week.
+C0724,2025-03-31,9,Saves us hours every week.
+C0724,2025-06-30,9,
+C0724,2025-09-30,8,"Good, but a bit expensive."
+C0724,2026-06-30,6,Hard to get the team to use it.
+C0724,2026-09-30,8,
+C0726,2026-09-30,9,Easy to use and support is fast.
+C0726,2026-12-31,7,"Works, some features missing."
+C0727,2025-12-31,7,"OK overall, reporting could be faster."
+C0727,2026-09-30,8,"OK overall, reporting could be faster."
+C0728,2025-06-30,7,
+C0728,2025-12-31,7,"Works, some features missing."
+C0728,2026-03-31,9,Saves us hours every week.
+C0728,2026-06-30,5,Support takes too long.
+C0729,2025-06-30,9,Saves us hours every week.
+C0729,2026-06-30,9,Easy to use and support is fast.
+C0729,2026-12-31,7,"Works, some features missing."
+C0730,2025-03-31,10,Easy to use and support is fast.
+C0730,2025-06-30,9,Easy to use and support is fast.
+C0730,2025-12-31,9,Saves us hours every week.
+C0730,2026-09-30,7,
+C0730,2026-12-31,7,
+C0732,2025-06-30,6,Too many sync problems.
+C0733,2025-06-30,8,
+C0733,2025-09-30,7,"OK overall, reporting could be faster."
+C0733,2025-12-31,5,
+C0733,2026-06-30,5,
+C0733,2026-09-30,7,
+C0734,2025-06-30,5,Support takes too long.
+C0734,2025-12-31,8,
+C0734,2026-03-31,7,
+C0734,2026-06-30,4,Hard to get the team to use it.
+C0734,2026-09-30,5,Support takes too long.
+C0734,2026-12-31,7,"OK overall, reporting could be faster."
+C0735,2025-03-31,5,Too many sync problems.
+C0736,2025-06-30,10,Easy to use and support is fast.
+C0737,2025-09-30,8,"Good, but a bit expensive."
+C0737,2026-12-31,8,
+C0738,2025-06-30,9,
+C0738,2025-09-30,10,
+C0738,2025-12-31,8,
+C0738,2026-03-31,10,
+C0738,2026-06-30,7,"Works, some features missing."
+C0739,2025-12-31,6,
+C0739,2026-03-31,4,
+C0740,2025-03-31,7,
+C0740,2025-06-30,7,
+C0740,2025-12-31,6,Too many sync problems.
+C0740,2026-03-31,7,"Good, but a bit expensive."
+C0740,2026-06-30,8,
+C0740,2026-09-30,5,
+C0740,2026-12-31,4,Support takes too long.
+C0741,2025-09-30,6,Too many sync problems.
+C0741,2025-12-31,7,"Good, but a bit expensive."
+C0741,2026-03-31,5,Too many sync problems.
+C0741,2026-09-30,6,Support takes too long.
+C0742,2025-06-30,7,"OK overall, reporting could be faster."
+C0742,2026-03-31,7,"Good, but a bit expensive."
+C0742,2026-06-30,8,
+C0742,2026-09-30,5,Too many sync problems.
+C0743,2025-06-30,10,Easy to use and support is fast.
+C0743,2025-09-30,7,
+C0743,2025-12-31,9,Saves us hours every week.
+C0744,2025-12-31,7,"OK overall, reporting could be faster."
+C0744,2026-03-31,8,"Good, but a bit expensive."
+C0744,2026-09-30,7,"Works, some features missing."
+C0745,2026-09-30,7,"OK overall, reporting could be faster."
+C0745,2026-12-31,9,"Great tool, the team loves it."
+C0746,2025-12-31,9,
+C0746,2026-09-30,8,"Good, but a bit expensive."
+C0746,2026-12-31,7,
+C0747,2025-09-30,8,
+C0747,2025-12-31,9,Saves us hours every week.
+C0748,2026-12-31,8,"Good, but a bit expensive."
+C0749,2025-06-30,7,
+C0749,2025-12-31,4,
+C0750,2025-03-31,8,"Works, some features missing."
+C0750,2025-06-30,8,"Good, but a bit expensive."
+C0750,2025-12-31,7,
+C0750,2026-03-31,7,
+C0750,2026-09-30,5,Support takes too long.
+C0750,2026-12-31,5,Support takes too long.
+C0753,2025-06-30,9,Saves us hours every week.
+C0753,2025-12-31,8,"Works, some features missing."
+C0753,2026-09-30,9,
+C0754,2025-12-31,4,Too many sync problems.
+C0754,2026-03-31,3,
+C0754,2026-06-30,6,Too many sync problems.
+C0755,2025-12-31,5,Not worth the price for us.
+C0756,2025-03-31,9,"Great tool, the team loves it."
+C0756,2025-06-30,9,Saves us hours every week.
+C0756,2025-09-30,9,
+C0756,2025-12-31,10,Saves us hours every week.
+C0756,2026-09-30,9,Easy to use and support is fast.
+C0757,2025-03-31,10,Easy to use and support is fast.
+C0757,2025-06-30,9,"Great tool, the team loves it."
+C0757,2025-09-30,10,Easy to use and support is fast.
+C0757,2025-12-31,10,"Great tool, the team loves it."
+C0757,2026-03-31,7,
+C0757,2026-12-31,9,
+C0758,2025-09-30,9,Easy to use and support is fast.
+C0758,2025-12-31,9,Easy to use and support is fast.
+C0758,2026-03-31,9,
+C0758,2026-06-30,10,
+C0759,2025-12-31,8,"OK overall, reporting could be faster."
+C0759,2026-09-30,10,Saves us hours every week.
+C0759,2026-12-31,8,"Good, but a bit expensive."
+C0760,2025-03-31,10,
+C0760,2025-06-30,9,Saves us hours every week.
+C0760,2026-03-31,10,"Great tool, the team loves it."
+C0761,2026-06-30,9,Easy to use and support is fast.
+C0761,2026-09-30,8,
+C0762,2025-03-31,5,Hard to get the team to use it.
+C0762,2025-06-30,8,
+C0763,2026-06-30,10,Easy to use and support is fast.
+C0764,2026-06-30,7,
+C0764,2026-12-31,8,"Works, some features missing."
+C0765,2025-09-30,7,
+C0765,2025-12-31,7,"Good, but a bit expensive."
+C0765,2026-03-31,7,"Good, but a bit expensive."
+C0766,2026-09-30,7,"Works, some features missing."
+C0767,2026-03-31,7,
+C0768,2026-09-30,6,
+C0769,2025-06-30,9,
+C0769,2025-09-30,10,"Great tool, the team loves it."
+C0769,2026-03-31,8,
+C0769,2026-06-30,8,"OK overall, reporting could be faster."
+C0770,2025-03-31,8,
+C0770,2026-03-31,9,Saves us hours every week.
+C0770,2026-06-30,10,
+C0770,2026-09-30,8,
+C0771,2025-03-31,7,"Good, but a bit expensive."
+C0771,2025-09-30,7,
+C0772,2026-06-30,10,"Great tool, the team loves it."
+C0772,2026-12-31,9,
+C0773,2025-03-31,8,"Good, but a bit expensive."
+C0773,2025-06-30,10,
+C0773,2026-09-30,9,Saves us hours every week.
+C0773,2026-12-31,7,
+C0774,2025-03-31,7,
+C0774,2025-06-30,9,Easy to use and support is fast.
+C0774,2025-12-31,7,
+C0774,2026-06-30,10,
+C0774,2026-09-30,8,"OK overall, reporting could be faster."
+C0774,2026-12-31,9,Saves us hours every week.
+C0775,2025-06-30,9,Easy to use and support is fast.
+C0775,2025-09-30,7,"Good, but a bit expensive."
+C0775,2026-03-31,5,
+C0776,2025-03-31,6,Too many sync problems.
+C0777,2025-06-30,7,
+C0777,2025-09-30,8,"Good, but a bit expensive."
+C0778,2025-03-31,10,"Great tool, the team loves it."
+C0778,2025-09-30,6,Hard to get the team to use it.
+C0778,2025-12-31,6,
+C0778,2026-03-31,8,"OK overall, reporting could be faster."
+C0778,2026-06-30,6,Too many sync problems.
+C0778,2026-09-30,8,
+C0778,2026-12-31,8,"OK overall, reporting could be faster."
+C0779,2025-06-30,8,"OK overall, reporting could be faster."
+C0779,2025-12-31,6,Support takes too long.
+C0780,2025-03-31,8,"Good, but a bit expensive."
+C0780,2025-06-30,10,"Great tool, the team loves it."
+C0780,2025-09-30,7,"OK overall, reporting could be faster."
+C0780,2026-03-31,8,"OK overall, reporting could be faster."
+C0781,2025-12-31,9,Easy to use and support is fast.
+C0781,2026-12-31,6,Support takes too long.
+C0782,2025-03-31,9,
+C0782,2025-12-31,9,"Great tool, the team loves it."
+C0782,2026-06-30,6,
+C0782,2026-09-30,9,"Great tool, the team loves it."
+C0783,2025-09-30,10,Saves us hours every week.
+C0783,2025-12-31,9,Saves us hours every week.
+C0783,2026-03-31,9,"Great tool, the team loves it."
+C0783,2026-09-30,9,
+C0784,2025-03-31,8,"OK overall, reporting could be faster."
+C0785,2025-09-30,8,"OK overall, reporting could be faster."
+C0785,2026-06-30,9,"Great tool, the team loves it."
+C0785,2026-09-30,7,"Good, but a bit expensive."
+C0786,2026-09-30,8,
+C0787,2025-12-31,7,
+C0787,2026-03-31,8,"OK overall, reporting could be faster."
+C0787,2026-09-30,9,
+C0787,2026-12-31,9,
+C0788,2025-03-31,8,
+C0788,2025-06-30,8,"OK overall, reporting could be faster."
+C0788,2025-09-30,8,"OK overall, reporting could be faster."
+C0788,2025-12-31,10,Easy to use and support is fast.
+C0788,2026-03-31,9,Easy to use and support is fast.
+C0788,2026-06-30,9,"Great tool, the team loves it."
+C0788,2026-09-30,8,
+C0789,2025-03-31,9,Easy to use and support is fast.
+C0789,2025-09-30,8,"Good, but a bit expensive."
+C0789,2025-12-31,7,"OK overall, reporting could be faster."
+C0789,2026-03-31,7,"Works, some features missing."
+C0789,2026-09-30,6,
+C0790,2025-03-31,9,"Great tool, the team loves it."
+C0790,2025-06-30,7,"Works, some features missing."
+C0790,2025-12-31,9,Saves us hours every week.
+C0790,2026-03-31,8,"Good, but a bit expensive."
+C0790,2026-12-31,10,"Great tool, the team loves it."
+C0791,2025-09-30,7,
+C0791,2025-12-31,6,
+C0791,2026-03-31,8,
+C0791,2026-09-30,6,Hard to get the team to use it.
+C0791,2026-12-31,7,"OK overall, reporting could be faster."
+C0793,2026-09-30,10,"Great tool, the team loves it."
+C0793,2026-12-31,10,
+C0795,2026-09-30,7,"Good, but a bit expensive."
+C0796,2026-09-30,7,
+C0796,2026-12-31,8,"Works, some features missing."
+C0797,2025-03-31,8,"Works, some features missing."
+C0797,2025-06-30,8,"OK overall, reporting could be faster."
+C0798,2025-12-31,6,
+C0798,2026-03-31,4,Hard to get the team to use it.
+C0799,2025-03-31,8,"Works, some features missing."
+C0799,2025-06-30,9,
+C0799,2025-09-30,8,"Good, but a bit expensive."
+C0799,2025-12-31,9,
+C0799,2026-06-30,9,"Great tool, the team loves it."
+C0799,2026-12-31,9,Saves us hours every week.
+C0801,2025-09-30,10,Easy to use and support is fast.
+C0801,2026-03-31,8,"Good, but a bit expensive."
+C0801,2026-09-30,7,"OK overall, reporting could be faster."
+C0802,2025-03-31,7,"OK overall, reporting could be faster."
+C0802,2025-06-30,4,
+C0803,2025-06-30,6,Not worth the price for us.
+C0804,2025-03-31,4,
+C0805,2025-03-31,5,Not worth the price for us.
+C0805,2025-06-30,7,"Works, some features missing."
+C0805,2026-06-30,6,Not worth the price for us.
+C0805,2026-09-30,7,
+C0805,2026-12-31,5,
+C0806,2025-06-30,7,"OK overall, reporting could be faster."
+C0807,2025-06-30,9,Saves us hours every week.
+C0807,2025-09-30,5,Hard to get the team to use it.
+C0808,2026-06-30,8,
+C0808,2026-12-31,10,Saves us hours every week.
+C0810,2025-03-31,7,"Works, some features missing."
+C0811,2025-09-30,6,Support takes too long.
+C0811,2026-03-31,7,"OK overall, reporting could be faster."
+C0811,2026-09-30,4,
+C0812,2025-06-30,8,"OK overall, reporting could be faster."
+C0812,2026-12-31,10,Saves us hours every week.
+C0813,2025-12-31,8,
+C0814,2025-09-30,5,Support takes too long.
+C0815,2026-06-30,8,"Good, but a bit expensive."
+C0815,2026-12-31,9,Easy to use and support is fast.
+C0816,2025-03-31,7,"Good, but a bit expensive."
+C0816,2025-06-30,8,
+C0817,2025-06-30,9,"Great tool, the team loves it."
+C0817,2025-09-30,10,
+C0817,2026-09-30,6,
+C0818,2026-09-30,9,
+C0818,2026-12-31,7,
+C0819,2025-06-30,7,"Works, some features missing."
+C0820,2026-03-31,7,
+C0820,2026-09-30,7,"Works, some features missing."
+C0820,2026-12-31,7,
+C0821,2025-06-30,8,
+C0821,2025-12-31,8,"OK overall, reporting could be faster."
+C0822,2026-06-30,10,Saves us hours every week.
+C0822,2026-12-31,8,"Good, but a bit expensive."
+C0824,2026-06-30,9,
+C0824,2026-09-30,8,
+C0825,2026-03-31,8,
+C0825,2026-09-30,9,"Great tool, the team loves it."
+C0825,2026-12-31,7,"Works, some features missing."
+C0826,2025-03-31,10,
+C0826,2025-06-30,8,
+C0826,2025-12-31,6,Not worth the price for us.
+C0826,2026-06-30,8,"Good, but a bit expensive."
+C0827,2025-09-30,10,Saves us hours every week.
+C0827,2025-12-31,10,"Great tool, the team loves it."
+C0827,2026-03-31,9,
+C0827,2026-06-30,9,Saves us hours every week.
+C0827,2026-09-30,9,Saves us hours every week.
+C0827,2026-12-31,8,"Works, some features missing."
+C0828,2025-06-30,9,
+C0828,2026-03-31,9,Easy to use and support is fast.
+C0829,2026-09-30,9,Easy to use and support is fast.
+C0830,2025-03-31,9,
+C0830,2025-06-30,7,"Works, some features missing."
+C0830,2025-09-30,7,"Works, some features missing."
+C0830,2025-12-31,7,"Good, but a bit expensive."
+C0830,2026-03-31,7,
+C0830,2026-09-30,9,Easy to use and support is fast.
+C0831,2025-03-31,6,Support takes too long.
+C0832,2026-09-30,10,
+C0832,2026-12-31,9,"Great tool, the team loves it."
+C0833,2025-12-31,10,Easy to use and support is fast.
+C0833,2026-12-31,9,Saves us hours every week.
+C0835,2025-12-31,7,"Good, but a bit expensive."
+C0835,2026-03-31,7,
+C0835,2026-09-30,8,
+C0835,2026-12-31,9,Saves us hours every week.
+C0836,2025-03-31,8,"Works, some features missing."
+C0836,2025-06-30,9,Easy to use and support is fast.
+C0836,2025-12-31,8,
+C0836,2026-03-31,8,
+C0836,2026-09-30,7,
+C0836,2026-12-31,8,"Good, but a bit expensive."
+C0837,2025-06-30,8,"Good, but a bit expensive."
+C0837,2025-09-30,8,
+C0837,2026-06-30,10,
+C0837,2026-09-30,3,Support takes too long.
+C0838,2025-03-31,10,
+C0838,2025-06-30,8,"Good, but a bit expensive."
+C0838,2025-09-30,8,"OK overall, reporting could be faster."
+C0838,2026-12-31,6,
+C0839,2025-03-31,6,
+C0839,2025-09-30,9,
+C0839,2025-12-31,8,
+C0839,2026-03-31,8,"Good, but a bit expensive."
+C0839,2026-09-30,6,
+C0839,2026-12-31,6,
+C0840,2025-03-31,8,
+C0840,2025-06-30,8,"OK overall, reporting could be faster."
+C0840,2025-09-30,9,"Great tool, the team loves it."
+C0840,2026-03-31,8,"OK overall, reporting could be faster."
+C0840,2026-12-31,8,"Good, but a bit expensive."
+C0841,2025-09-30,5,Hard to get the team to use it.
+C0842,2025-12-31,7,"OK overall, reporting could be faster."
+C0842,2026-06-30,5,
+C0843,2025-06-30,8,"OK overall, reporting could be faster."
+C0843,2025-09-30,10,Saves us hours every week.
+C0843,2026-03-31,6,
+C0843,2026-06-30,7,
+C0843,2026-09-30,6,
+C0844,2025-03-31,10,
+C0844,2025-12-31,7,
+C0844,2026-03-31,8,"OK overall, reporting could be faster."
+C0844,2026-12-31,7,"Works, some features missing."
+C0845,2026-03-31,7,"Good, but a bit expensive."
+C0846,2025-03-31,6,Support takes too long.
+C0846,2025-06-30,8,
+C0846,2025-09-30,8,
+C0846,2025-12-31,7,
+C0846,2026-03-31,9,Saves us hours every week.
+C0846,2026-09-30,6,Not worth the price for us.
+C0848,2025-03-31,9,"Great tool, the team loves it."
+C0848,2026-09-30,6,Too many sync problems.
+C0849,2026-06-30,9,"Great tool, the team loves it."
+C0849,2026-09-30,8,"Works, some features missing."
+C0849,2026-12-31,9,Saves us hours every week.
+C0850,2025-12-31,8,"Works, some features missing."
+C0850,2026-03-31,8,"Good, but a bit expensive."
+C0850,2026-09-30,8,
+C0851,2025-03-31,8,"Good, but a bit expensive."
+C0851,2025-06-30,8,
+C0851,2025-09-30,7,"Works, some features missing."
+C0851,2025-12-31,7,"Works, some features missing."
+C0851,2026-03-31,7,
+C0852,2025-03-31,9,Saves us hours every week.
+C0852,2025-06-30,10,Easy to use and support is fast.
+C0852,2025-09-30,9,
+C0852,2026-03-31,10,"Great tool, the team loves it."
+C0852,2026-09-30,8,
+C0853,2026-09-30,10,Saves us hours every week.
+C0854,2025-09-30,9,Saves us hours every week.
+C0854,2025-12-31,8,
+C0854,2026-06-30,9,Saves us hours every week.
+C0854,2026-09-30,9,
+C0855,2025-09-30,7,
+C0855,2025-12-31,7,
+C0855,2026-03-31,8,"Good, but a bit expensive."
+C0855,2026-12-31,8,
+C0856,2025-03-31,10,
+C0856,2025-06-30,9,
+C0856,2025-09-30,7,"OK overall, reporting could be faster."
+C0856,2025-12-31,9,
+C0856,2026-03-31,10,
+C0856,2026-06-30,9,Easy to use and support is fast.
+C0856,2026-12-31,7,"OK overall, reporting could be faster."
+C0857,2026-03-31,3,
+C0857,2026-06-30,5,Too many sync problems.
+C0858,2025-06-30,7,"Good, but a bit expensive."
+C0858,2025-09-30,7,"Works, some features missing."
+C0858,2025-12-31,8,
+C0858,2026-09-30,7,"Works, some features missing."
+C0859,2026-03-31,8,"OK overall, reporting could be faster."
+C0859,2026-09-30,8,"Good, but a bit expensive."
+C0860,2026-03-31,8,"Works, some features missing."
+C0860,2026-09-30,8,
+C0860,2026-12-31,10,Saves us hours every week.
+C0861,2025-03-31,8,"Good, but a bit expensive."
+C0861,2025-09-30,8,"Good, but a bit expensive."
+C0861,2026-06-30,8,"Good, but a bit expensive."
+C0861,2026-12-31,6,Not worth the price for us.
+C0863,2026-09-30,8,"Good, but a bit expensive."
+C0864,2025-09-30,6,
+C0864,2025-12-31,6,Too many sync problems.
+C0864,2026-09-30,8,"Works, some features missing."
+C0864,2026-12-31,7,
+C0865,2025-03-31,10,Easy to use and support is fast.
+C0865,2025-06-30,10,
+C0865,2025-12-31,8,"Good, but a bit expensive."
+C0866,2025-06-30,7,
+C0866,2025-09-30,9,"Great tool, the team loves it."
+C0866,2025-12-31,6,
+C0866,2026-06-30,8,"OK overall, reporting could be faster."
+C0866,2026-09-30,6,Support takes too long.
+C0866,2026-12-31,6,
+C0867,2025-12-31,7,
+C0867,2026-06-30,7,"Good, but a bit expensive."
+C0868,2025-03-31,9,Saves us hours every week.
+C0868,2025-06-30,7,
+C0868,2025-12-31,6,
+C0869,2025-03-31,4,Not worth the price for us.
+C0870,2025-03-31,8,"OK overall, reporting could be faster."
+C0870,2025-09-30,9,Easy to use and support is fast.
+C0870,2025-12-31,7,"Works, some features missing."
+C0870,2026-03-31,6,
+C0870,2026-06-30,6,Not worth the price for us.
+C0871,2025-03-31,8,
+C0871,2025-12-31,7,
+C0871,2026-03-31,5,Support takes too long.
+C0871,2026-06-30,4,Support takes too long.
+C0872,2025-03-31,8,
+C0872,2025-06-30,9,
+C0872,2025-09-30,10,Easy to use and support is fast.
+C0872,2025-12-31,8,"OK overall, reporting could be faster."
+C0873,2026-09-30,9,Easy to use and support is fast.
+C0873,2026-12-31,9,"Great tool, the team loves it."
+C0874,2025-03-31,3,Support takes too long.
+C0874,2025-06-30,5,
+C0874,2025-09-30,5,
+C0875,2026-09-30,8,"OK overall, reporting could be faster."
+C0875,2026-12-31,7,"Works, some features missing."
+C0876,2026-12-31,7,
+C0877,2025-03-31,8,
+C0877,2025-09-30,9,Easy to use and support is fast.
+C0877,2026-03-31,9,
+C0877,2026-09-30,7,"Good, but a bit expensive."
+C0877,2026-12-31,8,"OK overall, reporting could be faster."
+C0878,2026-03-31,7,
+C0878,2026-06-30,10,
+C0878,2026-12-31,9,Saves us hours every week.
+C0879,2025-03-31,5,
+C0879,2025-06-30,6,Not worth the price for us.
+C0879,2025-09-30,8,
+C0880,2025-06-30,5,Too many sync problems.
+C0880,2025-12-31,7,"Works, some features missing."
+C0880,2026-03-31,6,Not worth the price for us.
+C0880,2026-06-30,5,Not worth the price for us.
+C0881,2025-09-30,9,
+C0881,2025-12-31,8,"Works, some features missing."
+C0881,2026-03-31,10,Saves us hours every week.
+C0881,2026-06-30,8,"Works, some features missing."
+C0881,2026-09-30,8,
+C0881,2026-12-31,8,"OK overall, reporting could be faster."
+C0882,2025-03-31,8,"Good, but a bit expensive."
+C0882,2025-06-30,5,Not worth the price for us.
+C0882,2025-09-30,7,
+C0882,2026-12-31,6,
+C0883,2025-06-30,9,Easy to use and support is fast.
+C0883,2025-12-31,10,
+C0883,2026-03-31,9,
+C0883,2026-06-30,9,Easy to use and support is fast.
+C0883,2026-09-30,10,Easy to use and support is fast.
+C0883,2026-12-31,10,
+C0884,2026-09-30,7,"OK overall, reporting could be faster."
+C0885,2025-03-31,7,
+C0885,2025-09-30,9,
+C0885,2026-03-31,8,"Good, but a bit expensive."
+C0885,2026-06-30,8,"Works, some features missing."
+C0886,2025-09-30,6,Hard to get the team to use it.
+C0886,2025-12-31,5,
+C0887,2025-06-30,6,
+C0887,2025-09-30,9,Easy to use and support is fast.
+C0887,2026-03-31,8,
+C0887,2026-06-30,9,Saves us hours every week.
+C0887,2026-09-30,7,"Works, some features missing."
+C0887,2026-12-31,8,"OK overall, reporting could be faster."
+C0888,2025-03-31,10,"Great tool, the team loves it."
+C0888,2025-06-30,9,
+C0888,2025-09-30,7,"OK overall, reporting could be faster."
+C0888,2025-12-31,6,Hard to get the team to use it.
+C0888,2026-06-30,8,
+C0888,2026-09-30,9,Easy to use and support is fast.
+C0888,2026-12-31,9,
+C0889,2025-06-30,8,
+C0889,2025-09-30,9,
+C0889,2026-03-31,6,Not worth the price for us.
+C0889,2026-09-30,7,"Good, but a bit expensive."
+C0889,2026-12-31,6,
+C0890,2025-03-31,9,
+C0890,2025-06-30,9,Saves us hours every week.
+C0890,2025-09-30,6,
+C0890,2025-12-31,7,
+C0890,2026-03-31,9,
+C0891,2025-12-31,9,
+C0891,2026-06-30,7,
+C0892,2026-03-31,5,Support takes too long.
+C0892,2026-06-30,8,"Good, but a bit expensive."
+C0893,2025-03-31,7,"OK overall, reporting could be faster."
+C0894,2025-06-30,7,"OK overall, reporting could be faster."
+C0894,2025-12-31,9,
+C0894,2026-03-31,9,Easy to use and support is fast.
+C0894,2026-06-30,9,
+C0894,2026-09-30,9,"Great tool, the team loves it."
+C0895,2025-03-31,4,Support takes too long.
+C0896,2025-03-31,7,"Works, some features missing."
+C0896,2025-06-30,10,Easy to use and support is fast.
+C0896,2026-06-30,6,Not worth the price for us.
+C0897,2026-09-30,7,"Good, but a bit expensive."
+C0897,2026-12-31,5,Not worth the price for us.
+C0899,2025-03-31,9,
+C0899,2025-06-30,9,Saves us hours every week.
+C0899,2025-09-30,6,
+C0899,2025-12-31,8,"Works, some features missing."
+C0899,2026-03-31,6,
+C0899,2026-06-30,7,"Good, but a bit expensive."
+C0899,2026-09-30,7,"Works, some features missing."
+C0900,2025-09-30,9,"Great tool, the team loves it."
+C0900,2026-03-31,9,"Great tool, the team loves it."
+C0900,2026-12-31,9,
+C0901,2025-03-31,6,Too many sync problems.
+C0903,2025-03-31,9,Saves us hours every week.
+C0903,2025-09-30,9,Saves us hours every week.
+C0903,2026-03-31,10,Saves us hours every week.
+C0903,2026-09-30,8,"OK overall, reporting could be faster."
+C0903,2026-12-31,6,Support takes too long.
+C0904,2025-03-31,7,"OK overall, reporting could be faster."
+C0904,2025-06-30,6,
+C0905,2026-03-31,10,"Great tool, the team loves it."
+C0905,2026-06-30,9,Saves us hours every week.
+C0905,2026-12-31,10,Easy to use and support is fast.
+C0907,2025-06-30,7,"OK overall, reporting could be faster."
+C0907,2025-09-30,6,Hard to get the team to use it.
+C0907,2025-12-31,5,
+C0907,2026-03-31,5,
+C0907,2026-06-30,6,Too many sync problems.
+C0908,2026-09-30,6,Too many sync problems.
+C0908,2026-12-31,7,
+C0909,2025-03-31,8,"Works, some features missing."
+C0909,2025-06-30,8,
+C0909,2025-12-31,7,"Good, but a bit expensive."
+C0909,2026-03-31,7,"Good, but a bit expensive."
+C0909,2026-06-30,6,
+C0910,2025-06-30,6,Hard to get the team to use it.
+C0910,2025-09-30,7,"Works, some features missing."
+C0911,2025-03-31,9,
+C0911,2025-06-30,9,
+C0911,2025-09-30,9,"Great tool, the team loves it."
+C0911,2025-12-31,7,"Good, but a bit expensive."
+C0911,2026-03-31,9,
+C0911,2026-06-30,7,
+C0911,2026-12-31,7,"OK overall, reporting could be faster."
+C0912,2025-09-30,7,"Works, some features missing."
+C0912,2026-03-31,7,
+C0912,2026-09-30,7,"Good, but a bit expensive."
+C0913,2025-06-30,9,Easy to use and support is fast.
+C0913,2025-09-30,9,
+C0913,2026-06-30,8,
+C0913,2026-09-30,10,
+C0913,2026-12-31,9,
+C0914,2025-03-31,9,
+C0914,2025-06-30,10,
+C0914,2025-12-31,9,
+C0914,2026-03-31,9,
+C0914,2026-09-30,9,
+C0914,2026-12-31,8,"Good, but a bit expensive."
+C0915,2026-03-31,9,Saves us hours every week.
+C0915,2026-09-30,9,Easy to use and support is fast.
+C0916,2025-12-31,10,Easy to use and support is fast.
+C0916,2026-03-31,10,Saves us hours every week.
+C0916,2026-06-30,9,Easy to use and support is fast.
+C0916,2026-09-30,8,"Good, but a bit expensive."
+C0916,2026-12-31,6,Not worth the price for us.
+C0917,2026-03-31,4,Too many sync problems.
+C0917,2026-06-30,5,Hard to get the team to use it.
+C0918,2025-03-31,5,Hard to get the team to use it.
+C0918,2025-06-30,6,Too many sync problems.
+C0918,2025-09-30,5,Hard to get the team to use it.
+C0919,2025-09-30,8,
+C0919,2026-06-30,6,Too many sync problems.
+C0920,2025-12-31,8,
+C0920,2026-06-30,10,Easy to use and support is fast.
+C0920,2026-09-30,8,"Good, but a bit expensive."
+C0920,2026-12-31,6,Hard to get the team to use it.
+C0921,2025-06-30,8,
+C0921,2026-03-31,7,"Works, some features missing."
+C0921,2026-06-30,6,Too many sync problems.
+C0922,2026-03-31,9,Saves us hours every week.
+C0922,2026-12-31,7,
+C0923,2025-06-30,9,Easy to use and support is fast.
+C0923,2026-06-30,9,
+C0924,2025-03-31,10,
+C0924,2025-06-30,10,
+C0924,2025-09-30,8,"Good, but a bit expensive."
+C0924,2025-12-31,10,
+C0924,2026-03-31,8,
+C0924,2026-06-30,8,"OK overall, reporting could be faster."
+C0924,2026-12-31,7,
+C0925,2025-06-30,10,
+C0925,2025-12-31,10,
+C0926,2025-06-30,8,"OK overall, reporting could be faster."
+C0926,2025-09-30,8,"OK overall, reporting could be faster."
+C0926,2025-12-31,6,
+C0926,2026-03-31,8,"OK overall, reporting could be faster."
+C0926,2026-06-30,7,"Works, some features missing."
+C0926,2026-09-30,9,
+C0926,2026-12-31,9,Easy to use and support is fast.
+C0927,2025-03-31,9,
+C0927,2025-12-31,10,Easy to use and support is fast.
+C0927,2026-03-31,8,"OK overall, reporting could be faster."
+C0927,2026-09-30,6,Support takes too long.
+C0928,2025-03-31,7,"OK overall, reporting could be faster."
+C0928,2025-06-30,7,
+C0928,2025-12-31,8,
+C0928,2026-03-31,6,Not worth the price for us.
+C0929,2025-03-31,9,
+C0929,2025-09-30,10,
+C0929,2025-12-31,8,"Works, some features missing."
+C0929,2026-03-31,8,"OK overall, reporting could be faster."
+C0929,2026-06-30,8,
+C0929,2026-09-30,7,
+C0932,2025-12-31,7,
+C0932,2026-06-30,6,
+C0932,2026-09-30,5,Not worth the price for us.
+C0933,2025-06-30,9,"Great tool, the team loves it."
+C0933,2025-09-30,9,
+C0933,2025-12-31,6,Support takes too long.
+C0933,2026-03-31,7,
+C0933,2026-06-30,7,"Works, some features missing."
+C0933,2026-12-31,8,"Good, but a bit expensive."
+C0934,2025-06-30,8,"Good, but a bit expensive."
+C0934,2025-12-31,8,
+C0934,2026-03-31,7,"Good, but a bit expensive."
+C0934,2026-06-30,5,Support takes too long.
+C0934,2026-09-30,5,Not worth the price for us.
+C0934,2026-12-31,5,Support takes too long.
+C0935,2025-06-30,9,Easy to use and support is fast.
+C0935,2025-09-30,9,"Great tool, the team loves it."
+C0935,2026-06-30,6,Not worth the price for us.
+C0935,2026-09-30,6,Too many sync problems.
+C0936,2025-03-31,8,"Good, but a bit expensive."
+C0936,2025-06-30,9,Easy to use and support is fast.
+C0936,2025-12-31,9,Easy to use and support is fast.
+C0936,2026-03-31,8,
+C0936,2026-09-30,9,"Great tool, the team loves it."
+C0937,2025-06-30,7,"Works, some features missing."
+C0938,2026-06-30,9,Saves us hours every week.
+C0940,2025-06-30,8,"Works, some features missing."
+C0940,2025-09-30,7,
+C0940,2025-12-31,8,
+C0940,2026-03-31,6,
+C0940,2026-06-30,6,Hard to get the team to use it.
+C0940,2026-09-30,6,Support takes too long.
+C0941,2025-03-31,6,Not worth the price for us.
+C0941,2025-06-30,7,"Works, some features missing."
+C0941,2026-03-31,9,
+C0941,2026-06-30,8,"Works, some features missing."
+C0942,2025-09-30,8,
+C0942,2025-12-31,6,Not worth the price for us.
+C0942,2026-03-31,7,"OK overall, reporting could be faster."
+C0942,2026-06-30,9,
+C0942,2026-12-31,5,Too many sync problems.
+C0943,2025-03-31,7,"OK overall, reporting could be faster."
+C0943,2025-09-30,8,"OK overall, reporting could be faster."
+C0944,2026-03-31,10,
+C0945,2025-06-30,4,Not worth the price for us.
+C0945,2025-09-30,6,
+C0946,2025-03-31,9,Saves us hours every week.
+C0946,2026-06-30,4,
+C0947,2026-06-30,10,"Great tool, the team loves it."
+C0947,2026-09-30,9,
+C0948,2025-12-31,7,
+C0948,2026-03-31,6,
+C0948,2026-09-30,6,Not worth the price for us.
+C0948,2026-12-31,6,
+C0949,2025-06-30,8,
+C0949,2025-09-30,9,
+C0949,2025-12-31,9,
+C0949,2026-06-30,8,"OK overall, reporting could be faster."
+C0949,2026-09-30,4,Hard to get the team to use it.
+C0949,2026-12-31,6,
+C0950,2025-09-30,4,Support takes too long.
+C0950,2025-12-31,3,Hard to get the team to use it.
+C0950,2026-03-31,4,
+C0950,2026-06-30,5,
+C0951,2025-03-31,6,
+C0952,2025-09-30,5,Support takes too long.
+C0953,2025-06-30,5,Not worth the price for us.
+C0955,2026-12-31,6,Not worth the price for us.
+C0956,2025-12-31,8,"Good, but a bit expensive."
+C0956,2026-06-30,10,Easy to use and support is fast.
+C0956,2026-09-30,10,
+C0956,2026-12-31,9,
+C0957,2025-12-31,7,"Good, but a bit expensive."
+C0957,2026-03-31,8,
+C0957,2026-06-30,10,
+C0957,2026-09-30,8,"Good, but a bit expensive."
+C0958,2025-09-30,8,
+C0959,2025-03-31,8,"Works, some features missing."
+C0959,2025-12-31,8,
+C0959,2026-03-31,9,
+C0960,2025-06-30,6,
+C0961,2025-03-31,10,"Great tool, the team loves it."
+C0961,2025-12-31,8,
+C0961,2026-03-31,9,"Great tool, the team loves it."
+C0962,2025-03-31,5,Support takes too long.
+C0964,2025-03-31,6,Too many sync problems.
+C0964,2025-06-30,7,"Good, but a bit expensive."
+C0965,2025-09-30,9,
+C0965,2025-12-31,9,Easy to use and support is fast.
+C0965,2026-06-30,8,"Works, some features missing."
+C0966,2025-03-31,5,
+C0966,2025-06-30,4,Hard to get the team to use it.
+C0967,2025-06-30,5,Hard to get the team to use it.
+C0967,2025-12-31,8,"Works, some features missing."
+C0968,2026-06-30,5,
+C0968,2026-12-31,8,
+C0969,2026-09-30,10,
+C0969,2026-12-31,10,Saves us hours every week.
+C0970,2025-03-31,9,
+C0970,2026-03-31,10,Saves us hours every week.
+C0970,2026-09-30,10,Easy to use and support is fast.
+C0971,2025-03-31,8,"Works, some features missing."
+C0971,2025-09-30,8,
+C0971,2025-12-31,9,Easy to use and support is fast.
+C0971,2026-03-31,7,"Works, some features missing."
+C0971,2026-12-31,7,
+C0973,2025-06-30,7,"Good, but a bit expensive."
+C0973,2025-12-31,8,
+C0973,2026-03-31,5,Not worth the price for us.
+C0973,2026-12-31,6,
+C0974,2025-06-30,7,
+C0974,2025-12-31,5,Too many sync problems.
+C0974,2026-03-31,6,Support takes too long.
+C0974,2026-09-30,9,Saves us hours every week.
+C0975,2025-03-31,7,"Works, some features missing."
+C0975,2025-09-30,6,
+C0976,2026-03-31,7,
+C0976,2026-09-30,9,Saves us hours every week.
+C0976,2026-12-31,7,
+C0977,2025-03-31,7,"Good, but a bit expensive."
+C0977,2025-06-30,8,"OK overall, reporting could be faster."
+C0977,2025-09-30,7,"Good, but a bit expensive."
+C0978,2026-09-30,9,Easy to use and support is fast.
+C0978,2026-12-31,10,Easy to use and support is fast.
+C0979,2025-06-30,9,
+C0980,2025-03-31,6,
+C0980,2025-06-30,7,
+C0980,2025-09-30,5,Support takes too long.
+C0980,2025-12-31,7,"Works, some features missing."
+C0980,2026-06-30,8,"Good, but a bit expensive."
+C0981,2025-03-31,9,
+C0981,2025-06-30,8,"Works, some features missing."
+C0981,2025-09-30,8,"Works, some features missing."
+C0981,2026-09-30,8,"OK overall, reporting could be faster."
+C0981,2026-12-31,8,"OK overall, reporting could be faster."
+C0982,2025-06-30,4,Not worth the price for us.
+C0983,2026-03-31,9,"Great tool, the team loves it."
+C0983,2026-09-30,7,
+C0983,2026-12-31,8,
+C0984,2025-09-30,6,Too many sync problems.
+C0984,2026-03-31,8,"Good, but a bit expensive."
+C0984,2026-06-30,9,
+C0984,2026-12-31,10,
+C0985,2025-03-31,10,"Great tool, the team loves it."
+C0985,2025-06-30,6,Hard to get the team to use it.
+C0985,2025-12-31,5,Support takes too long.
+C0985,2026-03-31,7,
+C0985,2026-06-30,6,
+C0985,2026-09-30,9,
+C0985,2026-12-31,8,"Works, some features missing."
+C0986,2025-09-30,6,Not worth the price for us.
+C0986,2025-12-31,8,"Good, but a bit expensive."
+C0986,2026-06-30,7,"Works, some features missing."
+C0986,2026-09-30,8,"Good, but a bit expensive."
+C0986,2026-12-31,10,"Great tool, the team loves it."
+C0987,2025-06-30,8,
+C0987,2025-12-31,7,"Works, some features missing."
+C0988,2025-03-31,10,Easy to use and support is fast.
+C0988,2025-06-30,7,
+C0988,2025-09-30,7,"Works, some features missing."
+C0988,2025-12-31,8,"OK overall, reporting could be faster."
+C0988,2026-03-31,7,
+C0988,2026-12-31,9,
+C0989,2025-03-31,9,Saves us hours every week.
+C0989,2025-06-30,8,"Works, some features missing."
+C0989,2025-09-30,8,"Good, but a bit expensive."
+C0989,2025-12-31,9,"Great tool, the team loves it."
+C0989,2026-06-30,6,Not worth the price for us.
+C0990,2025-03-31,9,Saves us hours every week.
+C0990,2026-03-31,8,"Works, some features missing."
+C0990,2026-06-30,10,"Great tool, the team loves it."
+C0990,2026-12-31,10,Easy to use and support is fast.
+C0991,2025-06-30,10,
+C0991,2025-09-30,10,Easy to use and support is fast.
+C0991,2026-03-31,7,"OK overall, reporting could be faster."
+C0991,2026-12-31,7,
+C0992,2025-06-30,7,"OK overall, reporting could be faster."
+C0992,2025-09-30,7,"Good, but a bit expensive."
+C0992,2025-12-31,7,"Works, some features missing."
+C0993,2025-06-30,8,"Good, but a bit expensive."
+C0993,2025-09-30,8,
+C0993,2026-09-30,8,
+C0994,2025-03-31,6,
+C0995,2025-03-31,8,"Works, some features missing."
+C0995,2025-06-30,8,"Works, some features missing."
+C0995,2026-03-31,7,
+C0997,2025-06-30,7,"Good, but a bit expensive."
+C0997,2025-09-30,8,"OK overall, reporting could be faster."
+C0997,2025-12-31,5,Hard to get the team to use it.
+C0997,2026-03-31,6,Support takes too long.
+C0998,2025-06-30,6,
+C1000,2025-03-31,8,"Good, but a bit expensive."
+C1000,2025-06-30,9,Easy to use and support is fast.
+C1001,2025-09-30,9,Easy to use and support is fast.
+C1001,2025-12-31,8,"OK overall, reporting could be faster."
+C1001,2026-03-31,5,Support takes too long.
+C1001,2026-06-30,7,
+C1001,2026-09-30,4,Not worth the price for us.
+C1002,2025-09-30,10,
+C1002,2025-12-31,10,"Great tool, the team loves it."
+C1002,2026-03-31,9,
+C1002,2026-09-30,8,"Good, but a bit expensive."
+C1002,2026-12-31,9,Easy to use and support is fast.
+C1003,2025-03-31,6,Support takes too long.
+C1004,2025-03-31,7,
+C1005,2026-03-31,8,"Good, but a bit expensive."
+C1005,2026-06-30,6,
+C1005,2026-12-31,4,Too many sync problems.
+C1006,2025-09-30,7,"Good, but a bit expensive."
+C1006,2026-03-31,7,
+C1006,2026-09-30,6,Support takes too long.
+C1007,2025-03-31,7,
+C1007,2025-06-30,7,"Good, but a bit expensive."
+C1007,2025-09-30,7,"Works, some features missing."
+C1007,2025-12-31,8,"OK overall, reporting could be faster."
+C1007,2026-03-31,6,Not worth the price for us.
+C1009,2025-03-31,9,Saves us hours every week.
+C1009,2025-06-30,6,
+C1011,2025-06-30,7,
+C1011,2025-09-30,7,
+C1011,2025-12-31,7,"Good, but a bit expensive."
+C1012,2025-06-30,7,
+C1012,2026-06-30,8,
+C1012,2026-12-31,7,
+C1013,2025-12-31,10,"Great tool, the team loves it."
+C1013,2026-03-31,7,"Good, but a bit expensive."
+C1013,2026-06-30,8,"Works, some features missing."
+C1013,2026-09-30,9,"Great tool, the team loves it."
+C1014,2025-03-31,8,"OK overall, reporting could be faster."
+C1014,2025-06-30,8,"Good, but a bit expensive."
+C1014,2025-12-31,7,"Works, some features missing."
+C1014,2026-03-31,9,
+C1014,2026-12-31,6,Hard to get the team to use it.
+C1015,2026-03-31,7,
+C1015,2026-06-30,7,
+C1015,2026-09-30,10,
+C1015,2026-12-31,8,
+C1016,2026-03-31,10,
+C1016,2026-09-30,9,Saves us hours every week.
+C1016,2026-12-31,10,Saves us hours every week.
+C1017,2026-03-31,10,
+C1017,2026-09-30,10,"Great tool, the team loves it."
+C1018,2025-06-30,7,"Works, some features missing."
+C1018,2025-09-30,7,
+C1018,2025-12-31,8,
+C1018,2026-03-31,8,
+C1018,2026-06-30,7,"Good, but a bit expensive."
+C1018,2026-09-30,5,Support takes too long.
+C1019,2026-09-30,10,
+C1020,2025-06-30,8,"Good, but a bit expensive."
+C1020,2026-03-31,8,"Works, some features missing."
+C1020,2026-09-30,7,
+C1021,2025-06-30,6,
+C1021,2025-12-31,5,Hard to get the team to use it.
+C1022,2026-06-30,8,"Good, but a bit expensive."
+C1022,2026-12-31,7,"OK overall, reporting could be faster."
+C1023,2025-06-30,8,
+C1023,2025-09-30,10,"Great tool, the team loves it."
+C1023,2025-12-31,7,
+C1023,2026-06-30,5,
+C1025,2025-03-31,8,"OK overall, reporting could be faster."
+C1025,2025-06-30,8,"Good, but a bit expensive."
+C1025,2025-09-30,8,
+C1025,2026-06-30,6,
+C1026,2025-12-31,6,Hard to get the team to use it.
+C1026,2026-03-31,10,
+C1026,2026-06-30,8,"Works, some features missing."
+C1027,2025-09-30,10,Easy to use and support is fast.
+C1027,2026-09-30,9,
+C1028,2025-06-30,8,"Good, but a bit expensive."
+C1028,2026-12-31,7,"Good, but a bit expensive."
+C1029,2025-06-30,7,"Good, but a bit expensive."
+C1029,2025-12-31,5,
+C1029,2026-03-31,7,"OK overall, reporting could be faster."
+C1030,2026-06-30,7,"OK overall, reporting could be faster."
+C1030,2026-09-30,9,Easy to use and support is fast.
+C1030,2026-12-31,8,"Works, some features missing."
+C1031,2025-03-31,6,Not worth the price for us.
+C1031,2025-06-30,7,"Works, some features missing."
+C1032,2025-06-30,5,Too many sync problems.
+C1033,2025-03-31,6,Not worth the price for us.
+C1033,2025-06-30,9,
+C1033,2025-09-30,6,
+C1033,2025-12-31,6,Too many sync problems.
+C1033,2026-03-31,9,
+C1034,2025-03-31,9,
+C1034,2025-06-30,9,
+C1034,2026-06-30,8,
+C1035,2026-09-30,6,Too many sync problems.
+C1036,2025-06-30,7,"Good, but a bit expensive."
+C1036,2025-09-30,7,"OK overall, reporting could be faster."
+C1036,2025-12-31,8,
+C1036,2026-03-31,4,
+C1036,2026-06-30,9,Easy to use and support is fast.
+C1037,2025-03-31,9,Saves us hours every week.
+C1037,2025-06-30,6,
+C1037,2025-12-31,7,
+C1037,2026-03-31,8,"OK overall, reporting could be faster."
+C1038,2025-06-30,7,"Works, some features missing."
+C1038,2025-12-31,6,Not worth the price for us.
+C1038,2026-03-31,8,"Works, some features missing."
+C1038,2026-09-30,6,Too many sync problems.
+C1039,2025-12-31,6,Not worth the price for us.
+C1040,2025-06-30,3,Too many sync problems.
+C1041,2026-09-30,8,
+C1041,2026-12-31,9,Easy to use and support is fast.
+C1042,2025-03-31,6,Too many sync problems.
+C1043,2026-09-30,7,"Works, some features missing."
+C1044,2025-03-31,8,"OK overall, reporting could be faster."
+C1044,2025-06-30,8,"Works, some features missing."
+C1044,2025-09-30,9,Easy to use and support is fast.
+C1044,2026-09-30,9,Saves us hours every week.
+C1044,2026-12-31,7,"OK overall, reporting could be faster."
+C1045,2025-12-31,6,Too many sync problems.
+C1045,2026-06-30,5,
+C1046,2025-06-30,10,Saves us hours every week.
+C1046,2025-09-30,10,
+C1046,2026-09-30,6,Support takes too long.
+C1047,2025-03-31,10,"Great tool, the team loves it."
+C1047,2025-12-31,9,
+C1047,2026-06-30,9,Saves us hours every week.
+C1047,2026-09-30,8,
+C1048,2026-09-30,9,"Great tool, the team loves it."
+C1049,2025-03-31,7,
+C1049,2025-06-30,6,Hard to get the team to use it.
+C1049,2025-09-30,7,"Good, but a bit expensive."
+C1049,2025-12-31,7,
+C1049,2026-03-31,6,Too many sync problems.
+C1050,2025-03-31,10,Saves us hours every week.
+C1050,2025-06-30,9,"Great tool, the team loves it."
+C1050,2025-09-30,8,
+C1050,2025-12-31,10,Easy to use and support is fast.
+C1050,2026-03-31,9,
+C1050,2026-12-31,9,Saves us hours every week.
+C1051,2025-06-30,9,Saves us hours every week.
+C1051,2025-09-30,8,
+C1051,2025-12-31,9,"Great tool, the team loves it."
+C1051,2026-03-31,10,Easy to use and support is fast.
+C1051,2026-06-30,7,"Works, some features missing."
+C1051,2026-09-30,8,"OK overall, reporting could be faster."
+C1051,2026-12-31,8,
+C1052,2025-09-30,7,"Good, but a bit expensive."
+C1052,2026-03-31,7,
+C1053,2025-06-30,10,"Great tool, the team loves it."
+C1053,2025-09-30,10,Easy to use and support is fast.
+C1053,2025-12-31,10,
+C1053,2026-09-30,7,"OK overall, reporting could be faster."
+C1054,2025-06-30,9,Saves us hours every week.
+C1054,2025-09-30,8,"Works, some features missing."
+C1054,2026-03-31,6,
+C1054,2026-06-30,7,"Works, some features missing."
+C1054,2026-09-30,9,
+C1054,2026-12-31,8,"OK overall, reporting could be faster."
+C1055,2025-06-30,9,
+C1055,2025-09-30,9,"Great tool, the team loves it."
+C1055,2025-12-31,10,
+C1055,2026-06-30,8,"OK overall, reporting could be faster."
+C1055,2026-09-30,9,
+C1055,2026-12-31,7,
+C1056,2025-06-30,7,
+C1056,2025-12-31,8,"OK overall, reporting could be faster."
+C1056,2026-06-30,5,
+C1056,2026-12-31,9,"Great tool, the team loves it."
+C1057,2026-06-30,10,
+C1057,2026-09-30,6,
+C1057,2026-12-31,4,Not worth the price for us.
+C1058,2025-03-31,9,Easy to use and support is fast.
+C1059,2025-03-31,8,"OK overall, reporting could be faster."
+C1059,2025-06-30,8,"Works, some features missing."
+C1059,2025-09-30,9,"Great tool, the team loves it."
+C1059,2026-03-31,8,"OK overall, reporting could be faster."
+C1059,2026-06-30,7,"OK overall, reporting could be faster."
+C1059,2026-12-31,10,Saves us hours every week.
+C1060,2025-09-30,8,"OK overall, reporting could be faster."
+C1060,2025-12-31,6,Support takes too long.
+C1060,2026-03-31,7,"Works, some features missing."
+C1061,2026-03-31,10,Easy to use and support is fast.
+C1061,2026-09-30,7,"Good, but a bit expensive."
+C1061,2026-12-31,6,
+C1062,2025-06-30,9,
+C1062,2025-12-31,10,"Great tool, the team loves it."
+C1062,2026-03-31,8,"OK overall, reporting could be faster."
+C1062,2026-09-30,8,"Works, some features missing."
+C1062,2026-12-31,7,
+C1063,2025-03-31,8,"Good, but a bit expensive."
+C1063,2025-06-30,10,Easy to use and support is fast.
+C1063,2025-09-30,10,
+C1063,2025-12-31,8,"OK overall, reporting could be faster."
+C1063,2026-12-31,9,
+C1064,2025-03-31,10,
+C1064,2025-06-30,9,
+C1064,2025-12-31,8,"OK overall, reporting could be faster."
+C1064,2026-06-30,6,
+C1064,2026-09-30,6,Not worth the price for us.
+C1065,2026-09-30,6,Not worth the price for us.
+C1065,2026-12-31,6,
+C1066,2025-03-31,10,Easy to use and support is fast.
+C1066,2025-06-30,9,Easy to use and support is fast.
+C1066,2025-09-30,10,
+C1066,2025-12-31,9,
+C1066,2026-03-31,9,"Great tool, the team loves it."
+C1066,2026-06-30,9,
+C1066,2026-09-30,8,"OK overall, reporting could be faster."
+C1067,2025-03-31,7,"Works, some features missing."
+C1067,2025-09-30,9,
+C1067,2025-12-31,8,
+C1067,2026-03-31,8,"Good, but a bit expensive."
+C1067,2026-06-30,7,"OK overall, reporting could be faster."
+C1067,2026-09-30,9,"Great tool, the team loves it."
+C1068,2026-12-31,8,
+C1069,2026-06-30,7,"Good, but a bit expensive."
+C1070,2026-12-31,7,
+C1071,2025-12-31,8,"Good, but a bit expensive."
+C1071,2026-03-31,9,Easy to use and support is fast.
+C1071,2026-12-31,7,
+C1073,2025-03-31,10,Easy to use and support is fast.
+C1073,2025-06-30,7,"Good, but a bit expensive."
+C1073,2025-12-31,7,
+C1073,2026-03-31,5,
+C1073,2026-06-30,6,
+C1073,2026-09-30,6,Support takes too long.
+C1076,2025-03-31,10,"Great tool, the team loves it."
+C1076,2025-06-30,8,
+C1076,2025-09-30,9,Easy to use and support is fast.
+C1076,2025-12-31,6,Support takes too long.
+C1076,2026-06-30,4,
+C1077,2026-03-31,10,
+C1077,2026-06-30,10,Easy to use and support is fast.
+C1077,2026-09-30,8,"OK overall, reporting could be faster."
+C1078,2025-03-31,9,
+C1078,2025-09-30,7,
+C1078,2026-03-31,6,Support takes too long.
+C1078,2026-09-30,6,Not worth the price for us.
+C1079,2025-09-30,8,
+C1079,2025-12-31,9,"Great tool, the team loves it."
+C1079,2026-06-30,7,"Works, some features missing."
+C1080,2025-03-31,8,
+C1080,2026-03-31,7,"Good, but a bit expensive."
+C1080,2026-09-30,7,"OK overall, reporting could be faster."
+C1080,2026-12-31,7,
+C1081,2025-03-31,7,
+C1082,2025-06-30,6,
+C1082,2025-12-31,9,Saves us hours every week.
+C1082,2026-09-30,8,"OK overall, reporting could be faster."
+C1082,2026-12-31,9,
+C1083,2025-03-31,7,
+C1084,2025-03-31,10,Easy to use and support is fast.
+C1084,2025-06-30,10,Easy to use and support is fast.
+C1084,2025-09-30,10,Saves us hours every week.
+C1084,2025-12-31,9,Saves us hours every week.
+C1084,2026-03-31,9,"Great tool, the team loves it."
+C1084,2026-06-30,10,Saves us hours every week.
+C1084,2026-12-31,8,
+C1085,2025-03-31,9,
+C1085,2026-03-31,6,Support takes too long.
+C1085,2026-06-30,5,Hard to get the team to use it.
+C1086,2025-06-30,7,"OK overall, reporting could be faster."
+C1086,2025-09-30,8,
+C1086,2026-12-31,7,
+C1087,2025-12-31,9,"Great tool, the team loves it."
+C1087,2026-09-30,8,"Good, but a bit expensive."
+C1087,2026-12-31,9,
+C1089,2025-03-31,9,
+C1089,2025-09-30,8,"Good, but a bit expensive."
+C1089,2025-12-31,7,"Works, some features missing."
+C1089,2026-03-31,7,"Good, but a bit expensive."
+C1089,2026-12-31,6,Not worth the price for us.
+C1090,2026-06-30,9,
+C1090,2026-12-31,8,"OK overall, reporting could be faster."
+C1091,2026-06-30,6,Not worth the price for us.
+C1091,2026-09-30,7,"OK overall, reporting could be faster."
+C1091,2026-12-31,8,"OK overall, reporting could be faster."
+C1092,2025-09-30,7,
+C1092,2026-03-31,9,
+C1092,2026-06-30,8,
+C1092,2026-12-31,7,
+C1094,2025-06-30,10,
+C1094,2025-09-30,10,
+C1094,2026-03-31,7,"Works, some features missing."
+C1094,2026-09-30,6,Too many sync problems.
+C1095,2025-09-30,8,
+C1095,2025-12-31,7,"Works, some features missing."
+C1095,2026-06-30,7,"Good, but a bit expensive."
+C1095,2026-09-30,9,Saves us hours every week.
+C1095,2026-12-31,2,Support takes too long.
+C1096,2026-06-30,8,
+C1096,2026-12-31,6,Too many sync problems.
+C1097,2025-06-30,9,
+C1097,2026-03-31,5,
+C1097,2026-09-30,7,"Good, but a bit expensive."
+C1097,2026-12-31,7,
+C1098,2025-03-31,8,
+C1098,2025-09-30,10,
+C1098,2025-12-31,9,Saves us hours every week.
+C1098,2026-12-31,10,
+C1099,2025-12-31,4,Support takes too long.
+C1101,2026-03-31,9,
+C1101,2026-06-30,8,"Works, some features missing."
+C1101,2026-09-30,8,"Good, but a bit expensive."
+C1102,2025-03-31,8,"Works, some features missing."
+C1102,2025-09-30,4,
+C1103,2025-03-31,10,Saves us hours every week.
+C1103,2025-06-30,6,Too many sync problems.
+C1104,2025-03-31,9,
+C1104,2025-06-30,6,Not worth the price for us.
+C1104,2025-09-30,8,
+C1104,2025-12-31,6,Too many sync problems.
+C1104,2026-03-31,6,
+C1105,2025-03-31,7,
+C1105,2025-06-30,6,Support takes too long.
+C1107,2026-06-30,8,
+C1107,2026-12-31,7,
+C1108,2025-03-31,8,"OK overall, reporting could be faster."
+C1108,2025-06-30,10,
+C1108,2025-09-30,10,"Great tool, the team loves it."
+C1108,2025-12-31,9,Saves us hours every week.
+C1108,2026-03-31,9,
+C1108,2026-06-30,7,"Works, some features missing."
+C1108,2026-09-30,7,"OK overall, reporting could be faster."
+C1108,2026-12-31,7,"OK overall, reporting could be faster."
+C1109,2026-09-30,10,
+C1110,2025-03-31,8,"OK overall, reporting could be faster."
+C1110,2025-06-30,7,
+C1110,2026-03-31,5,
+C1111,2025-03-31,6,Hard to get the team to use it.
+C1112,2026-09-30,9,
+C1112,2026-12-31,9,
+C1113,2025-09-30,10,
+C1113,2025-12-31,7,
+C1113,2026-03-31,8,"OK overall, reporting could be faster."
+C1113,2026-06-30,10,
+C1113,2026-09-30,9,
+C1114,2025-09-30,10,Easy to use and support is fast.
+C1114,2026-03-31,5,Not worth the price for us.
+C1114,2026-06-30,8,
+C1114,2026-12-31,7,"Good, but a bit expensive."
+C1115,2025-09-30,10,Easy to use and support is fast.
+C1115,2025-12-31,10,Saves us hours every week.
+C1115,2026-03-31,9,
+C1115,2026-06-30,9,
+C1115,2026-09-30,7,
+C1115,2026-12-31,10,"Great tool, the team loves it."
+C1116,2025-09-30,9,Easy to use and support is fast.
+C1116,2026-09-30,9,Easy to use and support is fast.
+C1117,2025-06-30,9,Easy to use and support is fast.
+C1117,2025-09-30,8,"Works, some features missing."
+C1117,2026-09-30,6,
+C1117,2026-12-31,8,"OK overall, reporting could be faster."
+C1118,2025-06-30,8,
+C1118,2025-12-31,10,"Great tool, the team loves it."
+C1118,2026-03-31,9,
+C1118,2026-12-31,6,Support takes too long.
+C1119,2026-09-30,7,
+C1119,2026-12-31,7,
+C1120,2025-03-31,6,Support takes too long.
+C1120,2025-06-30,4,Support takes too long.
+C1121,2025-03-31,8,"OK overall, reporting could be faster."
+C1121,2025-12-31,8,
+C1121,2026-12-31,5,
+C1122,2025-06-30,9,
+C1122,2025-12-31,8,"Works, some features missing."
+C1122,2026-06-30,7,
+C1122,2026-09-30,9,"Great tool, the team loves it."
+C1122,2026-12-31,7,"Works, some features missing."
+C1123,2025-09-30,7,"Works, some features missing."
+C1123,2026-03-31,6,Support takes too long.
+C1123,2026-06-30,6,Support takes too long.
+C1124,2025-09-30,9,Easy to use and support is fast.
+C1124,2026-03-31,7,"Good, but a bit expensive."
+C1124,2026-06-30,8,
+C1125,2025-03-31,9,Saves us hours every week.
+C1125,2025-06-30,9,"Great tool, the team loves it."
+C1125,2026-03-31,8,
+C1125,2026-06-30,9,"Great tool, the team loves it."
+C1125,2026-09-30,7,"Good, but a bit expensive."
+C1126,2025-06-30,6,
+C1127,2026-09-30,7,"Good, but a bit expensive."
+C1127,2026-12-31,8,
+C1128,2025-06-30,6,Too many sync problems.
+C1128,2025-09-30,5,
+C1129,2025-03-31,4,
+C1130,2026-09-30,8,"OK overall, reporting could be faster."
+C1130,2026-12-31,7,
+C1131,2025-03-31,10,Easy to use and support is fast.
+C1131,2026-03-31,8,"OK overall, reporting could be faster."
+C1131,2026-06-30,8,"Good, but a bit expensive."
+C1131,2026-09-30,8,"Good, but a bit expensive."
+C1132,2025-03-31,8,"Works, some features missing."
+C1132,2025-06-30,7,"Good, but a bit expensive."
+C1132,2025-12-31,5,Not worth the price for us.
+C1132,2026-03-31,4,Hard to get the team to use it.
+C1133,2025-03-31,5,Not worth the price for us.
+C1133,2025-06-30,6,Too many sync problems.
+C1133,2025-12-31,8,"Works, some features missing."
+C1133,2026-03-31,7,
+C1133,2026-09-30,7,
+C1133,2026-12-31,6,
+C1134,2025-03-31,4,
+C1135,2025-03-31,4,
+C1135,2025-06-30,8,
+C1135,2025-12-31,7,"Good, but a bit expensive."
+C1135,2026-09-30,4,
+C1136,2026-06-30,7,"Good, but a bit expensive."
+C1137,2025-06-30,10,"Great tool, the team loves it."
+C1137,2025-12-31,10,
+C1137,2026-09-30,6,
+C1138,2025-03-31,10,Easy to use and support is fast.
+C1138,2025-06-30,8,"Works, some features missing."
+C1138,2025-09-30,9,
+C1138,2025-12-31,7,
+C1138,2026-06-30,8,"OK overall, reporting could be faster."
+C1138,2026-09-30,9,Easy to use and support is fast.
+C1138,2026-12-31,8,"Good, but a bit expensive."
+C1139,2025-09-30,9,
+C1140,2026-09-30,9,Easy to use and support is fast.
+C1140,2026-12-31,9,Easy to use and support is fast.
+C1141,2025-06-30,10,"Great tool, the team loves it."
+C1141,2025-09-30,10,"Great tool, the team loves it."
+C1141,2026-03-31,10,
+C1141,2026-06-30,8,
+C1141,2026-09-30,8,
+C1142,2025-06-30,7,"Works, some features missing."
+C1142,2025-09-30,8,
+C1142,2025-12-31,9,"Great tool, the team loves it."
+C1142,2026-03-31,9,
+C1142,2026-09-30,9,
+C1143,2025-03-31,9,Easy to use and support is fast.
+C1143,2025-12-31,5,
+C1143,2026-03-31,5,Support takes too long.
+C1143,2026-06-30,7,
+C1144,2025-03-31,8,"Good, but a bit expensive."
+C1144,2025-06-30,9,"Great tool, the team loves it."
+C1144,2025-12-31,3,Support takes too long.
+C1144,2026-03-31,5,Too many sync problems.
+C1145,2026-03-31,8,"Works, some features missing."
+C1145,2026-09-30,9,Saves us hours every week.
+C1146,2025-09-30,9,
+C1146,2026-03-31,5,
+C1146,2026-06-30,7,
+C1148,2025-03-31,10,"Great tool, the team loves it."
+C1148,2025-06-30,8,"Good, but a bit expensive."
+C1148,2025-12-31,8,"Good, but a bit expensive."
+C1148,2026-06-30,9,
+C1148,2026-09-30,9,
+C1149,2025-09-30,10,"Great tool, the team loves it."
+C1149,2026-03-31,8,"Works, some features missing."
+C1149,2026-12-31,8,"Works, some features missing."
+C1150,2025-03-31,9,
+C1150,2025-06-30,8,"Works, some features missing."
+C1150,2025-12-31,7,"Works, some features missing."
+C1150,2026-06-30,5,Hard to get the team to use it.
+C1151,2025-09-30,10,
+C1151,2025-12-31,10,Easy to use and support is fast.
+C1151,2026-03-31,9,
+C1152,2025-12-31,7,
+C1152,2026-03-31,9,"Great tool, the team loves it."
+C1152,2026-09-30,7,
+C1152,2026-12-31,7,"OK overall, reporting could be faster."
+C1153,2025-03-31,9,Easy to use and support is fast.
+C1153,2025-09-30,8,
+C1153,2025-12-31,9,
+C1153,2026-03-31,6,Not worth the price for us.
+C1153,2026-06-30,7,"OK overall, reporting could be faster."
+C1153,2026-09-30,7,"Good, but a bit expensive."
+C1153,2026-12-31,8,"Works, some features missing."
+C1154,2025-12-31,6,
+C1155,2025-06-30,10,
+C1155,2025-09-30,9,"Great tool, the team loves it."
+C1155,2026-03-31,8,"Works, some features missing."
+C1155,2026-06-30,8,"Works, some features missing."
+C1155,2026-09-30,8,
+C1156,2025-06-30,7,
+C1157,2026-06-30,5,Not worth the price for us.
+C1158,2025-06-30,8,
+C1158,2025-09-30,7,"Works, some features missing."
+C1158,2025-12-31,8,"Good, but a bit expensive."
+C1158,2026-03-31,8,"Works, some features missing."
+C1158,2026-06-30,6,
+C1158,2026-12-31,7,"OK overall, reporting could be faster."
+C1159,2026-06-30,5,
+C1160,2025-06-30,10,Saves us hours every week.
+C1160,2026-03-31,9,"Great tool, the team loves it."
+C1160,2026-09-30,8,"Good, but a bit expensive."
+C1160,2026-12-31,9,"Great tool, the team loves it."
+C1161,2025-03-31,10,"Great tool, the team loves it."
+C1161,2025-06-30,9,Saves us hours every week.
+C1161,2025-09-30,9,
+C1161,2026-06-30,8,
+C1161,2026-12-31,9,
+C1162,2026-06-30,8,
+C1162,2026-12-31,7,"OK overall, reporting could be faster."
+C1163,2025-03-31,5,
+C1163,2025-09-30,9,Easy to use and support is fast.
+C1164,2025-06-30,9,"Great tool, the team loves it."
+C1164,2025-09-30,9,Saves us hours every week.
+C1164,2025-12-31,10,
+C1164,2026-03-31,6,Not worth the price for us.
+C1164,2026-06-30,9,Easy to use and support is fast.
+C1164,2026-12-31,7,
+C1165,2025-03-31,5,Not worth the price for us.
+C1166,2025-03-31,8,"OK overall, reporting could be faster."
+C1166,2025-06-30,8,
+C1166,2026-09-30,8,
+C1166,2026-12-31,8,
+C1167,2025-03-31,6,Support takes too long.
+C1167,2025-06-30,7,"Works, some features missing."
+C1167,2025-09-30,8,
+C1167,2026-03-31,6,Hard to get the team to use it.
+C1167,2026-12-31,7,"Good, but a bit expensive."
+C1168,2025-09-30,8,"Good, but a bit expensive."
+C1168,2026-03-31,6,Too many sync problems.
+C1168,2026-06-30,7,"Good, but a bit expensive."
+C1168,2026-12-31,4,
+C1169,2026-09-30,4,Hard to get the team to use it.
+C1170,2026-09-30,10,
+C1170,2026-12-31,8,
+C1171,2026-12-31,6,Not worth the price for us.
+C1172,2026-09-30,10,
+C1172,2026-12-31,7,"Works, some features missing."
+C1173,2025-03-31,7,
+C1174,2025-03-31,10,"Great tool, the team loves it."
+C1174,2025-06-30,7,
+C1174,2025-12-31,8,"Good, but a bit expensive."
+C1174,2026-06-30,6,Not worth the price for us.
+C1174,2026-09-30,9,"Great tool, the team loves it."
+C1174,2026-12-31,5,Not worth the price for us.
+C1175,2025-09-30,7,"Works, some features missing."
+C1175,2025-12-31,6,
+C1175,2026-03-31,7,"Works, some features missing."
+C1175,2026-06-30,6,Not worth the price for us.
+C1175,2026-12-31,5,Support takes too long.
+C1176,2025-09-30,7,
+C1176,2025-12-31,10,
+C1178,2025-06-30,8,"Works, some features missing."
+C1178,2025-09-30,7,
+C1178,2025-12-31,9,Saves us hours every week.
+C1178,2026-03-31,9,"Great tool, the team loves it."
+C1178,2026-06-30,9,"Great tool, the team loves it."
+C1178,2026-09-30,7,"Good, but a bit expensive."
+C1178,2026-12-31,6,Too many sync problems.
+C1179,2025-06-30,10,
+C1179,2025-12-31,5,
+C1180,2025-06-30,10,Saves us hours every week.
+C1180,2025-09-30,8,
+C1180,2025-12-31,7,"Good, but a bit expensive."
+C1180,2026-03-31,8,"Good, but a bit expensive."
+C1180,2026-09-30,6,Hard to get the team to use it.
+C1181,2025-09-30,7,"Works, some features missing."
+C1181,2026-03-31,8,"Works, some features missing."
+C1181,2026-12-31,7,"OK overall, reporting could be faster."
+C1182,2026-09-30,10,
+C1182,2026-12-31,10,"Great tool, the team loves it."
+C1183,2025-03-31,6,Support takes too long.
+C1184,2026-09-30,9,
+C1184,2026-12-31,7,"Works, some features missing."
+C1185,2025-09-30,9,
+C1186,2025-03-31,10,Saves us hours every week.
+C1186,2025-12-31,7,"Works, some features missing."
+C1186,2026-03-31,5,Support takes too long.
+C1186,2026-09-30,2,Too many sync problems.
+C1187,2025-09-30,3,
+C1188,2026-12-31,7,
+C1189,2026-06-30,7,
+C1189,2026-09-30,9,Saves us hours every week.
+C1190,2025-06-30,10,Easy to use and support is fast.
+C1190,2025-12-31,10,Saves us hours every week.
+C1190,2026-06-30,10,
+C1190,2026-12-31,10,"Great tool, the team loves it."
+C1191,2025-09-30,7,"Good, but a bit expensive."
+C1191,2025-12-31,8,
+C1191,2026-06-30,8,"Good, but a bit expensive."
+C1191,2026-12-31,7,"Good, but a bit expensive."
+C1192,2026-03-31,7,"OK overall, reporting could be faster."
+C1192,2026-09-30,7,"Good, but a bit expensive."
+C1192,2026-12-31,6,
+C1194,2025-03-31,10,
+C1194,2025-06-30,8,"Works, some features missing."
+C1194,2025-09-30,9,Easy to use and support is fast.
+C1194,2026-03-31,9,
+C1194,2026-06-30,6,
+C1194,2026-09-30,7,"Works, some features missing."
+C1194,2026-12-31,7,
+C1195,2025-12-31,6,Too many sync problems.
+C1196,2025-03-31,10,
+C1196,2025-06-30,9,
+C1196,2025-09-30,9,Saves us hours every week.
+C1196,2026-03-31,5,Support takes too long.
+C1197,2025-09-30,7,"Works, some features missing."
+C1197,2026-06-30,5,Too many sync problems.
+C1197,2026-12-31,5,Support takes too long.
+C1198,2025-03-31,9,"Great tool, the team loves it."
+C1198,2026-03-31,5,
+C1198,2026-06-30,6,
+C1199,2025-12-31,9,
+C1199,2026-03-31,10,"Great tool, the team loves it."
+C1199,2026-06-30,10,Saves us hours every week.
+C1199,2026-09-30,10,"Great tool, the team loves it."
+C1200,2025-03-31,8,

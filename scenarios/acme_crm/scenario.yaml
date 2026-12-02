@@ -1,0 +1,33 @@
+# Scenario: CRM Copilot for Acme Cloud (a fictional B2B software company).
+# Every lab reads this file instead of hard-coding paths, so the same code can serve other scenarios.
+id: acme_crm
+name: CRM Copilot
+description: >-
+  Sales and customer-success copilot for Acme Cloud. Synthetic customers, subscriptions, monthly
+  usage, interaction notes and NPS answers, plus the company's product and policy knowledge base.
+uses: [data, ml, llm, rag, agent, evals]
+
+data:
+  generator: generate.py          # python3 generate.py  (deterministic, seed 2026)
+  raw_dir: data/raw
+  tables:
+    customers: {file: customers.csv, key: customer_id, grain: one row per customer}
+    subscriptions: {file: subscriptions.csv, key: customer_id, grain: one row per customer (current contract)}
+    monthly_usage: {file: monthly_usage.csv, key: [customer_id, month], grain: one row per customer and month}
+    interactions: {file: interactions.csv, key: interaction_id, grain: one row per note (email, call, ticket, meeting)}
+    nps_responses: {file: nps_responses.csv, key: [customer_id, date], grain: one row per survey answer}
+
+ml:
+  task: binary classification
+  target: churned in the 6 months after the snapshot date
+  snapshots:              # features up to each date, label = churn in the 6 months after it
+    train_1: "2025-06-30"   # label window 2025-07..12
+    train_2: "2025-09-30"   # label window 2025-10..2026-03
+    train_3: "2025-12-31"   # label window 2026-01..06 (the last one that ends before the test date)
+    test: "2026-06-30"      # label window 2026-07..12: a later, unseen period
+  leakage_traps: [subscriptions.cancellation_reason, subscriptions.end_date, subscriptions.status]
+
+rag:
+  root: .                  # relative to this folder
+  corpus: [kb/*.md]
+  audience_note: Articles marked "(internal)" are for staff only.

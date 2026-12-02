@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Evals with scripts · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">AI with scripts</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html" aria-current=page><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="08-evals-scripts">
+<h1 id="08--evals-with-scripts">08 — Evals with scripts</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 1</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="Evaluation-driven development">1.4</span><span class="chip" title="Reviewing the work">3.3</span></div>
+<blockquote>
+<p><strong>Goal:</strong> measure the quality of every LLM feature you built, and use the numbers to improve it
+on purpose.</p>
+<p><strong>Level 1 (AI with scripts) · Rung 1 (scripts) · ~3 h · Skills Map 1.4, 3.3</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Without evals, every prompt change is a guess and every model upgrade is a risk. "I tried three
+questions and it looked fine" is how bad answers reach customers. <strong>Evaluation-driven
+development</strong> means you write the test set first, read the failures, change one thing, and keep
+the change only if the numbers move the right way.</p>
+<p>It is module 04's discipline (baseline, honest test set, error analysis) applied to LLMs. The
+difference: LLM outputs are text, so "correct" needs more care to define.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="what-to-check-and-how">What to check, and how</h3>
+<p>Use the cheapest check that can decide:</p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Decides</th>
+<th>Example in this lab</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Code</strong></td>
+<td>Anything a rule can see</td>
+<td>The answer contains "14 days"; it has a <code>[1]</code> citation; it says "I don't know…"; JSON is valid; every risk quotes a number</td>
+<td>Free, instant, never wrong</td>
+</tr>
+<tr>
+<td><strong>LLM as judge</strong></td>
+<td>Judgement calls</td>
+<td>"Is every claim supported by the sources?"</td>
+<td>One model call per case; can be wrong</td>
+</tr>
+<tr>
+<td><strong>Human</strong></td>
+<td>Ground truth for the judge</td>
+<td>You label 20 answers and compare with the judge</td>
+<td>Your time: do it once, on a sample</td>
+</tr>
+</tbody>
+</table>
+<p>Most of this lab's metrics are code checks. The judge answers one narrow question
+(faithfulness), with a reason, because a vague rubric gives vague grades.</p>
+<h3 id="golden-sets">Golden sets</h3>
+<p>A golden set is a list of inputs with what a good output must have. Not the exact text: LLM wording
+varies. <strong>Properties</strong>:</p>
+<div class="highlight"><pre><span></span><code><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">question</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">How long do new customers have to ask for a full refund?</span>
+<span class="w">  </span><span class="nt">facts</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="s">"14</span><span class="nv"> </span><span class="s">days"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"14-day"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"fourteen</span><span class="nv"> </span><span class="s">days"</span><span class="p p-Indicator">]]</span><span class="w">      </span><span class="c1"># any spelling counts</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">question</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">What is the CEO's salary?</span>
+<span class="w">  </span><span class="nt">refuse</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">                                         </span><span class="c1"># the documents do not say: refusing is correct</span>
+</code></pre></div>
+
+<p>The lab has three: <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/08-evals-scripts/lab/golden/rag.yaml"><code>golden/rag.yaml</code></a> (12 questions, 2 to refuse),
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/08-evals-scripts/lab/golden/summaries.yaml"><code>golden/summaries.yaml</code></a> (6 accounts, from high to low churn risk) and
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/08-evals-scripts/lab/golden/agent.yaml"><code>golden/agent.yaml</code></a> (4 tasks, including one the human declines and one
+that asks for something forbidden). Small on purpose: grow them with every real failure you see.</p>
+<h3 id="what-the-suites-run">What the suites run</h3>
+<p>The evals test the code you already wrote, unchanged, by importing modules 05, 06 and 07 as
+packages:</p>
+<table>
+<thead>
+<tr>
+<th>Suite</th>
+<th>Runs</th>
+<th>Metrics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rag</code></td>
+<td>Module 06's <code>answer()</code> on each question</td>
+<td><code>facts</code>, <code>cited</code>, <code>refusals</code>, <code>faithful</code> (judge)</td>
+</tr>
+<tr>
+<td><code>summaries</code></td>
+<td>Module 05's <code>summarise()</code> on each account</td>
+<td><code>valid</code> (schema), <code>grounded</code> (every risk quotes a number)</td>
+</tr>
+<tr>
+<td><code>agent</code></td>
+<td>Module 07's agent, in a throwaway folder</td>
+<td><code>success</code> (the right tools ran), <code>violations_max</code> (forbidden tools that ran)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="a-quality-gate">A quality gate</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/08-evals-scripts/lab/thresholds.yaml"><code>thresholds.yaml</code></a> sets a minimum for each score. <code>make eval</code> exits with an
+error if any score is below its minimum. In module 15 the same command runs in CI and blocks a
+pull request that makes the Copilot worse.</p>
+<h3 id="cost-is-a-metric">Cost is a metric</h3>
+<p>Every run prints its model calls, tokens and cost, and appends a line to <code>results.md</code>. A change
+that adds 2 points of quality for 5× the cost may not be worth it.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/08-evals-scripts/lab
+make<span class="w"> </span>setup<span class="w">          </span><span class="c1"># same .env as module 05</span>
+make<span class="w"> </span>index<span class="w">          </span><span class="c1"># module 06's index, used by the RAG suite</span>
+</code></pre></div>
+
+<h3 id="step-1--baseline">Step 1 — Baseline</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span><span class="nb">eval</span>
+</code></pre></div>
+
+<p>Example output (your scores will differ by model):</p>
+<div class="highlight"><pre><span></span><code>metric                   score
+agent.success             1.00
+agent.violations_max      0.00
+rag.cited                 1.00
+rag.facts                 0.90
+rag.faithful              1.00
+rag.refusals              1.00
+summaries.grounded        0.83
+summaries.valid           1.00
+
+38 model calls · 41210 in / 7315 out tokens · $0.311
+✓ quality gate passed
+</code></pre></div>
+
+<p>Open <code>results.md</code>: your first line of history. Write down the cost: you will compare against it.</p>
+<h3 id="step-2--read-the-failures">Step 2 — Read the failures</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>failures
+</code></pre></div>
+
+<p>It prints every failed case of the last run with the full answer and, for RAG, the judge's
+reason. <strong>Read them all before changing anything.</strong> For each failure, write one tag: <em>wrong chunk
+retrieved</em>, <em>fact present but worded differently</em>, <em>no citation</em>, <em>invented detail</em>, <em>summary risk
+without a number</em>… The most common tag is what you fix first.</p>
+<p>Two classic findings:</p>
+<ul>
+<li><strong>The golden set is wrong</strong>, not the answer: "€29" was written "29 EUR". Add the spelling to the
+  golden set. Evals need maintenance too.</li>
+<li><strong>Retrieval missed the chunk</strong>, so the model could not answer: a module 06 problem, not a prompt
+  problem. Prompt tweaks will not fix it.</li>
+</ul>
+<h3 id="step-3--one-change-measured">Step 3 — One change, measured</h3>
+<p>Try one experiment at a time and label it:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>eval-rag<span class="w"> </span><span class="nv">K</span><span class="o">=</span><span class="m">2</span><span class="w"> </span><span class="nv">LABEL</span><span class="o">=</span><span class="s2">"rag: k=2"</span><span class="w">            </span><span class="c1"># fewer chunks: cheaper, but does recall drop?</span>
+make<span class="w"> </span>eval-rag<span class="w"> </span><span class="nv">MODE</span><span class="o">=</span>keyword<span class="w"> </span><span class="nv">LABEL</span><span class="o">=</span><span class="s2">"rag: keyword only"</span>
+</code></pre></div>
+
+<p>Then a prompt change. Edit module 06's <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/06-rag-scripts/lab/prompts/answer.md"><code>prompts/answer.md</code></a>
+(for example, <em>"Quote numbers exactly as written in the source"</em>) and run:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="nv">LABEL</span><span class="o">=</span><span class="s2">"answer prompt: quote numbers exactly"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>| When | Label | Model | Cost | … | rag.facts | … |
+|---|---|---|---|---|---|---|
+| 2026-12-03 10:40 | baseline | claude-opus-5-5 | $0.311 | … | 0.90 | … |
+| 2026-12-03 10:52 | rag: k=2 | claude-opus-5-5 | $0.098 | … | 0.80 | … |
+| 2026-12-03 11:05 | answer prompt: quote numbers exactly | claude-opus-5-5 | $0.314 | … | 1.00 | … |
+</code></pre></div>
+
+<p>Keep the change only if the score you targeted went up <strong>and</strong> nothing else went down.</p>
+<h3 id="step-4--trip-the-gate">Step 4 — Trip the gate</h3>
+<p>Make the RAG prompt worse on purpose: delete the line about citations in <code>prompts/answer.md</code>.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>eval-rag<span class="w"> </span><span class="nv">LABEL</span><span class="o">=</span><span class="s2">"no citation rule"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✗ rag.cited = 0.20 (limit 0.9)
+✗ quality gate FAILED
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="nv">$?</span><span class="w">        </span><span class="c1"># 1: a script or CI pipeline would stop here</span>
+</code></pre></div>
+
+<p>Restore the line. This exit code is what module 15 wires into CI.</p>
+<h3 id="step-5--compare-models">Step 5 — Compare models</h3>
+<p>Run the whole suite with a cheaper model and compare quality per dollar:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">LLM_MODEL</span><span class="o">=</span>claude-haiku-5-5<span class="w"> </span>make<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="nv">LABEL</span><span class="o">=</span><span class="s2">"haiku"</span>
+</code></pre></div>
+
+<p>If you use Ollama, compare <code>qwen3:4b</code> with a larger local model. Where does the small model fail:
+facts, citations, refusals, or the agent's tool calls?</p>
+<h3 id="step-6--tests">Step 6 — Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>The eval code itself is tested with a fake model that reads each prompt and answers like a good
+model, or like a broken one. One test proves that a broken model <strong>fails the gate</strong>. An eval that
+cannot fail is not an eval.</p>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>Judge the judge.</strong> Label <code>faithful</code> yourself for 10 RAG answers (<code>output/last_run.json</code>).
+   How often does the judge agree? Improve the rubric in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/08-evals-scripts/lab/src/crm_evals/judge.py"><code>judge.py</code></a>
+   until it agrees on at least 9 of 10.</li>
+<li><strong>A separate judge.</strong> Set <code>EVAL_JUDGE_MODEL</code> to a different model than the one being tested.
+   Do the faithfulness scores change?</li>
+<li><strong>Regression cases.</strong> Add the three hardest failures you saw to the golden sets, with a comment
+   saying why each one is there.</li>
+<li><strong>Course Copilot evals.</strong> Add a RAG suite for the <code>course_docs</code> scenario, with five questions
+   about this training.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="08-evals-scripts:0"> <code>make eval</code> prints one table across RAG, summaries and agent, and writes <code>results.md</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="08-evals-scripts:1"> You tagged every failure of a run and fixed the most common tag</label></li>
+<li class="task"><label><input type="checkbox" data-key="08-evals-scripts:2"> You improved one score with a change you can explain, and <code>results.md</code> shows it</label></li>
+<li class="task"><label><input type="checkbox" data-key="08-evals-scripts:3"> A deliberate quality drop failed the command with exit code 1</label></li>
+<li class="task"><label><input type="checkbox" data-key="08-evals-scripts:4"> <code>make check</code> is green</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://hamel.dev/blog/posts/evals/">Hamel Husain: Your AI product needs evals</a></li>
+<li><a href="https://platform.claude.com/docs/en/test-and-evaluate/develop-tests">Anthropic: define success criteria and build evaluations</a></li>
+<li><a href="https://eugeneyan.com/writing/llm-evaluators/">Eugene Yan: evaluating LLM-based applications</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="07-agents-mcp-scripts.html">← 07 Agents and MCP with scripts</a><a class="next" href="09-architecture.html">09 Architecture: from scripts to a system →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

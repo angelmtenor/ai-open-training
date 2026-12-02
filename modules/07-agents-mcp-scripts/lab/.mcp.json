@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "acme-crm": { "command": "uv", "args": ["run", "crm-mcp"] },
+    "ai-open-training": { "command": "uv", "args": ["run", "course-mcp"] }
+  }
+}

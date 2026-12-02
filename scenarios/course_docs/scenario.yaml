@@ -1,0 +1,14 @@
+# Scenario: Course Copilot — "ask the course".
+# RAG and an MCP server over this repository's own lessons. No data tables, no model.
+id: course_docs
+name: Course Copilot
+description: >-
+  Answers questions about AI Open Training itself, citing the module where the answer is.
+uses: [rag, agent, evals]
+
+rag:
+  root: ../..              # the corpus paths below are relative to the repository root
+  corpus:
+    - README.md
+    - modules/*/README.md
+    - assessment/README.md

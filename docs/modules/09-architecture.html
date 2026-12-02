@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 Architecture: from scripts to a system · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html" aria-current=page><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="09-architecture">
+<h1 id="09--architecture-from-scripts-to-a-system">09 — Architecture: from scripts to a system</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 2</span><span class="pill">Rung 1–4</span><span class="pill">~3 h</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Communicating and leading">4.3</span></div>
+<blockquote>
+<p><strong>Goal:</strong> design the CRM Copilot as a system before turning the scripts into services: check the
+design with rules, draw it as code, and record the decisions.</p>
+<p><strong>Level 2 (Services and architecture) · Rung 1 (scripts), 2 (local microservices), 3 (Docker Compose), 4 (Kubernetes) · ~3 h · Skills Map 2.3, 4.3</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Up to now each capability was a script. A product needs <strong>boundaries</strong>: what owns the data, what
+holds no state, what talks to what, and what happens when a part fails. These choices are cheap to
+make on paper and expensive to change in code.</p>
+<p>Writing them down also lets people and coding agents follow them. In this module the design is a
+YAML file that a program checks, so a broken rule fails like a broken test.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="from-scripts-to-services">From scripts to services</h3>
+<p>Each script from Level 1 becomes part of a service, or a job that belongs to one:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Script</th>
+<th>Becomes</th>
+<th>Built in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03</td>
+<td>Data pipeline (bronze → silver → gold)</td>
+<td><code>seed</code> job of <code>crm-api</code></td>
+<td>10, 13</td>
+</tr>
+<tr>
+<td>04</td>
+<td>Churn model and SHAP</td>
+<td><code>prediction</code> service + <code>train</code> job</td>
+<td>11</td>
+</tr>
+<tr>
+<td>05</td>
+<td>LLM client, account summary</td>
+<td><code>llm-gateway</code> + <code>crm-api</code>'s insight</td>
+<td>10, 11</td>
+</tr>
+<tr>
+<td>06</td>
+<td>RAG</td>
+<td><code>rag</code> service + <code>index</code> job</td>
+<td>11</td>
+</tr>
+<tr>
+<td>07</td>
+<td>MCP servers</td>
+<td><code>crm-mcp</code>, <code>course-mcp</code> services</td>
+<td>12</td>
+</tr>
+<tr>
+<td>08</td>
+<td>Evals</td>
+<td>A step of the CI pipeline</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<h3 id="layers">Layers</h3>
+<div class="highlight"><pre><span></span><code>edge     proxy                              the single door from outside
+apps     web · chat · crm-mcp · course-mcp  what people and agents use
+domain   crm-api                            business data and rules
+ai       prediction · rag · llm-gateway     models, retrieval and the LLM door
+state    crm-db · vectors · models          owned by exactly one service each
+</code></pre></div>
+
+<p>A call may go <strong>down</strong> a layer or stay in it, never up. If <code>prediction</code> called <code>crm-api</code>, the two
+would depend on each other: neither could change, start or fail alone.</p>
+<h3 id="boundaries-and-state">Boundaries and state</h3>
+<ul>
+<li><strong>One owner per store.</strong> Only <code>crm-api</code> touches <code>crm-db</code>. Anyone else who needs a customer calls
+  <code>crm-api</code>. The owner can then change its tables without breaking anyone.</li>
+<li><strong>Stateless services.</strong> A service that owns no store can be restarted, or run three times behind
+  a load balancer, without losing anything. State lives in the stores, outside the process.</li>
+</ul>
+<h3 id="monolith-or-microservices">Monolith or microservices?</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Modular monolith</th>
+<th>Microservices</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deploy</td>
+<td>One unit</td>
+<td>Each service alone</td>
+</tr>
+<tr>
+<td>A call between parts</td>
+<td>A function call: fast, never lost</td>
+<td>A network call: slow sometimes, fails sometimes</td>
+</tr>
+<tr>
+<td>Scale and fail</td>
+<td>Together</td>
+<td>Separately</td>
+</tr>
+<tr>
+<td>Good for</td>
+<td>Small teams, one product, early days</td>
+<td>Parts with different owners, dependencies or load</td>
+</tr>
+</tbody>
+</table>
+<p>There is no free option. <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0001-service-split.md">ADR 0001</a> records why this course
+splits, and admits when the monolith would win.</p>
+<h3 id="sync-or-async">Sync or async?</h3>
+<ul>
+<li><strong>Sync (HTTP):</strong> the caller waits for the answer. Right when a person is waiting: the insight
+  page. Every sync call needs a <strong>timeout</strong>, and the inner call must give up before the outer one,
+  or the work is wasted.</li>
+<li><strong>Async (queue or schedule):</strong> the caller drops a message or a job runs on a timer, and nobody
+  waits. Right for work that can happen later: nightly re-scoring, re-indexing (module 13).</li>
+</ul>
+<h3 id="gateways">Gateways</h3>
+<p>A gateway is the single door to something. The <strong>proxy</strong> is the door from outside: one address,
+TLS, routing. The <strong>LLM gateway</strong> is the door to the model provider: the only service with the
+keys, a token budget, one log of every call. Read <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0002-llm-gateway.md">ADR 0002</a>.</p>
+<h3 id="the-runtime-ladder">The runtime ladder</h3>
+<p>The design stays the same on every rung. Only how it runs changes:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Rung 1: scripts</th>
+<th>Rung 2: local services</th>
+<th>Rung 3: Docker Compose</th>
+<th>Rung 4: Kubernetes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A service is</td>
+<td>A CLI command</td>
+<td>A process (<code>uvicorn</code>)</td>
+<td>A container</td>
+<td>A pod behind a Service</td>
+</tr>
+<tr>
+<td>State lives in</td>
+<td>Files in <code>output/</code></td>
+<td>Files</td>
+<td>Volumes, Postgres, Qdrant</td>
+<td>Persistent volumes</td>
+</tr>
+<tr>
+<td>Config comes from</td>
+<td><code>.env</code></td>
+<td>Environment variables</td>
+<td><code>env_file</code>, secrets</td>
+<td>ConfigMaps, Secrets</td>
+</tr>
+<tr>
+<td>Start it with</td>
+<td><code>make …</code></td>
+<td><code>make run-all</code></td>
+<td><code>docker compose up</code></td>
+<td><code>kubectl apply -k</code></td>
+</tr>
+</tbody>
+</table>
+<p>Configuration in environment variables, never in code, is what makes this possible (the
+<a href="https://12factor.net/config">Twelve-Factor App</a>).</p>
+<h3 id="decisions-and-diagrams-as-code">Decisions and diagrams as code</h3>
+<ul>
+<li>An <strong>Architecture Decision Record (ADR)</strong> is one short page per important decision: context,
+  options, decision, consequences. It answers the question every newcomer asks: <em>"why is it like
+  this?"</em> ADRs are never edited later: a new ADR supersedes an old one.</li>
+<li><strong>Diagrams as code:</strong> diagrams generated from text (here, from the YAML, in
+  <a href="https://mermaid.js.org/">Mermaid</a>) live in git, are reviewed in pull requests, and never drift
+  from the design. GitHub draws them.</li>
+<li><strong>Rules as code:</strong> each rule in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/src/crm_arch/rules.py"><code>rules.py</code></a> is a small function. A
+  design change that breaks one fails <code>make design</code>, in CI too. These are sometimes called
+  <em>architecture fitness functions</em>.</li>
+</ul>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/09-architecture/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<p>No API key, no Docker: this lab is about the design.</p>
+<h3 id="step-1--read-the-design">Step 1 — Read the design</h3>
+<p>Open <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml"><code>architecture.yaml</code></a>: layers, people, stores, services (each with its
+calls, timeouts and fallbacks) and three flows. Then:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>show
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>proxy        edge    stateless       calls: web, chat
+web          apps    stateless       calls: crm-api, rag
+chat         apps    stateless       calls: llm-gateway, crm-mcp, course-mcp
+crm-mcp      apps    stateless       calls: crm-api, rag
+course-mcp   apps    stateless       calls: rag
+crm-api      domain  owns crm-db     calls: prediction, llm-gateway
+prediction   ai      owns models     calls: —
+rag          ai      owns vectors    calls: llm-gateway
+llm-gateway  ai      stateless       calls: llm-provider
+</code></pre></div>
+
+<p>Pick two services and say why they are separate. Check your answer against
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0001-service-split.md">ADR 0001</a>.</p>
+<h3 id="step-2--check-it-against-the-rules">Step 2 — Check it against the rules</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>design
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ Every layer, call target and store exists.
+✓ Calls go down a layer or stay in it, never up.
+✓ No service ends up calling itself through others.
+✓ Each store is used directly by exactly one service; everyone else goes through its API.
+✓ Each external system is called by exactly one service, the only one holding its keys.
+✓ Every service has a health check, so a runtime can tell when it is ready or stuck.
+✓ Every step of every flow is a declared call, a store the service owns, or a person using a service.
+✓ Inside a flow, each call gives up before the call that is waiting for it.
+
+✓ the design follows every rule
+</code></pre></div>
+
+<p>Now break it. In <code>architecture.yaml</code>, let <code>rag</code> read the CRM database directly: change its
+<code>stores: [vectors]</code> to <code>stores: [vectors, crm-db]</code>.</p>
+<div class="highlight"><pre><span></span><code>✗ Each store is used directly by exactly one service; everyone else goes through its API.
+    crm-db is used by crm-api, rag: pick one owner, the others call its API
+</code></pre></div>
+
+<p>Undo it. Then make <code>crm-api</code> wait 150 s for the LLM gateway (<code>timeout: 90</code> → <code>150</code>):</p>
+<div class="highlight"><pre><span></span><code>✗ Inside a flow, each call gives up before the call that is waiting for it.
+    insight: crm-api → llm-gateway waits 150 s, but web → crm-api gives up after 120 s: the work is wasted
+</code></pre></div>
+
+<p>Undo it too. Try one more on your own: let <code>prediction</code> call <code>crm-api</code>. Which two rules fail?</p>
+<h3 id="step-3--draw-it">Step 3 — Draw it</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>diagram
+</code></pre></div>
+
+<p>It writes <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/architecture.md"><code>docs/architecture.md</code></a>: a context diagram, the container
+diagram below, a table of services and a sequence diagram per flow. Open it on GitHub, or in VS Code
+with a Mermaid preview extension. The diagram below is generated too, and a test fails if it is
+out of date.</p>
+<!-- BEGIN generated: containers -->
+
+<pre class="mermaid">flowchart TB
+  account_manager([&quot;account-manager&quot;])
+  subgraph layer_edge[&quot;edge — The single door from outside&quot;]
+    proxy[&quot;proxy&lt;br/&gt;Caddy&quot;]
+  end
+  subgraph layer_apps[&quot;apps — What people and agents use&quot;]
+    web[&quot;web&lt;br/&gt;FastAPI + HTML&quot;]
+    chat[&quot;chat&lt;br/&gt;Open WebUI or LibreChat&quot;]
+    crm_mcp[&quot;crm-mcp&lt;br/&gt;MCP server (Python)&quot;]
+    course_mcp[&quot;course-mcp&lt;br/&gt;MCP server (Python)&quot;]
+  end
+  subgraph layer_domain[&quot;domain — Business data and rules&quot;]
+    crm_api[&quot;crm-api&lt;br/&gt;FastAPI&quot;]
+  end
+  subgraph layer_ai[&quot;ai — Models, retrieval and the LLM door&quot;]
+    prediction[&quot;prediction&lt;br/&gt;FastAPI + LightGBM&quot;]
+    rag[&quot;rag&lt;br/&gt;FastAPI + fastembed&quot;]
+    llm_gateway[&quot;llm-gateway&lt;br/&gt;FastAPI&quot;]
+  end
+  subgraph layer_state[&quot;state&quot;]
+    crm_db[(&quot;crm-db&lt;br/&gt;Postgres&quot;)]
+    vectors[(&quot;vectors&lt;br/&gt;Qdrant&quot;)]
+    models[(&quot;models&lt;br/&gt;Object storage&quot;)]
+  end
+  llm_provider[&quot;llm-provider&quot;]:::external
+  account_manager --&gt; proxy
+  proxy --&gt;|150 s| web
+  proxy --&gt;|300 s| chat
+  web --&gt;|120 s| crm_api
+  web --&gt;|60 s| rag
+  chat --&gt;|60 s| llm_gateway
+  chat --&gt;|30 s| crm_mcp
+  chat --&gt;|30 s| course_mcp
+  crm_mcp --&gt;|20 s| crm_api
+  crm_mcp --&gt;|20 s| rag
+  course_mcp --&gt;|20 s| rag
+  crm_api --&gt;|2 s| prediction
+  crm_api --&gt;|90 s| llm_gateway
+  crm_api -.-&gt;|owns| crm_db
+  prediction -.-&gt;|owns| models
+  rag --&gt;|50 s| llm_gateway
+  rag -.-&gt;|owns| vectors
+  llm_gateway --&gt;|45 s| llm_provider
+  classDef external stroke-dasharray: 5 5
+</pre>
+
+<!-- END generated: containers -->
+
+<h3 id="step-4--walk-one-request">Step 4 — Walk one request</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>walk<span class="w"> </span><span class="nv">F</span><span class="o">=</span>insight
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>insight: Why is Novabase Analytics at risk? Draft an email.
+
+ 1. account-manager → proxy                   —  opens the customer page
+ 2.   proxy → web                         150 s  GET /customers/C0754
+ 3.     web → crm-api                     120 s  GET /customers/C0754/insight
+ 4.       crm-api → crm-db                    —  read the account and its latest features
+ 5.       crm-api → prediction              2 s  POST /predict — risk 83% and SHAP reasons
+ 6.       crm-api → llm-gateway            90 s  POST /v1/messages — summary and email draft
+ 7.         llm-gateway → llm-provider     45 s  the model call
+
+Longest wait before an error: 150 s (the timeout of proxy → web).
+
+If one part is down:
+  proxy          the request fails
+  web            the request fails
+  crm-api        the request fails
+  crm-db         the request fails
+  prediction     degraded: the rule-based health score from module 01
+  llm-gateway    degraded: show the risk and reasons without a written summary
+  llm-provider   degraded: show the risk and reasons without a written summary
+</code></pre></div>
+
+<p>Read it out loud, hop by hop, as if to a colleague. Then answer:</p>
+<ul>
+<li>Which parts can fail without failing the page, and why? (Look for <code>fallback</code> in the YAML.)</li>
+<li><code>prediction</code> gets only 2 s, the LLM gets 90 s. Why so different?</li>
+<li>Run <code>make walk F=follow-up</code>. Here, if the LLM is down, the request fails. Is that acceptable for
+  a chat? What could the chat show instead?</li>
+</ul>
+<h3 id="step-5--read-the-decisions-write-your-own">Step 5 — Read the decisions, write your own</h3>
+<p>Read the three ADRs in <a href="https://github.com/angelmtenor/ai-open-training/tree/main/modules/09-architecture/lab/docs/adr"><code>docs/adr/</code></a>: <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0001-service-split.md">service split</a>,
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0002-llm-gateway.md">LLM gateway</a> and <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0003-where-state-lives.md">where state lives</a>.
+Each one fits on a screen.</p>
+<p>Now write <strong>ADR 0004</strong> with <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/docs/adr/0000-template.md">the template</a>. Pick one open question:</p>
+<ul>
+<li><strong>Nightly scoring.</strong> Should churn risk be computed on demand (as in the insight flow) or for every
+  customer each night and stored? Think about cost, freshness and what happens when <code>prediction</code>
+  is down.</li>
+<li><strong>Where the agent runs.</strong> In the chat app, as now, or as a service of our own with the
+  guardrails from module 07?</li>
+</ul>
+<p>Give at least two options, choose one, and write what would make you change your mind. If your
+decision changes the design, change <code>architecture.yaml</code> too and run <code>make design diagram</code>.</p>
+<h3 id="step-6--ask-your-coding-agent-for-a-review">Step 6 — Ask your coding agent for a review</h3>
+<p>Start your coding agent in the lab folder and ask:</p>
+<div class="highlight"><pre><span></span><code>Review architecture.yaml against the ADRs in docs/adr. List every place where the design
+breaks an ADR, misses a health check, timeout or fallback, or leaves a store or secret without
+one clear owner. For each finding, say which file and line, and why it matters. Do not edit files.
+</code></pre></div>
+
+<p>Judge each finding: right, wrong, or a matter of taste? An agent review is a second opinion, not a
+verdict. Fix one real finding, then run <code>make design</code>.</p>
+<h3 id="step-7--tests">Step 7 — Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>The tests break a copy of the design in each way the rules know, and check that each rule catches
+it. One test fails if <code>docs/architecture.md</code> or the diagram in this README is out of date.</p>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>Argue the opposite.</strong> Write <code>architecture-monolith.yaml</code>: one <code>copilot</code> service that owns
+   every store, plus the proxy and chat. Check it with <code>uv run crm-arch --file
+   architecture-monolith.yaml check</code>. Which rules still matter? Write the ADR that would choose it.</li>
+<li><strong>An async path.</strong> Add a <code>scheduler</code> and a nightly flow that re-scores every customer and
+   stores the risk. Which store does the risk live in, and who owns it?</li>
+<li><strong>Cost per 1,000 insights.</strong> Using module 05's token numbers, estimate what 1,000 insight
+   requests cost with Opus and with Haiku. Add the estimate to the insight flow as a note.</li>
+<li><strong>A new rule.</strong> Write a rule that every call from <code>domain</code> to <code>ai</code> has a fallback, with a test
+   that breaks it.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:0"> <code>make design</code> passes, and you made it fail on purpose at least twice</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:1"> <code>docs/architecture.md</code> is generated and you can explain each arrow</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:2"> You walked the insight flow and can say what happens when each part is down</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:3"> Your ADR 0004 is written and committed</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:4"> You can explain the design in 5 minutes to someone non-technical</label></li>
+<li class="task"><label><input type="checkbox" data-key="09-architecture:5"> <code>make check</code> is green</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://c4model.com/">The C4 model for diagrams</a></li>
+<li><a href="https://adr.github.io/">Architecture Decision Records</a></li>
+<li><a href="https://12factor.net/">The Twelve-Factor App</a></li>
+<li><a href="https://mermaid.js.org/">Mermaid</a> · <a href="https://www.thoughtworks.com/insights/books/building-evolutionary-architectures-second-edition">Building Evolutionary Architectures (fitness functions)</a></li>
+<li><a href="https://github.com/angelmtenor/ai-circus-framework">AI Open Framework</a>: a larger reference architecture with ADRs</li>
+</ul>
+<nav class="pager"><a class="prev" href="08-evals-scripts.html">← 08 Evals with scripts</a><a class="next" href="10-first-microservice.html">10 Your first microservice →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad: true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default"});</script>
+</body>
+</html>

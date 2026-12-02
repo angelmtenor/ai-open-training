@@ -1,0 +1,51 @@
+[project]
+name = "crm-data"
+version = "0.1.0"
+description = "Module 03 lab: bronze, silver and gold layers for the CRM Copilot data, with contracts and quality checks."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "duckdb>=1.2",
+    "polars>=1.20",
+    "pydantic>=2.11",
+    "pydantic-settings>=2.9",
+    "pyyaml>=6.0",
+]
+
+[project.scripts]
+crm-data = "crm_data.cli:main"
+
+[dependency-groups]
+dev = [
+    "pyrefly>=0.53",
+    "pytest>=8.3",
+    "pytest-cov>=6.1",
+    "ruff>=0.16",
+    "types-pyyaml>=6.0.12.20261122",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213", "S608"]  # S608: SQL is built from trusted constants, never from user input
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q", "--cov=crm_data", "--cov-report=term-missing", "--cov-fail-under=80"]

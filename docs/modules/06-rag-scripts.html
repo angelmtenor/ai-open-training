@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 RAG with scripts · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">AI with scripts</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html" aria-current=page><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="06-rag-scripts">
+<h1 id="06--rag-with-scripts">06 — RAG with scripts</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 1</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="Grounding models with data">1.2</span></div>
+<blockquote>
+<p><strong>Goal:</strong> answer questions from documents, grounded and cited: first over Acme's knowledge base,
+then over this course itself.</p>
+<p><strong>Level 1 (AI with scripts) · Rung 1 (scripts) · ~3 h · Skills Map 1.2</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>A model does not know your company's prices, policies or latest changes. <strong>Retrieval-augmented
+generation (RAG)</strong> finds the right passages at question time and gives them to the model with the
+question. Done carefully, answers are grounded and cite their source. Done carelessly, the model
+confidently cites the wrong page.</p>
+<p>Most RAG failures are <strong>retrieval</strong> failures: the right passage was never shown to the model. So
+this module spends most of its time on retrieval, which you can measure for free, without an LLM.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="the-pipeline">The pipeline</h3>
+<div class="highlight"><pre><span></span><code> index (once)                               ask (every question)
+ ───────────                                ────────────────────
+ Markdown files                             question
+   │ chunk by heading                         │ retrieve: top 4 chunks (keyword, vector or hybrid)
+   ▼                                          ▼
+ chunks + embeddings ──► output/&lt;scenario&gt;/  numbered sources + question ──► LLM ──► answer with [1][2]
+</code></pre></div>
+
+<h3 id="do-you-even-need-retrieval">Do you even need retrieval?</h3>
+<p>The whole Acme knowledge base is about 2,000 words. That fits easily in one prompt. Retrieval
+starts to pay off when the documents no longer fit, cost too much to send every time, or change
+often. This course is already ~18,000 words; a real company wiki is far bigger. Learn RAG on a
+small corpus you can read yourself, then scale it.</p>
+<h3 id="chunking">Chunking</h3>
+<p>Documents are split into <strong>chunks</strong>, here one per Markdown heading, and long sections are split by
+paragraph (at most ~250 words). Each chunk keeps its <strong>source</strong> (file) and starts with its title and
+section, such as <code>Refunds and cancellation &gt; Refunds</code>. That way a chunk still makes sense on its
+own, and every answer can say exactly where it came from.</p>
+<h3 id="three-ways-to-retrieve">Three ways to retrieve</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>How it works</th>
+<th>Good at</th>
+<th>Misses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Keyword (BM25)</strong></td>
+<td>Shared words, rare words count more</td>
+<td>Names, codes, exact terms ("SSO", "429")</td>
+<td>Synonyms: "money back" ≠ "refund"</td>
+</tr>
+<tr>
+<td><strong>Vector</strong></td>
+<td>An <strong>embedding</strong> model turns text into 384 numbers; similar meaning = nearby vectors</td>
+<td>Paraphrases, other wordings</td>
+<td>Exact codes, rare names; needs a model</td>
+</tr>
+<tr>
+<td><strong>Hybrid</strong></td>
+<td>Run both and merge the two rankings (reciprocal rank fusion)</td>
+<td>Usually the safest default</td>
+<td>Can inherit a bad keyword ranking</td>
+</tr>
+</tbody>
+</table>
+<p>The embedding model here is <code>bge-small-en-v1.5</code>: 65 MB, runs on the CPU, downloaded once.</p>
+<h3 id="grounded-answers">Grounded answers</h3>
+<p>The prompt (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/06-rag-scripts/lab/prompts/answer.md"><code>prompts/answer.md</code></a>) gives the model numbered sources and
+three rules: use <strong>only</strong> these sources, <strong>cite</strong> them as <code>[1]</code>, and if the answer is not there,
+reply exactly <em>"I don't know based on the documents."</em> A RAG system that refuses honestly is worth
+more than one that always answers.</p>
+<h3 id="one-pipeline-two-scenarios">One pipeline, two scenarios</h3>
+<p>The code knows nothing about Acme. Each scenario's <code>scenario.yaml</code> lists its documents:</p>
+<div class="highlight"><pre><span></span><code><span class="c1"># scenarios/acme_crm/scenario.yaml         # scenarios/course_docs/scenario.yaml</span>
+<span class="nt">rag:                                       rag</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">root: .                                    root</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../..</span><span class="w">   </span><span class="c1"># the repository root</span>
+<span class="w">  </span><span class="nt">corpus</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">kb/*.md</span><span class="p p-Indicator">]</span><span class="w">                          </span><span class="nt">corpus</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">README.md</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">modules/*/README.md</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">assessment/README.md</span><span class="p p-Indicator">]</span>
+</code></pre></div>
+
+<p><code>--scenario course_docs</code> turns the same pipeline into a Course Copilot that answers questions
+about this training.</p>
+<p>The lab reuses module 05's <code>crm-llm</code> package for the LLM call (see <code>[tool.uv.sources]</code> in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/06-rag-scripts/lab/pyproject.toml"><code>pyproject.toml</code></a>). Reusing a package beats copying its code.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/06-rag-scripts/lab
+make<span class="w"> </span>setup<span class="w">          </span><span class="c1"># put your LLM choice in .env, as in module 05</span>
+make<span class="w"> </span>index<span class="w">          </span><span class="c1"># chunk and embed the Acme knowledge base (downloads the model once)</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>INFO    acme_crm: 28 chunks from 15 documents → output/acme_crm
+</code></pre></div>
+
+<h3 id="step-1--look-at-the-chunks">Step 1 — Look at the chunks</h3>
+<p>Open <code>output/acme_crm/chunks.json</code>. Read three chunks. Does each one make sense on its own? Find
+the one from <code>kb/04-discounts-and-retention-offers.md</code>. It is marked <em>internal</em>: keep that in mind
+for step 5.</p>
+<h3 id="step-2--keyword-vs-meaning">Step 2 — Keyword vs meaning</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>search<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"How do I get my money back after signing up?"</span>
+uv<span class="w"> </span>run<span class="w"> </span>crm-rag<span class="w"> </span>search<span class="w"> </span>--mode<span class="w"> </span>keyword<span class="w"> </span><span class="s2">"How do I get my money back after signing up?"</span>
+uv<span class="w"> </span>run<span class="w"> </span>crm-rag<span class="w"> </span>search<span class="w"> </span>--mode<span class="w"> </span>vector<span class="w"> </span><span class="s2">"How do I get my money back after signing up?"</span>
+</code></pre></div>
+
+<p>Keyword search, with no shared words with the refund article, returns discounts, API rate limits
+and seats:</p>
+<div class="highlight"><pre><span></span><code>1.  5.229  kb/04-discounts-and-retention-offers.md | Discounts and retention offers (internal policy) &gt; Standard discounts
+2.  4.790  kb/08-acme-connect-api.md | Acme Connect: API and integrations &gt; Rate limits
+3.  3.943  kb/12-seat-management.md | Seat management
+</code></pre></div>
+
+<p>Vector search understands that "money back" means "refund":</p>
+<div class="highlight"><pre><span></span><code>1.  0.699  kb/03-refunds-and-cancellation.md | Refunds and cancellation &gt; Refunds
+      - New customers can request a **full refund within 14 days** of their first payment.
+2.  0.621  kb/03-refunds-and-cancellation.md | Refunds and cancellation &gt; Cancelling
+</code></pre></div>
+
+<p>Now try a question where keyword search should win, such as <code>"429"</code> or <code>"Acme Guard"</code>.</p>
+<h3 id="step-3--measure-retrieval-for-free">Step 3 — Measure retrieval, for free</h3>
+<p>Judging five searches by eye does not scale. <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/06-rag-scripts/lab/questions/acme_crm.yaml"><code>questions/acme_crm.yaml</code></a>
+holds 18 <strong>golden questions</strong>, each with the document that answers it, worded like a real user
+would ask. <code>compare</code> counts how often that document is in the top 4 chunks. No LLM, no cost:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>compare
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>18 questions · hit = expected document in the top 4 chunks
+  keyword    67%
+  vector    100%
+  hybrid     89%
+</code></pre></div>
+
+<p>Hybrid is not automatically best. On this small, paraphrased set it inherits two keyword misses:
+<em>"Can a customer on an annual contract stop paying halfway through the year?"</em> (the article says
+"yearly", not "annual") and <em>"Who is told, and when, if the service goes down?"</em> (the article says
+"incident"). Find them with <code>uv run crm-rag search --mode hybrid "…"</code>. Which mode would you ship,
+and what would make you change your mind?</p>
+<h3 id="step-4--ask-with-citations">Step 4 — Ask, with citations</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>ask<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"Can a yearly customer cancel in the middle of the contract?"</span>
+make<span class="w"> </span>ask<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"What is the CEO's salary?"</span>
+</code></pre></div>
+
+<p>Example output (your wording will differ):</p>
+<div class="highlight"><pre><span></span><code>No. Yearly contracts cannot be cancelled mid-term; the customer can only choose not to renew,
+notifying Acme at least 30 days before the renewal date [1].
+
+claude-opus-5-5 · 1150 in / 61 out tokens · 2.4 s · $0.0058
+</code></pre></div>
+
+<p>Check the citation: run <code>make search</code> with the same question and read chunk <code>[1]</code>. The second
+question must get <em>"I don't know based on the documents."</em> If it does not, change the prompt.</p>
+<h3 id="step-5--internal-knowledge">Step 5 — Internal knowledge</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>ask<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"How much discount can I offer a customer who wants to leave?"</span>
+</code></pre></div>
+
+<p>The answer comes from an <em>internal</em> policy. The prompt asks the model to say so. Now imagine this
+assistant is exposed to customers. Is a prompt rule enough? (No: filter internal chunks out of
+retrieval for customer-facing use. That is challenge 1.)</p>
+<h3 id="step-6--ask-the-course">Step 6 — Ask the course</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>index<span class="w"> </span><span class="nv">S</span><span class="o">=</span>course_docs<span class="w">        </span><span class="c1"># ~20 s: a few hundred chunks from 20 documents</span>
+make<span class="w"> </span>compare<span class="w"> </span><span class="nv">S</span><span class="o">=</span>course_docs
+make<span class="w"> </span>ask<span class="w"> </span><span class="nv">S</span><span class="o">=</span>course_docs<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"How do I switch from Claude to a local model?"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>10 questions · hit = expected document in the top 4 chunks
+  keyword    90%
+  vector    100%
+  hybrid   100%
+</code></pre></div>
+
+<p>Same code, different documents. Ask it something about a module you have not done yet.</p>
+<blockquote>
+<p><strong>Memory note.</strong> Embedding runs in batches of 16 texts on 4 CPU threads, peaking at ~650 MB of
+RAM. Embedding hundreds of texts in one batch, with every CPU thread, can need gigabytes and stall
+a laptop or a WSL machine that is also running Docker or Kubernetes. See <code>fastembed_embedder</code> in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/06-rag-scripts/lab/src/crm_rag/search.py"><code>search.py</code></a>.</p>
+</blockquote>
+<h3 id="step-7--tests">Step 7 — Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<p>The tests replace the embedding model with a 10-line fake (hashed word counts) and the LLM with a
+fake client: no download, no key, under 3 seconds. They check chunking, BM25, rank fusion, the
+index round trip and that the prompt contains numbered sources.</p>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>Audience filter.</strong> Add <code>--audience customer</code> that removes chunks from articles marked
+   <em>(internal)</em> before retrieval. Write a test that proves the discount policy can never be cited.</li>
+<li><strong>Stop words.</strong> Keyword search matched "money back after signing <strong>up</strong>" to unrelated chunks
+   through common words. Drop words such as <em>my, up, the, after</em> in <code>tokenize</code> and rerun
+   <code>make compare</code>. Did keyword or hybrid improve?</li>
+<li><strong>Add golden questions.</strong> Write five new questions for <code>acme_crm.yaml</code>, including two that only
+   keyword search can answer (codes, product names). Does the ranking of the three modes change?</li>
+<li><strong>The customer's own notes.</strong> Index the interactions of one customer (from module 05's data) as
+   a second source and answer "What did Novabase complain about recently?"</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="06-rag-scripts:0"> <code>make compare</code> runs for both scenarios, and you can explain why each mode wins or loses</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-rag-scripts:1"> You found one retrieval failure and explained its cause</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-rag-scripts:2"> Answers cite real chunks, and an out-of-scope question gets "I don't know"</label></li>
+<li class="task"><label><input type="checkbox" data-key="06-rag-scripts:3"> The same code serves both scenarios by changing only <code>--scenario</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="06-rag-scripts:4"> <code>make check</code> is green</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://www.anthropic.com/news/contextual-retrieval">Anthropic: contextual retrieval</a></li>
+<li><a href="https://en.wikipedia.org/wiki/Okapi_BM25">The BM25 ranking function</a></li>
+<li><a href="https://qdrant.github.io/fastembed/">FastEmbed</a> · <a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB embedding leaderboard</a></li>
+<li><a href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">Reciprocal rank fusion (Cormack et al.)</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="05-llm-scripts.html">← 05 LLM foundations with scripts</a><a class="next" href="07-agents-mcp-scripts.html">07 Agents and MCP with scripts →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

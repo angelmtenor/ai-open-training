@@ -1,0 +1,288 @@
+# Single source of truth for the course map.
+# README tables, the HTML site (docs/) and the assessment all read this file.
+# Edit here, then run `make site`.
+
+title: AI Open Training
+tagline: A hands-on path from an empty laptop to production AI systems.
+repo_url: https://github.com/angelmtenor/ai-open-training
+
+# The running example every lab builds on: one small, realistic AI product.
+case_study:
+  name: CRM Copilot
+  summary: >-
+    A sales and customer-success copilot for Acme Cloud, a fictional B2B software company.
+    Synthetic customers, subscriptions, usage, support interactions and a small product and
+    policy knowledge base (committed, no downloads) feed every capability: a churn model that
+    explains its risk score, an LLM that summarises accounts and drafts emails, RAG over the
+    knowledge base, an agent that reads and updates the CRM through MCP tools, and evals that keep
+    it honest.
+
+# Scenarios: the same code runs over any scenario (a folder with a scenario.yaml).
+scenarios:
+  - id: acme_crm
+    name: CRM Copilot (main case)
+    uses: [data, ml, llm, rag, agent, evals]
+    summary: Customers, subscriptions, usage and interactions of Acme Cloud, plus its product and policy knowledge base.
+  - id: course_docs
+    name: Course Copilot
+    uses: [rag, agent, evals]
+    summary: "\"Ask the course\" — RAG and an MCP server over this repository's own modules and docs."
+  - id: dev_copilot
+    name: Dev Copilot (capstone option)
+    uses: [data, ml, llm, rag, agent, evals]
+    summary: Commit and PR risk prediction from git history, diff summaries and RAG over a codebase — built by the learner in module 17.
+
+# The runtime ladder: the same code climbs from scripts to Kubernetes.
+runtimes:
+  - id: scripts
+    name: "Rung 1 — Scripts"
+    how: "`uv run python script.py` — files, SQLite/DuckDB, no servers"
+    needs: Any laptop (8 GB RAM). An LLM API key or a local model for the LLM modules.
+  - id: services
+    name: "Rung 2 — Local microservices"
+    how: "FastAPI services started with `make run`, talking over HTTP on localhost"
+    needs: Same as rung 1.
+  - id: compose
+    name: "Rung 3 — Docker Compose"
+    how: "`docker compose up` — containers, Postgres, a vector DB, a reverse proxy; `--profile obs` adds observability"
+    needs: Docker. 16 GB RAM recommended.
+  - id: k8s
+    name: "Rung 4 — Kubernetes (k3d / k3s)"
+    how: "The same images on a local k3d cluster or a k3s VM — a lite profile plus an optional observability bundle"
+    needs: Docker + k3d (or a k3s VM). 16 GB RAM; GPU optional.
+
+skills_map:
+  name: AI Engineering Skills Map
+  source: https://www.deeplearning.ai/resources/ai-engineering-skills
+  areas:
+    - id: "1"
+      name: Building and deploying AI applications
+      skills:
+        "1.1": LLM foundations
+        "1.2": Grounding models with data
+        "1.3": Building agentic systems
+        "1.4": Evaluation-driven development
+        "1.5": Operating in production
+        "1.6": Machine learning foundations
+    - id: "2"
+      name: Software engineering fundamentals
+      skills:
+        "2.1": Building full-stack applications
+        "2.2": Managing data
+        "2.3": Designing system architectures
+        "2.4": Making systems secure and reliable
+        "2.5": Scaling and operating in production
+    - id: "3"
+      name: Using coding agents
+      skills:
+        "3.1": Directing the workflow
+        "3.2": Enabling agent autonomy
+        "3.3": Reviewing the work
+        "3.4": Customizing the agent and its environment
+        "3.5": Coding agent foundations
+    - id: "4"
+      name: Shaping the build
+      skills:
+        "4.1": Driving the build loop
+        "4.2": Making product decisions
+        "4.3": Communicating and leading
+        "4.4": High agency ownership
+
+levels:
+  - id: 0
+    name: Foundations
+    summary: A working Linux dev environment, Python tooling and a coding agent you can direct.
+  - id: 1
+    name: AI with scripts
+    summary: Data, ML, LLMs, RAG, agents and evals as plain scripts — every AI idea with nothing else in the way.
+  - id: 2
+    name: Services and architecture
+    summary: Turn the scripts into a system — microservices, a Docker Compose app and a small data platform.
+  - id: 3
+    name: Production
+    summary: Observability, security and CI/CD, Kubernetes, and shipping a product end to end.
+
+modules:
+  # ── Level 0 — Foundations ────────────────────────────────────────────────────
+  - id: "00"
+    slug: 00-environment
+    title: Your development environment
+    level: 0
+    hours: 2
+    status: ready
+    runtimes: []
+    skills: ["2.5", "3.5"]
+    summary: Ubuntu 26.04 on WSL, a VM or native Linux (or macOS), VS Code, uv, Docker and Claude Code — verified by one script.
+
+  - id: "01"
+    slug: 01-python-tooling
+    title: Python projects done right
+    level: 0
+    hours: 4
+    status: ready
+    runtimes: [scripts]
+    skills: ["2.3", "2.4", "2.5"]
+    summary: The base everything else stands on — src layout, packaging, config, logging, tests, linters, a Makefile, pre-commit and a cookiecutter scaffold.
+
+  - id: "02"
+    slug: 02-coding-agents
+    title: Working with a coding agent
+    level: 0
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["3.1", "3.2", "3.3", "3.4", "3.5"]
+    summary: Agents amplify the base you give them — AGENTS.md, plan → implement → review, permissions, skills, hooks and MCP.
+
+  # ── Level 1 — AI with scripts ────────────────────────────────────────────────
+  - id: "03"
+    slug: 03-data-scripts
+    title: Data with scripts
+    level: 1
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["2.2"]
+    summary: Load, validate and join customers, subscriptions and usage; bronze, silver and gold layers as Parquet; SQL with DuckDB.
+
+  - id: "04"
+    slug: 04-ml-scripts
+    title: Machine learning with scripts
+    level: 1
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["1.6"]
+    summary: Predict customer churn — split, baseline, train, evaluate, explain with SHAP, save the model and its card.
+
+  - id: "05"
+    slug: 05-llm-scripts
+    title: LLM foundations with scripts
+    level: 1
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["1.1"]
+    summary: Tokens, context, sampling, structured output and tool calling — summarise accounts and draft emails with Claude or a local model.
+
+  - id: "06"
+    slug: 06-rag-scripts
+    title: RAG with scripts
+    level: 1
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["1.2"]
+    summary: Chunk, embed, retrieve and answer with citations — over Acme's knowledge base, then over this course's own docs.
+
+  - id: "07"
+    slug: 07-agents-mcp-scripts
+    title: Agents and MCP with scripts
+    level: 1
+    hours: 4
+    status: ready
+    runtimes: [scripts]
+    skills: ["1.3", "3.4"]
+    summary: A tool-calling loop, workflow vs agent, guardrails, and an MCP server over the CRM that Claude Code can use.
+
+  - id: "08"
+    slug: 08-evals-scripts
+    title: Evals with scripts
+    level: 1
+    hours: 3
+    status: ready
+    runtimes: [scripts]
+    skills: ["1.4", "3.3"]
+    summary: A golden set, code checks, LLM-as-judge and an error-analysis loop — a score you track on every change.
+
+  # ── Level 2 — Services and architecture ──────────────────────────────────────
+  - id: "09"
+    slug: 09-architecture
+    title: "Architecture: from scripts to a system"
+    level: 2
+    hours: 3
+    status: ready
+    runtimes: [scripts, services, compose, k8s]
+    skills: ["2.3", "4.3"]
+    summary: Layers, boundaries, state, sync vs async, gateways, ADRs, and diagrams and rules as code — design the CRM Copilot before building it.
+
+  - id: "10"
+    slug: 10-first-microservice
+    title: Your first microservice
+    level: 2
+    hours: 3
+    status: outline
+    runtimes: [services]
+    skills: ["2.1", "2.4"]
+    summary: Wrap the scripts in a FastAPI service — typed contracts, tests, health checks and a hardened container image.
+
+  - id: "11"
+    slug: 11-microservices
+    title: Microservices that talk to each other
+    level: 2
+    hours: 3
+    status: outline
+    runtimes: [services]
+    skills: ["2.3", "2.4"]
+    summary: crm-api, prediction, llm-gateway and rag as separate services — configuration, timeouts, retries and failure.
+
+  - id: "12"
+    slug: 12-docker-compose-app
+    title: A full app with Docker Compose
+    level: 2
+    hours: 4
+    status: outline
+    runtimes: [compose]
+    skills: ["2.1", "2.2", "2.3", "2.5"]
+    summary: Postgres, a vector DB, the services, a web UI, a chat app (Open WebUI or LibreChat) with the MCP tools and a reverse proxy — one command, with profiles for the optional parts.
+
+  - id: "13"
+    slug: 13-data-platform
+    title: A small data platform
+    level: 2
+    hours: 4
+    status: outline
+    runtimes: [compose]
+    skills: ["2.2", "1.5"]
+    summary: S3-compatible object storage, a scheduled ETL job, data contracts, quality gates and an event stream — the lakehouse idea in miniature.
+
+  # ── Level 3 — Production ─────────────────────────────────────────────────────
+  - id: "14"
+    slug: 14-observability
+    title: Observability
+    level: 3
+    hours: 4
+    status: outline
+    runtimes: [compose, k8s]
+    skills: ["1.5", "2.5"]
+    summary: JSON logs, metrics, OpenTelemetry traces and Grafana — plus LLM latency, tokens and cost, model drift and alerts.
+
+  - id: "15"
+    slug: 15-security-cicd
+    title: Security, reliability and CI/CD
+    level: 3
+    hours: 4
+    status: outline
+    runtimes: [compose]
+    skills: ["2.4", "2.5", "3.3"]
+    summary: Token auth and an identity provider, secrets, dependency and image scanning, a testing strategy and a GitHub Actions pipeline.
+
+  - id: "16"
+    slug: 16-kubernetes
+    title: Infrastructure with Kubernetes
+    level: 3
+    hours: 5
+    status: outline
+    runtimes: [k8s]
+    skills: ["2.5", "2.3"]
+    summary: From Compose to k3d/k3s — deployments, services, ingress, config, secrets, scaling, a lite profile and the observability bundle.
+
+  - id: "17"
+    slug: 17-capstone
+    title: "Capstone: shape and ship"
+    level: 3
+    hours: 8
+    status: ready
+    runtimes: [scripts, services, compose, k8s]
+    skills: ["4.1", "4.2", "4.3", "4.4"]
+    summary: Pick a problem (Dev Copilot or your own scenario), write the one-pager, go prototype to MVP in small batches on the rung that fits, and present it.

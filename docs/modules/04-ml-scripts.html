@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Machine learning with scripts · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">AI with scripts</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html" aria-current=page><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="04-ml-scripts">
+<h1 id="04--machine-learning-with-scripts">04 — Machine learning with scripts</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 1</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="Machine learning foundations">1.6</span></div>
+<blockquote>
+<p><strong>Goal:</strong> predict which Acme customers will churn in the next six months, explain each
+prediction, and prove the model is better than the simple rule from module 01.</p>
+<p><strong>Level 1 (AI with scripts) · Rung 1 (scripts) · ~3 h · Skills Map 1.6</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Classic machine learning is still the workhorse of AI in business: churn, forecasting, risk,
+maintenance. It is also where the core habits of AI engineering come from: start with a baseline,
+validate honestly, look at the errors, explain the results. Module 08 reuses exactly these habits
+to evaluate LLMs.</p>
+<p>The CRM Copilot needs a churn risk for every customer, with reasons an account manager can act on.
+A number without a reason gets ignored.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="framing-the-problem">Framing the problem</h3>
+<p>Before any code, write down four things:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Answer for Acme</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>What do we predict?</strong></td>
+<td>Will this customer cancel in the next 6 months? (yes/no)</td>
+</tr>
+<tr>
+<td><strong>When do we predict?</strong></td>
+<td>On a snapshot date, with data up to that day only</td>
+</tr>
+<tr>
+<td><strong>What will people do with it?</strong></td>
+<td>Customer success calls the 10% riskiest customers</td>
+</tr>
+<tr>
+<td><strong>How do we know it works?</strong></td>
+<td>Of the customers we call, how many really were about to leave?</td>
+</tr>
+</tbody>
+</table>
+<p>The last answer chooses the metric. The third one sets <code>k</code>, the size of the call list.</p>
+<h3 id="leakage-data-from-the-future">Leakage: data from the future</h3>
+<p>The gold table from module 03 only uses data up to each snapshot. But the raw <code>subscriptions</code>
+table has a column <code>cancellation_reason</code>. It is only filled in <em>after</em> a customer leaves. A model
+that sees it gets a perfect score offline and is useless in real life. You will try this on
+purpose in step 4.</p>
+<h3 id="split-by-time">Split by time</h3>
+<p>The model trains on the past and is tested on a later period, as it will be used:</p>
+<div class="highlight"><pre><span></span><code>2025-06-30 ─┐
+2025-09-30 ─┼─ training: 3 snapshots stacked (~2,300 rows)       label = churn in the next 6 months
+2025-12-31 ─┘
+2026-06-30 ─── test: 789 customers, never seen during training    label = churn in 2026-07..12
+</code></pre></div>
+
+<p>A random split would mix the same customers and months into both sides and flatter the model.</p>
+<h3 id="baselines-first">Baselines first</h3>
+<p>A model only earns its complexity if it beats something simpler:</p>
+<ol>
+<li><strong>Base rate.</strong> Everyone gets the average churn rate. It ranks nobody, so it is the floor.</li>
+<li><strong>The rule.</strong> The health score from module 01 (usage, tickets, NPS with fixed weights). It is
+   transparent and costs nothing. This is the one to beat.</li>
+</ol>
+<h3 id="lightgbm-and-tuning">LightGBM and tuning</h3>
+<p><strong>LightGBM</strong> (Light Gradient Boosting Machine) builds hundreds of small decision trees, each one
+correcting the errors of the previous ones. It is fast, handles missing values, and finds
+thresholds ("below 45% active users, risk jumps") and interactions ("tickets only matter when
+NPS is low") without you writing them down.</p>
+<p>With its <strong>default parameters</strong> it memorises small datasets: it scores perfectly on the training
+data and much worse on new data. That is <strong>overfitting</strong>. Its parameters (tree size, learning
+rate, minimum rows per leaf, penalties…) must fit the data.</p>
+<p><strong>Optuna</strong> finds them. Each <em>trial</em> proposes a set of parameters and scores it with <strong>5-fold
+cross-validation</strong> on the training data. The training rows are split into 5 parts, the model
+trains on 4 and is scored on the fifth, five times over. Optuna learns from earlier trials which
+regions look promising. The test snapshot is never used for tuning.</p>
+<p>Folds are <strong>grouped by customer</strong>. With stacked snapshots, the same customer appears three times,
+and they must never be in the training part and the scoring part of a fold at once.</p>
+<h3 id="metrics-that-match-the-decision">Metrics that match the decision</h3>
+<p>Churners are rare (about 14%), so accuracy is misleading: predicting "nobody churns" is 86% accurate.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Question it answers</th>
+<th>Random guess</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>precision@k</strong></td>
+<td>Of the k customers we call, how many really were about to leave?</td>
+<td>14%</td>
+</tr>
+<tr>
+<td><strong>recall@k</strong></td>
+<td>Of all the customers who left, how many were on our call list?</td>
+<td>10%</td>
+</tr>
+<tr>
+<td><strong>PR-AUC</strong></td>
+<td>How good is the ranking overall, focused on the churners?</td>
+<td>0.14 (the churn rate)</td>
+</tr>
+<tr>
+<td><strong>ROC-AUC</strong></td>
+<td>Chance a random churner ranks above a random stayer</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td><strong>Brier score</strong></td>
+<td>Are the probabilities themselves right? (lower is better)</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h3 id="shap-why-this-customer">SHAP: why this customer?</h3>
+<p>A <strong>SHAP value</strong> says how much one feature pushed one customer's risk up or down, compared with an
+average customer. For each customer the values add up exactly to the prediction. LightGBM computes
+them itself, and the <code>shap</code> library draws two standard plots:</p>
+<ul>
+<li><strong>Beeswarm</strong> (whole model): one dot per customer and feature. Position = push on risk, colour =
+  feature value (red high, blue low).</li>
+<li><strong>Waterfall</strong> (one customer): from the average risk to theirs, one feature at a time.</li>
+</ul>
+<p>SHAP explains what the <em>model</em> uses. It does not prove what <em>causes</em> churn in the real world.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/04-ml-scripts/lab
+make<span class="w"> </span>setup
+make<span class="w"> </span>data<span class="w">      </span><span class="c1"># runs module 03's pipeline into ./data (bronze → silver → gold)</span>
+</code></pre></div>
+
+<h3 id="step-1--train-and-compare">Step 1 — Train and compare</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>train
+</code></pre></div>
+
+<p>It takes about a minute (40 Optuna trials × 5 folds). Expected output:</p>
+<div class="highlight"><pre><span></span><code>train: 2316 rows from 3 snapshots (14.4% churn) · test: 789 customers (14.4% churn) · k=79
+Optuna: best cross-validated PR-AUC 0.587 after 40 trials
+cross-validated PR-AUC on train: LightGBM (default) 0.528, LightGBM (tuned) 0.587
+base rate                    PR-AUC 0.144  ROC-AUC 0.500  precision@79 0.11
+rule (module 01)             PR-AUC 0.411  ROC-AUC 0.809  precision@79 0.43
+LightGBM (default)           PR-AUC 0.560  ROC-AUC 0.866  precision@79 0.59
+LightGBM (tuned)             PR-AUC 0.610  ROC-AUC 0.895  precision@79 0.65
+LightGBM (default) on train  PR-AUC 1.000  ROC-AUC 1.000  precision@79 1.00
+LightGBM (tuned) on train    PR-AUC 0.684  ROC-AUC 0.899  precision@79 0.95
+</code></pre></div>
+
+<p>Read it line by line:</p>
+<ul>
+<li>The tuned model calls 79 customers and <strong>65% of them</strong> were really about to leave. The rule
+  gets 43%, a random list 11%.</li>
+<li>The default model scores <strong>1.000 on its own training data</strong>: it memorised it. Tuning closes
+  part of the gap between training and test.</li>
+<li>The cross-validated score (0.587) predicted the test score (0.610) well. That is what makes
+  cross-validation trustworthy.</li>
+</ul>
+<p>Open <code>output/metrics.md</code> and <code>output/pr_curve.png</code>. In the calibration plot
+(<code>output/calibration.png</code>), is a predicted 40% really 40%?</p>
+<h3 id="step-2--explain-the-model">Step 2 — Explain the model</h3>
+<p>Open <code>output/shap_beeswarm.png</code>.</p>
+<p><img alt="SHAP beeswarm: active_ratio_3m first, then yearly_renewal_in_6m and last_nps" src="../img/modules/04-ml-scripts/lab/docs/shap_beeswarm.png" /></p>
+<ul>
+<li><strong><code>active_ratio_3m</code></strong>: low usage (blue) pushes risk far up, high usage (red) down. The blue dots
+  spread a lot: that is the adoption cliff, a threshold a straight line cannot draw.</li>
+<li><strong><code>yearly_renewal_in_6m</code></strong>: yearly customers mostly leave at renewal. This feature is built in
+  <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/04-ml-scripts/lab/src/crm_churn/features.py"><code>features.py</code></a> from business knowledge: feature engineering.</li>
+<li><strong><code>last_nps</code></strong>: detractors (low scores, blue) push risk up.</li>
+</ul>
+<p>Does this match the story in the <a href="https://github.com/angelmtenor/ai-open-training/blob/main/scenarios/README.md">scenarios README</a>?</p>
+<h3 id="step-3--explain-one-customer">Step 3 — Explain one customer</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>predict<span class="w"> </span><span class="nv">ID</span><span class="o">=</span>C0754
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>C0754 Novabase Analytics · business · MRR €606
+churn risk (6 months): 83% → HIGH (call list threshold 43%)
+top reasons (SHAP, log-odds):
+  ↑ active_ratio_3m = 0.33 (+1.86)
+  ↑ last_nps = 6.00 (+0.59)
+  ↑ features_used_3m = 7.00 (+0.56)
+waterfall plot → output/why_C0754.png
+</code></pre></div>
+
+<p><img alt="SHAP waterfall for C0754: from the average risk to 83%" src="../img/modules/04-ml-scripts/lab/docs/why_C0754.png" /></p>
+<p>This is what an account manager needs: <em>"Only a third of their seats are active, the last NPS
+was a 6, and they use few features. Book an adoption session."</em> In module 05 an LLM turns these
+reasons into that sentence.</p>
+<h3 id="step-4--leak-the-future-on-purpose">Step 4 — Leak the future on purpose</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>train-leaky
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>LightGBM (tuned)             PR-AUC 1.000  ROC-AUC 1.000  precision@79 1.00
+</code></pre></div>
+
+<p>A perfect score. The model found <code>has_cancellation_reason</code>, which only exists once a customer has
+already left. <strong>When a result looks too good to be true, look for leakage first.</strong> The model card
+of this run is marked LEAKY. Run <code>make train</code> again afterwards.</p>
+<h3 id="step-5--error-analysis">Step 5 — Error analysis</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>errors
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>63 churners outside the top 79:
+│ 80   ┆ C1056       ┆ Redpath Labs         ┆ enterprise ┆ 0.431345 ┆ 0.567562  │
+│ 82   ┆ C0184       ┆ Greenpeak Energy     ┆ business   ┆ 0.421504 ┆ 0.550686  │
+…
+</code></pre></div>
+
+<p>These are the customers the model missed. Pick five, run <code>make predict ID=…</code> for each, and look at
+their notes in module 03 (<code>uv run crm-data sql "SELECT * FROM silver.interactions WHERE
+customer_id = 'C1056'"</code>). Write down what they have in common. Missed churners usually leave
+after a sudden event (an outage, a champion who quits) that no feature captures yet.</p>
+<h3 id="step-6--the-model-card">Step 6 — The model card</h3>
+<p>Open <code>output/model_card.md</code>. It states what the model predicts, its intended use (and what it must
+<strong>not</strong> be used for), the data, the metrics against the baseline, the main drivers and the known
+limits. Every model that leaves your laptop needs one.</p>
+<blockquote>
+<p><strong>Security note.</strong> The model is saved with <code>joblib</code> (<code>output/churn_model.joblib</code>). Loading a
+joblib or pickle file can run arbitrary code. Only load model files you created yourself, never
+one downloaded or received.</p>
+</blockquote>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>A call budget.</strong> Customer success can only make 40 calls this quarter. Change <code>top_k_share</code>
+   (or <code>CHURN_TOP_K_SHARE</code>) and compare precision and recall. Which matters more for them?</li>
+<li><strong>A new feature.</strong> Add <code>outage_notes_90d</code> from interactions in module 03's gold SQL, then here.
+   Does the cross-validated score improve? Do the missed churners from step 5 move up?</li>
+<li><strong>A linear baseline.</strong> Add a logistic regression (scikit-learn) as a third baseline. When is a
+   simpler model good enough?</li>
+<li><strong>More or fewer trials.</strong> Run <code>uv run crm-churn train --trials 10</code> and <code>--trials 100</code>. Where
+   does more tuning stop paying off?</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:0"> <code>make train</code> runs and the tuned model beats the rule on the test snapshot</label></li>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:1"> You can explain why the default model scores 1.000 on training data</label></li>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:2"> You explained one customer with <code>make predict</code> and read their waterfall plot</label></li>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:3"> You saw the leaky run and can explain why it is useless</label></li>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:4"> You wrote down what five missed churners have in common</label></li>
+<li class="task"><label><input type="checkbox" data-key="04-ml-scripts:5"> <code>make check</code> is green</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html">LightGBM parameter tuning guide</a></li>
+<li><a href="https://optuna.readthedocs.io/en/stable/tutorial/index.html">Optuna tutorial</a></li>
+<li><a href="https://shap.readthedocs.io/">SHAP documentation</a></li>
+<li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google's Rules of ML</a></li>
+<li><a href="https://arxiv.org/abs/1810.03993">Model cards (Mitchell et al.)</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="03-data-scripts.html">← 03 Data with scripts</a><a class="next" href="05-llm-scripts.html">05 LLM foundations with scripts →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

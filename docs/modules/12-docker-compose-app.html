@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 A full app with Docker Compose · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html" aria-current=page><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="12-docker-compose-app">
+<h1 id="12--a-full-app-with-docker-compose">12 — A full app with Docker Compose</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 3</span><span class="pill">~4 h</span><span class="chip" title="Building full-stack applications">2.1</span><span class="chip" title="Managing data">2.2</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
+<blockquote>
+<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
+walkthrough and reference code are in progress.</p>
+<p><strong>Goal:</strong> run the whole CRM Copilot with one command: databases, services, a web UI and a reverse proxy, in Docker Compose.</p>
+<p><strong>Level 2 (Services and architecture) · Rung 3 (Docker Compose) · ~4 h · Skills Map 2.1, 2.2, 2.3, 2.5</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Compose is where a set of services becomes an application anyone can start. It is the bridge between your laptop and Kubernetes, and for many internal tools it is all the infrastructure they ever need.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li>Compose files: services, networks, volumes, environment and secrets</li>
+<li>Postgres for CRM data and Qdrant as the vector database</li>
+<li>Health checks and <code>depends_on</code> conditions; start-up order done right</li>
+<li>A reverse proxy (Traefik or Caddy) as the single entry point</li>
+<li>Profiles: core, <code>ai</code> (LLM + RAG), <code>obs</code> (observability), so a laptop runs only what it needs</li>
+<li>A minimal web UI: customer list, risk, insight</li>
+<li>A chat front end (Open WebUI or LibreChat) wired to the CRM and course MCP servers from module 07, with the LLM behind it</li>
+<li>Seeding data and migrations as one-shot jobs</li>
+</ul>
+<h2 id="lab-plan">Lab plan</h2>
+<ol>
+<li><code>compose.yaml</code> with postgres, qdrant, crm-api, prediction, llm-gateway, rag, crm-mcp, web, chat and proxy</li>
+<li>One-shot <code>seed</code> and <code>index</code> jobs that load module 03 data and module 06 embeddings</li>
+<li><code>docker compose up -d</code>, then open the UI at <code>http://localhost</code></li>
+<li><code>docker compose --profile ai up</code> vs core only: compare memory use</li>
+<li>In the chat app (Open WebUI by default, LibreChat as the alternative), add the MCP servers by service name (<code>http://crm-mcp:8001/mcp</code>) and ask about a customer; approve a <code>create_task</code></li>
+<li>Break a health check and watch dependants wait; read logs with <code>docker compose logs -f</code></li>
+</ol>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li>Add <code>course_docs</code> as a second RAG scenario in the UI</li>
+<li>Persist and back up the Postgres volume</li>
+<li>Hot-reload one service in development with a compose override file</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="12-docker-compose-app:0"> A fresh clone + <code>docker compose up</code> gives a working app</label></li>
+<li class="task"><label><input type="checkbox" data-key="12-docker-compose-app:1"> Profiles let it run on 8 GB (core) and 16 GB (all)</label></li>
+<li class="task"><label><input type="checkbox" data-key="12-docker-compose-app:2"> No secret is written in <code>compose.yaml</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="12-docker-compose-app:3"> The chat app answers a CRM question through the MCP server, inside the stack</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://docs.docker.com/compose/">Docker Compose docs</a></li>
+<li><a href="https://qdrant.tech/documentation/">Qdrant</a></li>
+<li><a href="https://docs.openwebui.com/">Open WebUI</a> · <a href="https://www.librechat.ai/docs">LibreChat</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="11-microservices.html">← 11 Microservices that talk to each other</a><a class="next" href="13-data-platform.html">13 A small data platform →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

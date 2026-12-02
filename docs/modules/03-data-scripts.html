@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Data with scripts · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">AI with scripts</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html" aria-current=page><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="03-data-scripts">
+<h1 id="03--data-with-scripts">03 — Data with scripts</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 1</span><span class="pill">Rung 1</span><span class="pill">~3 h</span><span class="chip" title="Managing data">2.2</span></div>
+<blockquote>
+<p><strong>Goal:</strong> turn raw CRM exports into clean, validated, analysis-ready tables, using only scripts,
+files and SQL, with no servers.</p>
+<p><strong>Level 1 (AI with scripts) · Rung 1 (scripts) · ~3 h · Skills Map 2.2</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Every AI feature in this course reads the same customer data. If that data is wrong, every model,
+prompt and dashboard built on it is wrong too, and usually nobody notices. Most real AI projects
+spend more time here than anywhere else, and the projects that skip this step are the ones that
+fail in production.</p>
+<p>You will build the data foundation of the CRM Copilot: a small <strong>bronze → silver → gold</strong> pipeline
+with data contracts, a quarantine for bad rows, a quality report, and a gold table that module 04
+trains a model on.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="the-data-you-will-use">The data you will use</h3>
+<p>Acme Cloud's CRM exports five files (synthetic, committed in
+<a href="https://github.com/angelmtenor/ai-open-training/tree/main/scenarios/acme_crm/data/raw"><code>scenarios/acme_crm/data/raw/</code></a>). The
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/scenarios/README.md">scenarios README</a> explains how they are generated.</p>
+<div class="highlight"><pre><span></span><code>customers ──1:1── subscriptions          who they are · what they pay (plan, seats, MRR, status)
+    │
+    ├──1:N── monthly_usage                per month: seats, active users, sessions, tickets…
+    ├──1:N── interactions                 notes from emails, calls, tickets, meetings
+    └──1:N── nps_responses                survey answers (0–10)
+</code></pre></div>
+
+<p><strong>Grain</strong> is the first thing to know about any table: what one row means. <code>monthly_usage</code> has one
+row per customer <em>and month</em>. Mixing grains is the most common source of wrong numbers, for
+example averaging a monthly metric over a table with one row per note.</p>
+<h3 id="bronze-silver-gold">Bronze, silver, gold</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>What it holds</th>
+<th>Rule</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>bronze</strong></td>
+<td>Files exactly as received, plus a manifest (rows, checksum)</td>
+<td>Never modified. You can always replay from here</td>
+</tr>
+<tr>
+<td><strong>silver</strong></td>
+<td>Validated, typed rows, one Parquet file per table</td>
+<td>Only rows that pass the <strong>contract</strong>. Same grain as the source</td>
+</tr>
+<tr>
+<td><strong>quarantine</strong></td>
+<td>Rows that failed, with the reason</td>
+<td>Visible and fixable, never silently dropped</td>
+</tr>
+<tr>
+<td><strong>gold</strong></td>
+<td>Business-ready tables, such as <code>customer_360</code></td>
+<td>Built with SQL from silver. Documented grain</td>
+</tr>
+</tbody>
+</table>
+<h3 id="data-contracts">Data contracts</h3>
+<p>A contract states what a valid row looks like: types, allowed values, ranges, and rules across
+columns. Here every table has a Pydantic model in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/03-data-scripts/lab/src/crm_data/contracts.py"><code>contracts.py</code></a>, for example:</p>
+<div class="highlight"><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MonthlyUsage</span><span class="p">(</span><span class="n">Row</span><span class="p">):</span>
+    <span class="n">customer_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">pattern</span><span class="o">=</span><span class="sa">r</span><span class="s2">"^C\d</span><span class="si">{4}</span><span class="s2">$"</span><span class="p">)</span>
+    <span class="n">month</span><span class="p">:</span> <span class="n">date</span>  <span class="c1"># must be the 1st of a month (validator below)</span>
+    <span class="n">seats</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">active_users</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># and never more than seats (validator below)</span>
+    <span class="o">...</span>
+</code></pre></div>
+
+<p>When a supplier sends a broken file, the contract catches it at the door.</p>
+<h3 id="csv-vs-parquet">CSV vs Parquet</h3>
+<p>The raw exports are CSV because that is how data usually arrives. From silver on, everything is
+<strong>Parquet</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>CSV</th>
+<th>Parquet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Types</td>
+<td>None: everything is text until parsed</td>
+<td>Stored with the data (dates are dates)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>Large</td>
+<td>Compressed, often 5–20× smaller</td>
+</tr>
+<tr>
+<td>Reading one column</td>
+<td>Reads the whole file</td>
+<td>Reads only that column (columnar)</td>
+</tr>
+<tr>
+<td>Human-readable</td>
+<td>Yes</td>
+<td>No: use a tool such as DuckDB</td>
+</tr>
+</tbody>
+</table>
+<h3 id="time-and-leakage">Time and leakage</h3>
+<p><code>customer_360</code> describes each customer <strong>as of a snapshot date</strong>. Features use only data on or
+before that date, and the label (<code>churned_next_6m</code>) looks at the six months <em>after</em> it. Four
+snapshots are built: three in 2025 (for training) and 2026-06-30 (for testing). The same customer
+appears once per snapshot, so the grain of <code>customer_360</code> is <em>customer × snapshot</em>. Getting this wrong is
+called <strong>leakage</strong>. The model looks great offline and fails in real life, because it was trained on
+information from the future. A test in the lab proves the gold SQL ignores future months.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/03-data-scripts/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<h3 id="step-1--look-at-the-raw-data-first">Step 1 — Look at the raw data first</h3>
+<p>Always look before you transform:</p>
+<div class="highlight"><pre><span></span><code>head<span class="w"> </span>-3<span class="w"> </span>../../../scenarios/acme_crm/data/raw/subscriptions.csv
+wc<span class="w"> </span>-l<span class="w"> </span>../../../scenarios/acme_crm/data/raw/*.csv
+</code></pre></div>
+
+<p>Open <a href="https://github.com/angelmtenor/ai-open-training/blob/main/scenarios/acme_crm/scenario.yaml"><code>scenarios/acme_crm/scenario.yaml</code></a>. It declares
+each table's file, key and grain. The pipeline reads this file instead of hard-coding paths, which
+is what lets the same code serve another scenario later.</p>
+<h3 id="step-2--run-the-pipeline">Step 2 — Run the pipeline</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>data
+</code></pre></div>
+
+<p>Expected output:</p>
+<div class="highlight"><pre><span></span><code>INFO    customers: 1200 in, 1200 valid
+INFO    subscriptions: 1200 in, 1200 valid
+INFO    monthly_usage: 19097 in, 19097 valid
+INFO    interactions: 7638 in, 7638 valid
+INFO    nps_responses: 3522 in, 3522 valid
+INFO    snapshot 2025-06-30: 764 customers, churn rate 12.8%
+INFO    snapshot 2025-09-30: 770 customers, churn rate 14.3%
+INFO    snapshot 2025-12-31: 782 customers, churn rate 16.1%
+INFO    snapshot 2026-06-30: 789 customers, churn rate 14.4%
+</code></pre></div>
+
+<p>Look at what it produced:</p>
+<div class="highlight"><pre><span></span><code>tree<span class="w"> </span>output<span class="w"> </span>-L<span class="w"> </span><span class="m">2</span>
+cat<span class="w"> </span>output/bronze/_manifest.json<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-12
+</code></pre></div>
+
+<p>Then open <code>output/quality_report.md</code>: row counts, types, nulls and ranges for every table.
+<strong>Read the nulls column of gold.</strong> Why do some customers have no <code>last_nps</code>? Is that a bug or a
+fact?</p>
+<h3 id="step-3--a-bad-batch-arrives">Step 3 — A bad batch arrives</h3>
+<p>A new monthly usage file lands, and it has problems. Drop it in the inbox and re-run:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>-p<span class="w"> </span>inbox<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cp<span class="w"> </span>inbox_samples/monthly_usage__2027-01.csv<span class="w"> </span>inbox/
+make<span class="w"> </span>data
+cat<span class="w"> </span>output/quarantine/monthly_usage.csv
+</code></pre></div>
+
+<p>Five rows are quarantined, each with its reason (unknown customer id, a month 13, more active
+users than seats, negative sessions…). The two good rows went through, and the pipeline still
+finished. Compare that with a script that crashes on the first bad row, or worse, one that loads
+everything.</p>
+<p>Remove the inbox afterwards: <code>rm -rf inbox &amp;&amp; make data</code>.</p>
+<h3 id="step-4--query-with-sql-no-database-server">Step 4 — Query with SQL, no database server</h3>
+<p>DuckDB runs SQL directly on Parquet files:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>sql
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>┌────────────┬───────────┬────────────┐
+│    plan    │ customers │ churn_rate │
+├────────────┼───────────┼────────────┤
+│ starter    │       299 │      0.194 │
+│ enterprise │       151 │      0.119 │
+│ business   │       339 │      0.112 │
+└────────────┴───────────┴────────────┘
+</code></pre></div>
+
+<p>Now write your own queries with <code>uv run crm-data sql "…"</code>. Try these:</p>
+<ol>
+<li>Average <code>active_ratio_3m</code> for churned vs retained customers at the 2025-12-31 snapshot.</li>
+<li>The 10 customers with the most <code>problem_notes_90d</code> at the latest snapshot, with their plan and MRR.</li>
+<li>Monthly active users across all customers over 2025–2026 (from <code>silver.monthly_usage</code>).</li>
+</ol>
+<p>Does the data match the story told in the scenarios README?</p>
+<h3 id="step-5--read-the-gold-sql">Step 5 — Read the gold SQL</h3>
+<p>Open <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/03-data-scripts/lab/src/crm_data/gold.py"><code>gold.py</code></a>. It is one SQL query with four CTEs: <code>alive</code>, <code>usage</code>,
+<code>nps</code> and <code>notes</code>. Find where each feature is computed and check that <strong>every</strong> filter uses
+<code>&lt;= $s</code>. Then read <code>test_gold_features_only_use_the_past</code> in
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/03-data-scripts/lab/tests/test_pipeline.py"><code>tests/test_pipeline.py</code></a>. It builds a tiny dataset where January
+(after the snapshot) would change the answer, and asserts that it does not.</p>
+<h3 id="step-6--csv-vs-parquet-measured">Step 6 — CSV vs Parquet, measured</h3>
+<div class="highlight"><pre><span></span><code>uv<span class="w"> </span>run<span class="w"> </span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'EOF'</span>
+<span class="s">import os, time, polars as pl</span>
+<span class="s">for f in ("../../../scenarios/acme_crm/data/raw/interactions.csv", "output/silver/interactions.parquet"):</span>
+<span class="s">    t = time.perf_counter()</span>
+<span class="s">    df = pl.read_csv(f) if f.endswith(".csv") else pl.read_parquet(f)</span>
+<span class="s">    ms = (time.perf_counter() - t) * 1000</span>
+<span class="s">    print(f"{os.path.basename(f):22} {os.path.getsize(f) / 1024:6.0f} KB {ms:6.1f} ms  date type: {df['date'].dtype}")</span>
+<span class="s">EOF</span>
+</code></pre></div>
+
+<p>Typical result: the Parquet file is about 20× smaller, faster to read, and its <code>date</code> column is a
+real <code>Date</code> instead of text.</p>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li><strong>A new contract rule.</strong> <code>discount_pct</code> must be 0 on the Starter plan unless the customer is in
+   Education. Add it, write a test that fails first, and see whether any real rows break it.</li>
+<li><strong>A new gold feature.</strong> Add <code>seats_growth_6m</code> (seats now vs six months before the snapshot).
+   Prove it does not leak with a test like the existing one.</li>
+<li><strong>Incremental ingestion.</strong> Skip inbox files whose checksum is already in the manifest.</li>
+<li><strong>A second gold table.</strong> <code>monthly_kpis</code>: one row per month with active customers, MRR, new and
+   churned customers. Check the grain twice.</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="03-data-scripts:0"> <code>make data</code> rebuilds bronze → silver → gold from scratch and writes the quality report</label></li>
+<li class="task"><label><input type="checkbox" data-key="03-data-scripts:1"> You fed the bad batch and found each quarantined row's reason</label></li>
+<li class="task"><label><input type="checkbox" data-key="03-data-scripts:2"> You answered the three SQL questions in step 4</label></li>
+<li class="task"><label><input type="checkbox" data-key="03-data-scripts:3"> You can explain the grain of <code>customer_360</code> and why every feature uses only data up to the snapshot</label></li>
+<li class="task"><label><input type="checkbox" data-key="03-data-scripts:4"> <code>make check</code> is green, including one new test of your own</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://duckdb.org/docs/">DuckDB documentation</a> · <a href="https://docs.pola.rs/">Polars user guide</a></li>
+<li><a href="https://docs.pydantic.dev/latest/concepts/validators/">Pydantic validators</a></li>
+<li>Medallion architecture (bronze/silver/gold): the pattern behind module 13's data platform</li>
+</ul>
+<nav class="pager"><a class="prev" href="02-coding-agents.html">← 02 Working with a coding agent</a><a class="next" href="04-ml-scripts.html">04 Machine learning with scripts →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 A small data platform · AI Open Training</title>
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="logo" aria-hidden="true">◆</span> AI Open Training</a>
+  <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
+</header>
+<div class="layout">
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html" aria-current=page><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
+<main class="content prose" data-module="13-data-platform">
+<h1 id="13--a-small-data-platform">13 — A small data platform</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 3</span><span class="pill">~4 h</span><span class="chip" title="Managing data">2.2</span><span class="chip" title="Operating in production">1.5</span></div>
+<blockquote>
+<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
+walkthrough and reference code are in progress.</p>
+<p><strong>Goal:</strong> replace the module 03 scripts with a small but real data platform: object storage, scheduled jobs, contracts, quality gates and events.</p>
+<p><strong>Level 2 (Services and architecture) · Rung 3 (Docker Compose) · ~4 h · Skills Map 2.2, 1.5</strong></p>
+</blockquote>
+<h2 id="why-this-matters">Why this matters</h2>
+<p>Scripts on a laptop do not scale to a team or to daily data. A data platform makes data arrive on schedule, checks it before anyone uses it, keeps history, and tells you when something breaks. This is the lakehouse idea in miniature, with the same principles as large platforms.</p>
+<h2 id="concepts">Concepts</h2>
+<ul>
+<li>S3-compatible object storage (SeaweedFS or Garage) as the landing zone and lake</li>
+<li>Bronze/silver/gold on object storage with Parquet (and the idea of table formats such as Iceberg)</li>
+<li>Orchestration: scheduled, retried, observable jobs (a light orchestrator or cron + make)</li>
+<li>Data contracts and quality gates that stop a bad batch</li>
+<li>Events: publish <code>customer.updated</code> to a stream (Redpanda or Kafka) and consume it</li>
+<li>Batch vs streaming: when each is worth it</li>
+<li>Lineage and documentation: what produced each table</li>
+</ul>
+<h2 id="lab-plan">Lab plan</h2>
+<ol>
+<li>Add object storage to the compose stack; upload daily CRM exports</li>
+<li>Turn <code>ingest</code> and <code>build_gold</code> into scheduled jobs writing to the lake</li>
+<li>A quality gate that blocks publishing gold when checks fail, with an alert in the logs</li>
+<li>Publish customer events and update risk scores from a consumer</li>
+<li>Re-train the churn model from the lake and register it (MLflow)</li>
+</ol>
+<h2 id="challenges">Challenges</h2>
+<ol>
+<li>Backfill a month of data idempotently</li>
+<li>Add a data catalog page generated from the contracts</li>
+<li>Compare a nightly batch vs event-driven scoring for freshness and cost</li>
+</ol>
+<h2 id="done-when">Done when…</h2>
+<ul>
+<li class="task"><label><input type="checkbox" data-key="13-data-platform:0"> Data lands, is validated, transformed and published on a schedule</label></li>
+<li class="task"><label><input type="checkbox" data-key="13-data-platform:1"> A bad batch is stopped before gold</label></li>
+<li class="task"><label><input type="checkbox" data-key="13-data-platform:2"> Events update scores without a full rebuild</label></li>
+</ul>
+<h2 id="going-further">Going further</h2>
+<ul>
+<li><a href="https://github.com/seaweedfs/seaweedfs">SeaweedFS</a></li>
+<li><a href="https://docs.redpanda.com/">Redpanda</a></li>
+<li><a href="https://mlflow.org/docs/latest/">MLflow</a></li>
+</ul>
+<nav class="pager"><a class="prev" href="12-docker-compose-app.html">← 12 A full app with Docker Compose</a><a class="next" href="14-observability.html">14 Observability →</a></nav>
+</main>
+</div>
+<footer class="footer">
+  <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
+  <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
+  <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+</footer>
+<script src="../assets/app.js"></script>
+</body>
+</html>
