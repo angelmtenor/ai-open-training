@@ -1,0 +1,12 @@
+# The Docker build context is the repo root (labs depend on each other). Send only what images need.
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/output
+**/.env
+**/.env.*
+.git
+docs
+assessment

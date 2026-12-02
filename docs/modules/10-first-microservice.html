@@ -13,50 +13,371 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html" aria-current=page><span class="num">10</span> Your first microservice <span class=tag>outline</span></a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html" aria-current=page><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
 <main class="content prose" data-module="10-first-microservice">
-<h1 id="10--your-first-microservice">10 — Your first microservice</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 2</span><span class="pill">~3 h</span><span class="chip" title="Building full-stack applications">2.1</span><span class="chip" title="Making systems secure and reliable">2.4</span></div>
+<h1 id="10--your-first-microservice">10 — Your first microservice</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 2</span><span class="pill">Rung 2</span><span class="pill">~3 h</span><span class="chip" title="Building full-stack applications">2.1</span><span class="chip" title="Making systems secure and reliable">2.4</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
-<p><strong>Goal:</strong> wrap the CRM library in a real web service: typed contracts, tests, health checks and a hardened container image.</p>
+<p><strong>Goal:</strong> wrap the CRM library in a real web service: typed contracts, tests, health checks and a
+hardened container image.</p>
 <p><strong>Level 2 (Services and architecture) · Rung 2 (local microservices) · ~3 h · Skills Map 2.1, 2.4</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
-<p>A service lets any client use your logic: a web app, another service, an agent. FastAPI gives you validation and documentation for free. The container gives you the same runtime on your laptop, in CI and in production.</p>
+<p>A script serves one person at one terminal. A <strong>service</strong> serves anyone who can send an HTTP
+request: a web page, another service, an agent. Your logic stays the same; only the door changes.</p>
+<p><a href="https://fastapi.tiangolo.com/">FastAPI</a> turns typed Python functions into that door. It checks
+every request, writes the error answers and generates the documentation for you. The container
+then packs the service with its exact runtime, so it behaves the same on your laptop, in CI and in
+production.</p>
+<p>This module builds <code>crm-api</code>, the first service of the design from
+<a href="../modules/09-architecture.html">module 09</a>:</p>
+<div class="highlight"><pre><span></span><code>domain   crm-api      customers, health score, tasks      ← this module
+state    crm-db       one SQLite file now, Postgres in module 12; only crm-api touches it
+job      seed         module 03's pipeline → the latest gold snapshot → crm-db
+</code></pre></div>
+
 <h2 id="concepts">Concepts</h2>
+<h3 id="http-and-rest-in-five-minutes">HTTP and REST in five minutes</h3>
+<p>A REST API is a set of <strong>resources</strong> (nouns, in the URL) and <strong>methods</strong> (verbs) to act on them:</p>
+<table>
+<thead>
+<tr>
+<th>Request</th>
+<th>Means</th>
+<th>Success</th>
+<th>Typical errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GET /customers</code></td>
+<td>List customers</td>
+<td><code>200</code> + a list</td>
+<td><code>422</code> bad query parameter</td>
+</tr>
+<tr>
+<td><code>GET /customers/C0754</code></td>
+<td>Read one customer</td>
+<td><code>200</code> + the customer</td>
+<td><code>404</code> no such customer, <code>422</code> malformed id</td>
+</tr>
+<tr>
+<td><code>POST /tasks</code></td>
+<td>Create a task</td>
+<td><code>201</code> + the new task</td>
+<td><code>404</code> unknown customer, <code>422</code> invalid body</td>
+</tr>
+</tbody>
+</table>
 <ul>
-<li>HTTP and REST basics: resources, methods, status codes, idempotency</li>
-<li>FastAPI: path operations, Pydantic request/response models, dependency injection, OpenAPI docs</li>
-<li>Health vs readiness endpoints</li>
-<li>Testing with <code>TestClient</code>; contract tests on the OpenAPI schema</li>
-<li>Dockerfile best practices: multi-stage, pinned base, uv cache, non-root user, small image</li>
-<li>Configuration via environment variables, the same <code>Settings</code> class as module 01</li>
+<li><strong>Status codes</strong> tell the client what happened without reading the body: <code>2xx</code> it worked, <code>4xx</code>
+  the client asked wrong, <code>5xx</code> the server failed. A <code>4xx</code> is worth fixing on the client side; a
+  <code>5xx</code> may be worth a retry (module 11).</li>
+<li><strong>Idempotent</strong> means doing it twice is the same as doing it once. <code>GET</code> is (it only reads). This
+  lab's <code>POST /tasks</code> is not: send it twice and you get two tasks. Keep that in mind when a client
+  retries.</li>
 </ul>
-<h2 id="lab-plan">Lab plan</h2>
-<ol>
-<li><code>crm-api</code>: <code>GET /customers</code>, <code>GET /customers/{id}</code>, <code>GET /customers/{id}/health</code>, reusing the module 01 package</li>
-<li>Tests for every endpoint, including 404 and validation errors</li>
-<li><code>/healthz</code> and <code>/readyz</code>; structured JSON logs per request</li>
-<li>A multi-stage, non-root Dockerfile; <code>make docker-build docker-run</code></li>
-<li>Explore the generated docs at <code>/docs</code> and call the API with <code>curl</code> and <code>httpie</code></li>
-</ol>
+<h3 id="fastapi-the-function-is-the-contract">FastAPI: the function is the contract</h3>
+<div class="highlight"><pre><span></span><code><span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/customers/</span><span class="si">{customer_id}</span><span class="s2">/health"</span><span class="p">,</span> <span class="n">responses</span><span class="o">=</span><span class="n">NOT_FOUND</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_health</span><span class="p">(</span><span class="n">con</span><span class="p">:</span> <span class="n">Db</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">:</span> <span class="n">CustomerId</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">HealthScore</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The rule-based health score (module 01) and the inputs behind it."""</span>
+    <span class="k">return</span> <span class="n">score_customer</span><span class="p">(</span><span class="n">load_customer</span><span class="p">(</span><span class="n">con</span><span class="p">,</span> <span class="n">customer_id</span><span class="p">))</span>
+</code></pre></div>
+
+<p>From that signature FastAPI knows a lot:</p>
+<ul>
+<li><code>customer_id: CustomerId</code> is a path parameter that must match <code>^C\d{3,}$</code>. <code>/customers/novabase</code>
+  never reaches your code: the client gets a <code>422</code> that says which field is wrong.</li>
+<li><code>-&gt; HealthScore</code> is the <strong>response model</strong>. FastAPI checks the output and drops any field the
+  model does not declare, so you never leak a column by accident.</li>
+<li><code>con: Db</code> is a <strong>dependency</strong>: FastAPI opens a database connection for each request, hands it to
+  the function and closes it afterwards. Tests can point the app at their own database.</li>
+<li>The docstring becomes the endpoint's description in the docs at <code>/docs</code>.</li>
+</ul>
+<p>The request and response models live in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/src/crm_api/models.py"><code>models.py</code></a>. Together they
+form the <strong>OpenAPI</strong> document at <code>/openapi.json</code>: a machine-readable contract that clients, code
+generators and other teams rely on.</p>
+<h3 id="a-contract-you-can-review">A contract you can review</h3>
+<p>The lab commits that contract as <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/openapi.json"><code>openapi.json</code></a>. A test compares it with what
+the code generates. If you rename a field, the test fails, and you must run <code>make openapi</code> and
+commit the new file. The pull request then shows the contract change in plain sight: <em>"this breaks
+the web app"</em> is caught in review, not in production.</p>
+<h3 id="liveness-and-readiness">Liveness and readiness</h3>
+<p>A runtime (Docker, Kubernetes) asks a service two different questions:</p>
+<table>
+<thead>
+<tr>
+<th>Probe</th>
+<th>Question</th>
+<th><code>crm-api</code> answers</th>
+<th>If it fails, the runtime…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/healthz</code> (liveness)</td>
+<td>Is the process alive?</td>
+<td>Always <code>200</code>, without touching the database</td>
+<td>restarts it</td>
+</tr>
+<tr>
+<td><code>/readyz</code> (readiness)</td>
+<td>Can it serve requests now?</td>
+<td><code>200</code> if the database has customers, else <code>503</code></td>
+<td>stops sending it traffic</td>
+</tr>
+</tbody>
+</table>
+<p>Keep them apart. If liveness checked the database, a database outage would make the runtime
+restart every healthy service in a loop, and fix nothing.</p>
+<h3 id="jobs-and-services">Jobs and services</h3>
+<p>Loading data is not a request anyone waits for. It is a <strong>job</strong>: it runs, finishes and exits.
+<code>crm-api seed</code> runs module 03's pipeline, keeps the latest snapshot of <code>customer_360</code> and swaps it
+into the database in one transaction. It is <strong>idempotent</strong>: run it twice and you get the same
+customers, and the tasks people created stay. It also drops the label <code>churned_next_6m</code>: a live
+CRM cannot know the future.</p>
+<h3 id="reuse-dont-copy">Reuse, don't copy</h3>
+<p><code>crm-api</code> imports module 01's health score and module 03's pipeline as packages (path
+dependencies in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/pyproject.toml"><code>pyproject.toml</code></a>). The service is a thin HTTP shell around
+them, as module 01 promised. The one piece of glue is in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/src/crm_api/health.py"><code>health.py</code></a>:
+the CRM has no logins, so "days since the last interaction" stands in for module 01's "days since
+the last login". Mapping one model onto another is everyday work at a service boundary. Write the
+mapping down where people will read it.</p>
+<h3 id="configuration-and-logs">Configuration and logs</h3>
+<ul>
+<li>Every setting is a <code>CRM_API_*</code> environment variable, read by a typed <code>Settings</code> class like
+  module 01's: host, port, database path, scenario folder, log format. The same image runs
+  anywhere; only the environment changes.</li>
+<li>Each request writes <strong>one JSON line</strong>: method, path, status, duration and a <strong>request id</strong>. The
+  id comes from the caller's <code>X-Request-ID</code> header, or a new one is made, and it is sent back in
+  the response. In module 11 one id follows a request across services; in module 14 a log
+  collector reads these lines.</li>
+</ul>
+<h3 id="a-good-dockerfile">A good Dockerfile</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/Dockerfile"><code>Dockerfile</code></a> follows the usual best practices:</p>
+<table>
+<thead>
+<tr>
+<th>Practice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Pinned base</strong>, by tag and digest</td>
+<td>The same bytes every build. <code>latest</code> changes under your feet</td>
+</tr>
+<tr>
+<td><strong>Multi-stage</strong>: build with uv, copy only <code>.venv</code></td>
+<td>No uv, compilers or source tree in the final image: smaller, fewer things to attack</td>
+</tr>
+<tr>
+<td><strong>Dependencies before code</strong></td>
+<td>Editing your code rebuilds one small layer, not every package</td>
+</tr>
+<tr>
+<td><strong>Non-root user</strong> (<code>uid 10001</code>)</td>
+<td>A bug in the service does not hand out root in the container</td>
+</tr>
+<tr>
+<td><strong>State in a volume</strong> (<code>/data</code>)</td>
+<td>The container can be replaced at any time without losing data (ADR 0003)</td>
+</tr>
+<tr>
+<td><strong><code>HEALTHCHECK</code></strong></td>
+<td><code>docker ps</code> shows <code>healthy</code>; Compose can wait for it (module 12)</td>
+</tr>
+<tr>
+<td><strong><code>.dockerignore</code></strong></td>
+<td>Never send <code>.venv</code>, outputs or <code>.env</code> files to the build</td>
+</tr>
+</tbody>
+</table>
+<p>The build context is the repo root, because the image also needs modules 01 and 03 and the
+scenario data.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/10-first-microservice/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<p>No API key. Docker is needed only for step 7.</p>
+<h3 id="step-1--seed-the-database">Step 1 — Seed the database</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>seed
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{"ts": "…", "level": "INFO", "logger": "crm_data.gold", "msg": "snapshot 2026-06-30: 789 customers, churn rate 14.4%"}
+{"ts": "…", "level": "INFO", "logger": "crm_api.seed", "msg": "seeded 789 customers (as of 2026-06-30) into …/output/crm.db"}
+</code></pre></div>
+
+<p>Run it again. Same count: the job is idempotent. Read <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/src/crm_api/seed.py"><code>seed.py</code></a> and
+find the two places that make it so.</p>
+<h3 id="step-2--run-it-and-read-the-docs">Step 2 — Run it and read the docs</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>run
+</code></pre></div>
+
+<p>Open <a href="http://127.0.0.1:8100/docs">http://127.0.0.1:8100/docs</a>. Every endpoint is there, grouped as probes, customers and
+tasks, with its parameters, models and error answers. Open <code>GET /customers/{customer_id}/health</code>,
+click <strong>Try it out</strong>, enter <code>C0754</code> and <strong>Execute</strong>.</p>
+<p>Leave the service running and open a second terminal for the next steps.</p>
+<h3 id="step-3--call-it-with-curl-and-httpie">Step 3 — Call it with curl and httpie</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>smoke
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>── GET /healthz
+{"status":"ok"}
+── GET /readyz
+{"status":"ready","customers":789,"reason":null}
+── GET /customers?limit=3
+[{"customer_id":"C0001","name":"Brightforge Motors","plan":"enterprise",…}, …]
+── GET /customers/C0754
+{"customer_id":"C0754","name":"Novabase Analytics","plan":"business","seats":22,…}
+── GET /customers/C0754/health
+{"customer_id":"C0754","score":50,"risk":"medium","method":"rules","inputs":{"monthly_active_ratio":0.333,"support_tickets_90d":8,"days_since_last_contact":16,"nps":6}}
+</code></pre></div>
+
+<p>Now the errors. Predict each status code before you run it:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>localhost:8100/customers/C9999
+curl<span class="w"> </span>-i<span class="w"> </span>localhost:8100/customers/novabase
+curl<span class="w"> </span>-i<span class="w"> </span><span class="s2">"localhost:8100/customers?limit=0"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>HTTP/1.1 404 Not Found              {"detail":"customer C9999 not found"}
+HTTP/1.1 422 Unprocessable Content  {"detail":[{"type":"string_pattern_mismatch","loc":["path","customer_id"],…}]}
+HTTP/1.1 422 Unprocessable Content  {"detail":[{"type":"greater_than_equal","loc":["query","limit"],…}]}
+</code></pre></div>
+
+<p>Create a task. <a href="https://httpie.io/">httpie</a> is friendlier than curl for JSON; <code>uvx</code> runs it
+without installing anything:</p>
+<div class="highlight"><pre><span></span><code>uvx<span class="w"> </span>--from<span class="w"> </span>httpie<span class="w"> </span>http<span class="w"> </span>POST<span class="w"> </span>:8100/tasks<span class="w"> </span><span class="nv">customer_id</span><span class="o">=</span>C0754<span class="w"> </span><span class="nv">title</span><span class="o">=</span><span class="s2">"Call to discuss the renewal"</span><span class="w"> </span><span class="nv">due_date</span><span class="o">=</span><span class="m">2026</span>-07-15
+uvx<span class="w"> </span>--from<span class="w"> </span>httpie<span class="w"> </span>http<span class="w"> </span>:8100/tasks<span class="w"> </span><span class="nv">customer_id</span><span class="o">==</span>C0754
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>HTTP/1.1 201 Created
+{"customer_id": "C0754", "title": "Call to discuss the renewal", "due_date": "2026-07-15", "id": 1, "created_at": "…"}
+</code></pre></div>
+
+<p>Send the <code>POST</code> again, then list the tasks. Two tasks: <code>POST</code> is not idempotent. Try
+<code>due_date=next-friday</code> too.</p>
+<h3 id="step-4--read-the-logs">Step 4 — Read the logs</h3>
+<p>Look at the terminal running the service. One JSON line per request:</p>
+<div class="highlight"><pre><span></span><code>{"ts": "…", "level": "INFO", "logger": "crm_api.access", "msg": "GET /customers/C9999 404", "request_id": "ed8ea35a8b53", "method": "GET", "path": "/customers/C9999", "status": 404, "ms": 0.9}
+</code></pre></div>
+
+<p>Send your own request id and find it in the log:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>-D<span class="w"> </span>-<span class="w"> </span>-o<span class="w"> </span>/dev/null<span class="w"> </span>-H<span class="w"> </span><span class="s2">"X-Request-ID: demo-42"</span><span class="w"> </span>localhost:8100/customers/C0754<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>request-id
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>x-request-id: demo-42
+</code></pre></div>
+
+<h3 id="step-5--alive-but-not-ready">Step 5 — Alive, but not ready</h3>
+<p>Stop the service (Ctrl+C) and start it on a database that does not exist:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">CRM_API_DB_PATH</span><span class="o">=</span>/tmp/empty.db<span class="w"> </span>make<span class="w"> </span>run
+</code></pre></div>
+
+<p>In the other terminal:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-i<span class="w"> </span>localhost:8100/healthz
+curl<span class="w"> </span>-i<span class="w"> </span>localhost:8100/readyz
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>HTTP/1.1 200 OK                    {"status":"ok"}
+HTTP/1.1 503 Service Unavailable   {"status":"not ready","customers":0,"reason":"no customers — run the seed job"}
+</code></pre></div>
+
+<p>The process is alive, so nothing should restart it. It is not ready, so nothing should send it
+traffic. Stop it and run <code>make run</code> again with the real database.</p>
+<h3 id="step-6--change-the-contract-on-purpose">Step 6 — Change the contract on purpose</h3>
+<p>In <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/src/crm_api/models.py"><code>models.py</code></a>, make task titles longer: in <code>TaskIn</code>, change
+<code>max_length=200</code> to <code>max_length=500</code>. The code still works. Run:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span><span class="nb">test</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>FAILED tests/test_contract.py::test_openapi_matches_committed_contract
+</code></pre></div>
+
+<p>Only the contract test fails: what clients may send has changed, and someone should decide that
+on purpose. A web form with a 200-character limit is now out of date. If the change is wanted,
+<code>make openapi</code> updates the contract and <code>git diff openapi.json</code> shows exactly what changed for
+clients. Here it is not wanted: undo it.</p>
+<p>Now try a breaking change: rename <code>mrr_eur</code> to <code>mrr</code> in <code>CustomerSummary</code>. More tests fail, and
+not only the contract one: the database column is still <code>mrr_eur</code>. Undo it too.</p>
+<h3 id="step-7--the-container">Step 7 — The container</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>docker-run
+</code></pre></div>
+
+<p>It builds the image, runs the seed job in a throwaway container that writes to the <code>crm-api-data</code>
+volume, then starts the service on the same volume:</p>
+<div class="highlight"><pre><span></span><code>{"ts": "…", "level": "INFO", "logger": "crm_api.seed", "msg": "seeded 789 customers (as of 2026-06-30) into /data/crm.db"}
+✓ crm-api running on http://127.0.0.1:8100/docs — make docker-logs, make docker-stop
+</code></pre></div>
+
+<p>Check what you built (stop <code>make run</code> first if it still holds port 8100):</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>ps<span class="w"> </span>--filter<span class="w"> </span><span class="nv">name</span><span class="o">=</span>crm-api<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Status}}'</span>
+docker<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>crm-api<span class="w"> </span>id
+docker<span class="w"> </span>images<span class="w"> </span>crm-api:dev<span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Size}}'</span>
+make<span class="w"> </span>smoke
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Up 15 seconds (healthy)
+uid=10001(app) gid=999(app) groups=999(app)
+562MB
+</code></pre></div>
+
+<p><code>healthy</code> comes from the <code>HEALTHCHECK</code>, and <code>uid=10001</code> shows it does not run as root.</p>
+<p>The container has its own database, in the volume, not your local <code>output/crm.db</code>. Create a task
+in it with the httpie command from step 3. Then throw the container away and start a new one:
+<code>make docker-stop</code>, then <code>make docker-run</code>. List the tasks: yours is still there. It lives in the
+volume, and the seed job keeps tasks.</p>
+<p>Bonus: the image works with a <strong>read-only</strong> filesystem, because everything it writes goes to
+<code>/data</code>:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>docker-stop
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>--read-only<span class="w"> </span>-v<span class="w"> </span>crm-api-data:/data<span class="w"> </span>-p<span class="w"> </span><span class="m">8100</span>:8100<span class="w"> </span>crm-api:dev
+</code></pre></div>
+
+<h3 id="step-8--tests">Step 8 — Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>18 passed · coverage 98%
+✓ check complete
+</code></pre></div>
+
+<p>The tests use FastAPI's <code>TestClient</code>: real HTTP requests against the app, in memory, no server. They
+cover every endpoint, each <code>404</code> and <code>422</code>, readiness without data, the seed job (idempotent, keeps
+tasks, never loads the label) and the contract.</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Module 11 adds the services <code>crm-api</code> calls in the design: <code>prediction</code> (the LightGBM model from
+module 04), <code>llm-gateway</code> and <code>rag</code>. Then <code>GET /customers/{id}/insight</code> joins them, with the
+timeouts and fallbacks from <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml"><code>architecture.yaml</code></a>: if
+<code>prediction</code> is down, the insight falls back to this module's health score.</p>
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>Add pagination and filtering by plan</li>
-<li>Add <code>POST /customers</code> with validation</li>
-<li>Shrink the image and measure the size difference</li>
+<li><strong>Pagination and filters.</strong> Add <code>offset</code> and <code>plan</code> to <code>GET /customers</code>. Return the total in an
+   <code>X-Total-Count</code> header. Update the contract and the tests.</li>
+<li><strong><code>POST /customers</code>.</strong> Create a customer with validation: a unique id, a known plan, at least one
+   seat. What should the answer be when the id already exists? (Hint: <code>409</code>.)</li>
+<li><strong>Shrink the image.</strong> 230 MB of the 562 MB are polars and DuckDB, which only the seed job uses.
+   Build two targets from one Dockerfile, <code>seed</code> and <code>serve</code>, and measure the <code>serve</code> image.
+   Compare with <code>docker history crm-api:dev</code>.</li>
+<li><strong>Safe retries.</strong> Accept an <code>Idempotency-Key</code> header on <code>POST /tasks</code>: the same key twice
+   returns the first task instead of creating a second one. Why does a client that retries need
+   this?</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
 <li class="task"><label><input type="checkbox" data-key="10-first-microservice:0"> <code>make check</code> and <code>make docker-run</code> both work</label></li>
-<li class="task"><label><input type="checkbox" data-key="10-first-microservice:1"> The OpenAPI docs describe every endpoint</label></li>
-<li class="task"><label><input type="checkbox" data-key="10-first-microservice:2"> The container runs as a non-root user</label></li>
+<li class="task"><label><input type="checkbox" data-key="10-first-microservice:1"> The OpenAPI docs describe every endpoint, and you called each one from <code>/docs</code>, curl or httpie</label></li>
+<li class="task"><label><input type="checkbox" data-key="10-first-microservice:2"> You can explain the difference between <code>404</code> and <code>422</code>, with an example of each</label></li>
+<li class="task"><label><input type="checkbox" data-key="10-first-microservice:3"> You saw <code>/readyz</code> answer <code>503</code> while <code>/healthz</code> answered <code>200</code>, and can say why they differ</label></li>
+<li class="task"><label><input type="checkbox" data-key="10-first-microservice:4"> You broke the contract test on purpose and know how a contract change gets reviewed</label></li>
+<li class="task"><label><input type="checkbox" data-key="10-first-microservice:5"> The container runs as a non-root user and shows <code>healthy</code></label></li>
 </ul>
 <h2 id="going-further">Going further</h2>
 <ul>
-<li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a></li>
-<li><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a></li>
+<li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI tutorial</a> · <a href="https://fastapi.tiangolo.com/tutorial/testing/">Testing in FastAPI</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Status">HTTP status codes (MDN)</a></li>
+<li><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a> · <a href="https://docs.astral.sh/uv/guides/integration/docker/">uv in Docker</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/">Kubernetes liveness, readiness and startup probes</a></li>
+<li><a href="https://spec.openapis.org/oas/latest.html">OpenAPI specification</a></li>
 </ul>
 <nav class="pager"><a class="prev" href="09-architecture.html">← 09 Architecture: from scripts to a system</a><a class="next" href="11-microservices.html">11 Microservices that talk to each other →</a></nav>
 </main>

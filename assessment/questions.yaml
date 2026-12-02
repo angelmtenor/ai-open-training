@@ -292,6 +292,26 @@
   answer: 1
   explain: Smaller, reproducible, least-privilege images; secrets never go into images.
 
+- module: "10"
+  q: A client calls GET /customers/novabase on crm-api, where ids look like C0754. Which status code is right?
+  options:
+    - 200 with an empty body
+    - 404, because no customer has that id
+    - 422, because the id is malformed, so the request is invalid before any lookup
+    - 500, because the database query fails
+  answer: 2
+  explain: 422 means the request itself is invalid (FastAPI rejects it from the type and pattern). 404 is for a well-formed id that does not exist, like C9999.
+
+- module: "10"
+  q: Why does crm-api commit its OpenAPI document and test it against the code?
+  options:
+    - FastAPI cannot start without it
+    - So every change to what clients see fails a test and shows up as a reviewable diff, instead of silently breaking a client
+    - To make the service faster
+    - Because Docker needs it to build the image
+  answer: 1
+  explain: The OpenAPI document is the contract. A contract test turns an accidental breaking change into a failed build and a deliberate one into a visible diff.
+
 - module: "11"
   q: Service A calls service B over HTTP. Which is essential?
   options:

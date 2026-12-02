@@ -158,7 +158,7 @@ works with either one.
 | # | Module | Rung | Hours | Skills Map | Status |
 |---|---|---|---|---|---|
 | 09 | [Architecture: from scripts to a system](modules/09-architecture/README.md) | 1–4 | 3 | 2.3, 4.3 | ✅ ready |
-| 10 | [Your first microservice](modules/10-first-microservice/README.md) | 2 | 3 | 2.1, 2.4 | 📝 outline |
+| 10 | [Your first microservice](modules/10-first-microservice/README.md) | 2 | 3 | 2.1, 2.4 | ✅ ready |
 | 11 | [Microservices that talk to each other](modules/11-microservices/README.md) | 2 | 3 | 2.3 | 📝 outline |
 | 12 | [A full app with Docker Compose](modules/12-docker-compose-app/README.md) | 3 | 4 | 2.1–2.3, 2.5 | 📝 outline |
 | 13 | [A small data platform](modules/13-data-platform/README.md) | 3 | 4 | 2.2, 1.5 | 📝 outline |

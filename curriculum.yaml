@@ -211,7 +211,7 @@ modules:
     title: Your first microservice
     level: 2
     hours: 3
-    status: outline
+    status: ready
     runtimes: [services]
     skills: ["2.1", "2.4"]
     summary: Wrap the scripts in a FastAPI service — typed contracts, tests, health checks and a hardened container image.
