@@ -1,0 +1,6 @@
+customer_id,name,plan,seats,monthly_active_ratio,support_tickets_90d,days_since_last_login,nps
+C001,Bluefin Logistics,enterprise,250,0.82,3,1,9
+C002,Northgate Clinics,business,40,0.35,11,19,4
+C003,Pinecrest Foods,starter,8,0.10,0,64,
+C004,Solaris Retail,business,60,0.58,6,6,7
+C005,Harbor Analytics,enterprise,120,0.21,14,33,2

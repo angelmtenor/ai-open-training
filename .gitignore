@@ -28,4 +28,4 @@ dist/
 Thumbs.db
 *.swp
 **/lab/inbox/
-**/lab/data/
+modules/04-ml-scripts/lab/data/
