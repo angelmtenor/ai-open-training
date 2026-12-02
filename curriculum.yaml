@@ -282,7 +282,7 @@ modules:
     title: "Capstone: shape and ship"
     level: 3
     hours: 8
-    status: ready
+    status: outline
     runtimes: [scripts, services, compose, k8s]
     skills: ["4.1", "4.2", "4.3", "4.4"]
     summary: Pick a problem (Dev Copilot or your own scenario), write the one-pager, go prototype to MVP in small batches on the rung that fits, and present it.
