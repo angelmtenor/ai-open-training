@@ -1,0 +1,9 @@
+# Tells Grafana to load our dashboard file at start-up (provisioning).
+apiVersion: 1
+providers:
+  - name: CRM Copilot
+    folder: CRM Copilot
+    type: file
+    allowUiUpdates: true  # you can edit it in the UI; a restart puts the file's version back
+    options:
+      path: /otel-lgtm/dashboards

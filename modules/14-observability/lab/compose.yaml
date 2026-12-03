@@ -1,0 +1,36 @@
+# Module 14 — observability for module 12's CRM Copilot.
+#
+#   make up        module 12's core + ai profiles, under OpenTelemetry, + lgtm (Grafana, Prometheus,
+#                  Tempo, Loki and an OpenTelemetry collector in one container)
+#   make traffic   browse 60 customer pages, as a user would
+#   make drift     send the model unusual customers
+#
+# Grafana: http://grafana.localhost:8080 (through module 12's proxy).
+
+name: crm-copilot
+
+include:
+  - path:
+      - ../../12-docker-compose-app/lab/compose.yaml
+      - compose.otel.yaml  # merged on top: the same services, started under OpenTelemetry
+    env_file: ../../12-docker-compose-app/lab/.env
+
+services:
+  lgtm:
+    image: grafana/otel-lgtm:0.41.2@sha256:79dbbe04d810bfe93fd0310610a1643ba4ed420e7432143a810e71e9cba2541e
+    restart: unless-stopped
+    volumes:
+      - lgtm-data:/data
+      # Our dashboard and our alert rule, loaded by Grafana at start-up ("provisioning").
+      - ./grafana/dashboards.yaml:/otel-lgtm/grafana/conf/provisioning/dashboards/crm-copilot.yaml:ro
+      - ./grafana/crm-copilot.json:/otel-lgtm/dashboards/crm-copilot.json:ro
+      - ./grafana/alerting.yaml:/otel-lgtm/grafana/conf/provisioning/alerting/crm-copilot.yaml:ro
+    healthcheck:
+      test: ["CMD", "test", "-f", "/tmp/ready"]  # the image writes it when all its parts are up
+      interval: 5s
+      timeout: 3s
+      retries: 60
+    mem_limit: 1536m
+
+volumes:
+  lgtm-data:

@@ -1,0 +1,42 @@
+# Module 14: module 12's services, unchanged, started under OpenTelemetry.
+#
+# `opentelemetry-instrument` wraps the usual command. Before the app starts, it patches FastAPI and
+# httpx: every request becomes a span, every call to another service a child span with a
+# `traceparent` header, and traces, metrics and logs go to the collector at OTEL_EXPORTER_OTLP_ENDPOINT.
+# No service code changed for this. Only the LLM metrics and the drift gauge are written by hand.
+#
+# compose.yaml merges this file into module 12's (include: path: [module 12's file, this file]).
+
+x-otel: &otel
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://lgtm:4318
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_TRACES_EXPORTER: otlp
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_LOGS_EXPORTER: otlp
+  OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: "true"  # logs too, with their trace id
+  OTEL_METRIC_EXPORT_INTERVAL: "5000"  # ms: dashboards move every 5 s (the default is 60 s)
+  OTEL_PYTHON_EXCLUDED_URLS: "healthz,readyz"  # the health checks run every 5 s: not worth a trace each
+  OTEL_SEMCONV_STABILITY_OPT_IN: http  # the stable HTTP metric names (http.server.request.duration)
+
+services:
+  crm-api:
+    command: ["opentelemetry-instrument", "crm-insight", "serve"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: crm-api}
+  prediction:
+    command: ["opentelemetry-instrument", "prediction-service", "serve"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: prediction}
+  web:
+    command: ["opentelemetry-instrument", "crm-web", "serve"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: web}
+  llm-gateway:
+    command: ["opentelemetry-instrument", "llm-gateway", "serve"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: llm-gateway}
+  rag:
+    command: ["opentelemetry-instrument", "rag-service", "serve"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: rag}
+  crm-mcp:
+    command: ["opentelemetry-instrument", "crm-mcp"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: crm-mcp}
+  course-mcp:
+    command: ["opentelemetry-instrument", "course-mcp"]
+    environment: {<<: *otel, OTEL_SERVICE_NAME: course-mcp}

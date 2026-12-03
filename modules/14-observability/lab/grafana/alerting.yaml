@@ -1,0 +1,32 @@
+# One alert rule, provisioned with the stack: the model's inputs drifted away from its training data.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: model
+    folder: CRM Copilot
+    interval: 30s
+    rules:
+      - uid: model-drift
+        title: Model input drift
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "max by (feature) (model_feature_psi)", instant: true}
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: A
+              conditions: [{evaluator: {type: gt, params: [0.25]}}]
+        for: 30s  # still above the line on the next evaluation: not a blip
+        noDataState: OK  # no traffic yet is not drift
+        execErrState: Error
+        labels: {severity: warning}
+        annotations:
+          summary: "Feature {{ $labels.feature }} drifted: PSI above 0.25"
+          description: >-
+            The last 200 customers the prediction service scored look different from its training data.
+            Check the source data first; if the change is real, retrain (module 13) and compare.

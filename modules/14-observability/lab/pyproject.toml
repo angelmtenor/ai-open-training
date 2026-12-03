@@ -1,0 +1,40 @@
+# Module 14 lab: observability for module 12's stack. No new service: a Compose override that
+# starts module 12's services under OpenTelemetry, an all-in-one Grafana stack, a dashboard, an
+# alert rule and two small scripts. This project only holds the tests and the dev tools.
+[project]
+name = "crm-observability"
+version = "0.1.0"
+description = "Module 14 lab: traces, metrics, logs, LLM metrics and model drift for the CRM Copilot."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pyrefly>=0.53", "pytest>=8.3", "pyyaml>=6.0", "ruff>=0.16", "types-pyyaml>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S311", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["scripts", "tests"]
+search-path = ["scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q"]
+pythonpath = ["scripts"]
