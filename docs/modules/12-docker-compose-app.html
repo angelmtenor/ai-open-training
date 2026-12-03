@@ -13,42 +13,448 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html" aria-current=page><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html" aria-current=page><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
 <main class="content prose" data-module="12-docker-compose-app">
-<h1 id="12--a-full-app-with-docker-compose">12 — A full app with Docker Compose</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 3</span><span class="pill">~4 h</span><span class="chip" title="Building full-stack applications">2.1</span><span class="chip" title="Managing data">2.2</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
+<h1 id="12--a-full-app-with-docker-compose">12 — A full app with Docker Compose</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 2</span><span class="pill">Rung 3</span><span class="pill">~4 h</span><span class="chip" title="Building full-stack applications">2.1</span><span class="chip" title="Managing data">2.2</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
 <p><strong>Goal:</strong> run the whole CRM Copilot with one command: databases, services, a web UI and a reverse proxy, in Docker Compose.</p>
 <p><strong>Level 2 (Services and architecture) · Rung 3 (Docker Compose) · ~4 h · Skills Map 2.1, 2.2, 2.3, 2.5</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>Compose is where a set of services becomes an application anyone can start. It is the bridge between your laptop and Kubernetes, and for many internal tools it is all the infrastructure they ever need.</p>
-<h2 id="concepts">Concepts</h2>
+<p>Module 11 ran four processes with a shell script, on your Python, with files for storage. This
+module runs the complete design of <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml">module 09</a>, every
+box, each in its own container:</p>
+<div class="highlight"><pre><span></span><code>                          http://localhost:8080   http://chat.localhost:8080   http://api.localhost:8080
+                                       └───────────────────┬──────────────────────────┘
+edge                                                   [ proxy ]  Caddy, the only published port
+                                         ┌─────────────────┼───────────────────┐
+apps                                  [ web ]           [ chat ]  Open WebUI   │
+                                         │              │      └── MCP ──┐     │
+                                         │              │      [ crm-mcp ] [ course-mcp ]
+domain                                [ crm-api ] ◀─────┼──────────┘           │
+                                       │    │   └──────────────┐               │
+ai                          [ prediction ] [ llm-gateway ] ◀── [ rag ] ◀───────┘
+state              (postgres)   (models)        │            (qdrant)
+jobs                 seed        train          ▼             index
+                                          Claude / Ollama / fake
+</code></pre></div>
+
+<p>Two things change inside the services, and nothing else:</p>
 <ul>
-<li>Compose files: services, networks, volumes, environment and secrets</li>
-<li>Postgres for CRM data and Qdrant as the vector database</li>
-<li>Health checks and <code>depends_on</code> conditions; start-up order done right</li>
-<li>A reverse proxy (Traefik or Caddy) as the single entry point</li>
-<li>Profiles: core, <code>ai</code> (LLM + RAG), <code>obs</code> (observability), so a laptop runs only what it needs</li>
-<li>A minimal web UI: customer list, risk, insight</li>
-<li>A chat front end (Open WebUI or LibreChat) wired to the CRM and course MCP servers from module 07, with the LLM behind it</li>
-<li>Seeding data and migrations as one-shot jobs</li>
+<li><code>crm-api</code> keeps its data in <strong>Postgres</strong> instead of a SQLite file. Module 10's
+  <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/10-first-microservice/lab/src/crm_api/db.py"><code>db.py</code></a> already speaks both; one environment
+  variable, <code>CRM_API_DB_URL</code>, picks it.</li>
+<li><code>rag</code> keeps its vectors in <strong>Qdrant</strong>, a vector database, instead of <code>.npy</code> files.
+  <code>RAG_QDRANT_URL</code> picks it (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/rag/src/rag_service/vectors.py"><code>vectors.py</code></a>).</li>
 </ul>
-<h2 id="lab-plan">Lab plan</h2>
-<ol>
-<li><code>compose.yaml</code> with postgres, qdrant, crm-api, prediction, llm-gateway, rag, crm-mcp, web, chat and proxy</li>
-<li>One-shot <code>seed</code> and <code>index</code> jobs that load module 03 data and module 06 embeddings</li>
-<li><code>docker compose up -d</code>, then open the UI at <code>http://localhost</code></li>
-<li><code>docker compose --profile ai up</code> vs core only: compare memory use</li>
-<li>In the chat app (Open WebUI by default, LibreChat as the alternative), add the MCP servers by service name (<code>http://crm-mcp:8001/mcp</code>) and ask about a customer; approve a <code>create_task</code></li>
-<li>Break a health check and watch dependants wait; read logs with <code>docker compose logs -f</code></li>
-</ol>
+<p>New in this module: <code>web</code> (the pages), the two MCP servers of module 07 as services, the chat app,
+and the proxy.</p>
+<h2 id="concepts">Concepts</h2>
+<h3 id="a-compose-file-in-five-words-services-networks-volumes-environment-secrets">A Compose file in five words: services, networks, volumes, environment, secrets</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/12-docker-compose-app/lab/compose.yaml"><code>compose.yaml</code></a> describes the whole system as data:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">crm-api</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">build</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">context</span><span class="p">:</span><span class="w"> </span><span class="nv">../../..</span><span class="p p-Indicator">,</span><span class="nt"> dockerfile</span><span class="p">:</span><span class="w"> </span><span class="nv">modules/12-docker-compose-app/lab/Dockerfile</span><span class="p p-Indicator">,</span>
+<span class="nt">          args</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">LAB</span><span class="p">:</span><span class="w"> </span><span class="nv">11-microservices</span><span class="p p-Indicator">,</span><span class="nt"> PACKAGE</span><span class="p">:</span><span class="w"> </span><span class="nv">crm-insight</span><span class="p p-Indicator">}}</span>
+<span class="w">  </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crm-copilot/crm-api:dev</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"crm-insight"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"serve"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">CRM_API_DB_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">postgresql://crm:${POSTGRES_PASSWORD}@postgres/crm</span>
+<span class="w">    </span><span class="nt">CRM_API_PREDICTION_URL</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">http://prediction:8101</span>
+<span class="w">  </span><span class="nt">healthcheck</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">test</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"CMD"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"python"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"-c"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"import</span><span class="nv"> </span><span class="s">urllib.request;</span><span class="nv"> </span><span class="s">urllib.request.urlopen('http://127.0.0.1:8100/readyz',</span><span class="nv"> </span><span class="s">timeout=2)"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">depends_on</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">seed</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">condition</span><span class="p">:</span><span class="w"> </span><span class="nv">service_completed_successfully</span><span class="p p-Indicator">}</span>
+<span class="w">  </span><span class="nt">mem_limit</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">256m</span>
+</code></pre></div>
+
+<ul>
+<li><strong>Services</strong> are containers. Each one finds the others <strong>by name</strong> on the stack's private
+  network: <code>http://prediction:8101</code>, <code>postgres</code>. No IP addresses, no <code>localhost</code> (inside a
+  container, <code>localhost</code> is the container itself).</li>
+<li><strong>Volumes</strong> keep state when containers are replaced: <code>pg-data</code>, <code>qdrant-data</code>, <code>models</code>, the
+  embedding model cache and the chat app's data. <code>make down</code> keeps them; <code>make clean</code> deletes them.</li>
+<li><strong>Environment</strong> is the only thing that differs between rung 2 and rung 3. The code is the same.</li>
+<li><strong>Secrets</strong> come from <code>.env</code>, which <code>make setup</code> creates with random values and git ignores.
+  <code>compose.yaml</code> only says <code>${POSTGRES_PASSWORD}</code>. A test fails if anyone writes a secret into it.</li>
+</ul>
+<h3 id="one-dockerfile-for-every-python-service">One Dockerfile for every Python service</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/12-docker-compose-app/lab/Dockerfile"><code>Dockerfile</code></a> is module 10's (pinned base, multi-stage, non-root, no uv in the
+runtime image) with two build arguments: <code>LAB</code> (which uv workspace) and <code>PACKAGE</code> (which member).
+<code>uv sync --package prediction-service</code> installs only that service and its own dependencies, so
+<code>prediction</code> carries LightGBM and the gateway does not. Compose builds six images from it.</p>
+<h3 id="start-up-order-done-right-health-checks-and-depends_on">Start-up order done right: health checks and <code>depends_on</code></h3>
+<p><code>depends_on: [postgres]</code> only waits for the container to <em>start</em>, not for Postgres to accept
+connections. Conditions fix that:</p>
+<table>
+<thead>
+<tr>
+<th>Condition</th>
+<th>Waits until</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>service_healthy</code></td>
+<td>the dependency's health check passes</td>
+<td>crm-api waits for postgres; web waits for crm-api</td>
+</tr>
+<tr>
+<td><code>service_completed_successfully</code></td>
+<td>a one-shot job exited with 0</td>
+<td>crm-api waits for <code>seed</code>, prediction for <code>train</code>, rag for <code>index</code></td>
+</tr>
+<tr>
+<td><code>service_started</code></td>
+<td>the container started</td>
+<td>rarely what you want</td>
+</tr>
+</tbody>
+</table>
+<p>Each health check asks the service's own <strong>readiness</strong> (<code>/readyz</code>), so "healthy" means "can serve",
+not just "the process exists". And <code>crm-api</code> does <strong>not</strong> depend on <code>prediction</code> or <code>llm-gateway</code>:
+it has fallbacks for both (module 11), so it should not wait for them.</p>
+<h3 id="jobs-seed-train-and-index">Jobs: seed, train and index</h3>
+<p>The three jobs of module 11 become one-shot containers that run before their service:</p>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Writes</th>
+<th>Runs again on <code>up</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>seed</code></td>
+<td>the customers table in Postgres</td>
+<td>yes: idempotent and fast, and it keeps the tasks</td>
+</tr>
+<tr>
+<td><code>train</code></td>
+<td>the model bundle, in the <code>models</code> volume</td>
+<td>only if no model is there (<code>--if-missing</code>)</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>both scenarios' collections in Qdrant</td>
+<td>only if missing (<code>--if-missing</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="the-proxy-one-door">The proxy: one door</h3>
+<p><a href="https://caddyserver.com/">Caddy</a> is the only container with a published port. It routes by host
+name (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/12-docker-compose-app/lab/Caddyfile"><code>Caddyfile</code></a>): <code>localhost</code> to the web app, <code>chat.localhost</code> to the chat,
+<code>api.localhost</code> to crm-api. Browsers and curl send every <code>*.localhost</code> name to your own machine.
+Everything else (Postgres, Qdrant, the model service, the gateway) is unreachable from outside the
+stack. The port is 8080 because 80 is often taken; change <code>PROXY_PORT</code> in <code>.env</code>.</p>
+<h3 id="profiles-run-what-your-laptop-can-hold">Profiles: run what your laptop can hold</h3>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Profile</th>
+<th>Adds</th>
+<th>Memory (measured below)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make up</code></td>
+<td>core</td>
+<td>postgres, crm-api, prediction, web, proxy</td>
+<td>about 450 MB</td>
+</tr>
+<tr>
+<td><code>make up-ai</code></td>
+<td><code>ai</code></td>
+<td>llm-gateway, qdrant, rag, crm-mcp, course-mcp</td>
+<td>about 700 MB more</td>
+</tr>
+<tr>
+<td><code>make up-all</code></td>
+<td><code>chat</code></td>
+<td>Open WebUI (needs the <code>ai</code> part)</td>
+<td>about 900 MB more</td>
+</tr>
+</tbody>
+</table>
+<p>In core, the insight has no written summary and the knowledge-base box is hidden: the fallbacks
+from module 11, now at the scale of a whole profile.</p>
+<h3 id="the-chat-app-wired-to-the-mcp-servers">The chat app, wired to the MCP servers</h3>
+<p><a href="https://docs.openwebui.com/">Open WebUI</a> talks to the LLM gateway through its OpenAI-compatible
+door (<code>/v1/chat/completions</code>, added in module 11), so the gateway still holds the only key, counts
+the chat's tokens under the client name <code>chat</code>, and logs every call. Its two tool servers are the
+MCP servers of module 07, now as services that call crm-api and rag over HTTP. The chat finds
+them by service name, <code>http://crm-mcp:8001/mcp</code> and <code>http://course-mcp:8002/mcp</code>, configured in
+<code>compose.yaml</code> (<code>TOOL_SERVER_CONNECTIONS</code>).</p>
+<p><a href="https://www.librechat.ai/docs">LibreChat</a> is the alternative: it also speaks MCP and OpenAI's
+format, but needs MongoDB next to it.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/12-docker-compose-app/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<p><code>make setup</code> creates <code>.venv</code> (for the tests) and <code>.env</code>, with a random <code>POSTGRES_PASSWORD</code> and
+<code>WEBUI_SECRET_KEY</code>. You need Docker with Compose v2 and about 10 GB of disk for the images. No API
+key: the gateway starts with the <code>fake</code> provider.</p>
+<h3 id="step-0--build-the-images">Step 0 — Build the images</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>build
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code> Image crm-copilot/web:dev Built
+ Image crm-copilot/mcp:dev Built
+ Image crm-copilot/llm-gateway:dev Built
+ Image crm-copilot/crm-api:dev Built
+ Image crm-copilot/rag:dev Built
+ Image crm-copilot/prediction:dev Built
+</code></pre></div>
+
+<p>The first build takes several minutes; later builds reuse the cached layers. Look at what one
+Dockerfile made:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>images<span class="w"> </span><span class="s1">'crm-copilot/*'</span><span class="w"> </span>--format<span class="w"> </span><span class="s1">'{{.Repository}}  {{.Size}}'</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>crm-copilot/web          226MB
+crm-copilot/mcp          259MB
+crm-copilot/llm-gateway  272MB
+crm-copilot/crm-api      584MB
+crm-copilot/rag          608MB
+crm-copilot/prediction   1.25GB
+</code></pre></div>
+
+<p>Each image holds only its package's dependencies: <code>web</code> has no pandas, the gateway has no LightGBM.
+<code>prediction</code> is the biggest because it carries module 04's whole training stack (it also runs the
+<code>train</code> job).</p>
+<h3 id="step-1--the-core-profile">Step 1 — The core profile</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>up
+make<span class="w"> </span>ps
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ http://localhost:8080
+SERVICE      STATE     STATUS
+crm-api      running   Up 17 seconds (healthy)
+postgres     running   Up 26 seconds (healthy)
+prediction   running   Up 12 seconds (healthy)
+proxy        running   Up 6 seconds (healthy)
+seed         exited    Exited (0) 17 seconds ago
+train        exited    Exited (0) 13 seconds ago
+web          running   Up 11 seconds (healthy)
+</code></pre></div>
+
+<p><code>--wait</code> returns only when every service is healthy. Read the order in the timestamps: postgres
+first, then the two jobs, then crm-api (after <code>seed</code>) and prediction (after <code>train</code>), then web and
+the proxy. The jobs say <code>Exited (0)</code>: that is success, not a crash.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>train<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-3
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>train-1  | {… "msg": "LightGBM (tuned)             PR-AUC 0.609  ROC-AUC 0.892  precision@79 0.62"}
+train-1  | {… "msg": "LightGBM (tuned) on train    PR-AUC 0.797  ROC-AUC 0.950  precision@79 0.99"}
+train-1  | {… "msg": "model → /data/models/churn_model.joblib"}
+</code></pre></div>
+
+<p>Same pipeline, same numbers as module 11, now inside a container and into a volume.</p>
+<h3 id="step-2--one-door-the-proxy">Step 2 — One door: the proxy</h3>
+<p>Open <a href="http://localhost:8080">http://localhost:8080</a>: the customers, with a search box. Open one (try C0754) and add a task. Then
+check the API through the same door:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>smoke
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ web
+{"status":"ready","customers":789,"reason":null}
+{
+    "customer_id": "C0754",
+    "name": "Novabase Analytics",
+    "as_of": "2026-06-30",
+    "risk": {
+        "level": "high",
+        "method": "model",
+        "churn_probability": 0.8003,
+        …
+    },
+    "summary": null,
+    "degraded": [
+        "llm-gateway: connection refused — no written summary"
+    ]
+}
+</code></pre></div>
+
+<p>The 789 customers now live in Postgres, and the risk comes from the model. The gateway is not
+running in this profile, so crm-api says so and answers anyway. The customer page shows the same
+"Degraded" note and hides the knowledge-base box.</p>
+<p>Now try to reach something that is not behind the proxy:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>localhost:5432<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no route: postgres is not published"</span>
+curl<span class="w"> </span>-s<span class="w"> </span>localhost:8101/healthz<span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"no route: prediction is not published"</span>
+</code></pre></div>
+
+<h3 id="step-3--break-a-health-check-and-repair-it-with-a-job">Step 3 — Break a health check, and repair it with a job</h3>
+<p>Readiness is what keeps traffic away from a service that cannot serve. Remove its data:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>postgres<span class="w"> </span>psql<span class="w"> </span>-U<span class="w"> </span>crm<span class="w"> </span>-d<span class="w"> </span>crm<span class="w"> </span>-c<span class="w"> </span><span class="s2">"DROP TABLE customers;"</span>
+curl<span class="w"> </span>-s<span class="w"> </span>http://api.localhost:8080/readyz
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>DROP TABLE
+{"status":"not ready","customers":0,"reason":"no customers — run the seed job"}
+</code></pre></div>
+
+<p>If you leave it, <code>make ps</code> shows <code>crm-api … (unhealthy)</code> after the health check's retries run out.
+Repair it the way the error says, by running the job again:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>seed
+curl<span class="w"> </span>-s<span class="w"> </span>http://api.localhost:8080/readyz
+curl<span class="w"> </span>-s<span class="w"> </span><span class="s2">"http://api.localhost:8080/tasks?customer_id=C0754"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>… crm_api.seed: seeded 789 customers (as of 2026-06-30) into Postgres
+{"status":"ready","customers":789,"reason":null}
+[{"customer_id":"C0754","title":"Call the sponsor","due_date":"2026-12-10","id":1,…}]
+</code></pre></div>
+
+<p>The seed replaces the customers and keeps the tasks. <code>make down</code> then <code>make up</code> keeps them too:
+they live in the <code>pg-data</code> volume, not in a container.</p>
+<h3 id="step-4--the-ai-profile">Step 4 — The ai profile</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>up-ai
+make<span class="w"> </span>ps
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ http://localhost:8080
+SERVICE       STATE     STATUS
+course-mcp    running   Up 45 seconds (healthy)
+crm-api       running   Up 50 seconds (healthy)
+crm-mcp       running   Up 45 seconds (healthy)
+index         exited    Exited (0) 6 seconds ago
+llm-gateway   running   Up 53 seconds (healthy)
+postgres      running   Up 4 minutes (healthy)
+prediction    running   Up 52 seconds (healthy)
+proxy         running   Up 4 minutes (healthy)
+qdrant        running   Up 3 minutes (healthy)
+rag           running   Up 5 seconds (healthy)
+…
+</code></pre></div>
+
+<p><code>index</code> downloads the embedding model once (into the <code>hf-cache</code> volume) and writes both scenarios to
+Qdrant:</p>
+<div class="highlight"><pre><span></span><code>index-1  | {… "msg": "acme_crm: 28 chunks → Qdrant collection 'acme_crm'"}
+index-1  | {… "msg": "course_docs: 286 chunks → Qdrant collection 'course_docs'"}
+</code></pre></div>
+
+<p>Reload the customer page. The summary is back (from the fake model: a placeholder that shows the
+prompt arrived). The knowledge-base box is back too. Ask <em>What can we offer at renewal?</em>:</p>
+<div class="highlight"><pre><span></span><code>[fake model] This answer is a placeholder: … The prompt began: Answer the question using ONLY the numbered sources below. …
+[1] kb/03-refunds-and-cancellation.md — Refunds and cancellation &gt; Cancelling
+[2] kb/15-faq.md — Frequently asked questions
+[3] kb/01-plans-and-pricing.md — Plans and pricing &gt; Price changes
+[4] kb/04-discounts-and-retention-offers.md — Discounts and retention offers (internal policy) &gt; Retention offers for at-risk customers
+</code></pre></div>
+
+<p>The sources are real: Qdrant found them. Only the answer is fake. Follow that one click through
+the stack by its request id:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>--profile<span class="w"> </span>ai<span class="w"> </span>logs<span class="w"> </span>llm-gateway<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span><span class="s1">'"msg": "[a-z-]* -&gt;'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-2
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>llm-gateway-1  | {… "request_id": "754a9ad00226", … "msg": "crm-api -&gt; fake-model: 163 + 70 tokens", "client": "crm-api", …}
+llm-gateway-1  | {… "request_id": "754a9ad00226", … "msg": "rag -&gt; fake-model: 655 + 70 tokens", "client": "rag", …}
+</code></pre></div>
+
+<p>One page view, two LLM calls, two clients, one request id: web passed it to crm-api and to rag, and
+both passed it to the gateway.</p>
+<blockquote>
+<p><strong>Use a real model.</strong> Set <code>LLM_PROVIDER=claude</code> and <code>ANTHROPIC_API_KEY=…</code> in <code>.env</code> (or
+<code>LLM_PROVIDER=ollama</code>), then <code>make up-ai</code> again. Compose recreates only <code>llm-gateway</code>, because only
+its environment changed. The key reaches that one container: check it with
+<code>docker compose exec crm-api env | grep -c ANTHROPIC</code> (<code>0</code>).</p>
+</blockquote>
+<h3 id="step-5--the-mcp-servers-inside-the-stack">Step 5 — The MCP servers, inside the stack</h3>
+<p>The two MCP servers are not published either. Ask them from inside the network, by service name,
+with a short client that runs in the <code>crm-mcp</code> container:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span><span class="nb">exec</span><span class="w"> </span>crm-mcp<span class="w"> </span>python<span class="w"> </span>-<span class="w"> </span><span class="s">&lt;&lt;'PY'</span>
+<span class="s">import asyncio</span>
+<span class="s">from mcp.client.session import ClientSession</span>
+<span class="s">from mcp.client.streamable_http import streamable_http_client</span>
+
+<span class="s">async def main():</span>
+<span class="s">    async with streamable_http_client("http://crm-mcp:8001/mcp") as (read, write, *_):</span>
+<span class="s">        async with ClientSession(read, write) as s:</span>
+<span class="s">            await s.initialize()</span>
+<span class="s">            print([t.name for t in (await s.list_tools()).tools])</span>
+<span class="s">            r = await s.call_tool("get_account", {"customer_id": "C0754"})</span>
+<span class="s">            print(r.content[0].text[:120])</span>
+
+<span class="s">asyncio.run(main())</span>
+<span class="s">PY</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>['search_customers', 'get_account', 'list_tasks', 'search_knowledge_base', 'create_task']
+{"customer_id": "C0754", "name": "Novabase Analytics", "plan": "business", "seats": 22, "mrr_eur": 606.1, …
+</code></pre></div>
+
+<p>Module 07's tools, now over HTTP: <code>get_account</code> called crm-api, which called prediction.</p>
+<h3 id="step-6--the-chat-app">Step 6 — The chat app</h3>
+<p>Only if you have the memory (see the profile table above):</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>up-all
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ http://localhost:8080 and http://chat.localhost:8080
+</code></pre></div>
+
+<p>Open <a href="http://chat.localhost:8080">http://chat.localhost:8080</a>. There is no sign-in (one user on your laptop). The model list has
+the gateway's two aliases, <code>default</code> and <code>fast</code>. In the tools menu next to the message box, turn
+on <strong>Acme CRM</strong> and ask <em>What is the churn risk of customer C0754?</em> With the fake provider the
+answer shows what the gateway received:</p>
+<div class="highlight"><pre><span></span><code>[fake model] This answer is a placeholder: … The prompt began: What is the churn risk of customer C0754?… Tools offered: crm_search_customers, crm_get_account, crm_list_tasks, crm_search_knowledge_base, crm_create_task.
+</code></pre></div>
+
+<p>That is the wiring, proved without a key: Open WebUI read the tools from <code>crm-mcp</code> and offered them
+to the model through the gateway. With a real model (Claude or a tool-capable Ollama model), the
+model calls <code>crm_get_account</code>, Open WebUI runs it on the MCP server, and the answer cites the 80%
+and the reasons. The gateway logs each round under the client <code>chat</code>.</p>
+<h3 id="step-7--what-it-costs">Step 7 — What it costs</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stats
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>NAME                        MEM USAGE / LIMIT
+crm-copilot-chat-1          888MiB / 1.5GiB
+crm-copilot-course-mcp-1    62MiB / 192MiB
+crm-copilot-crm-api-1       73MiB / 256MiB
+crm-copilot-crm-mcp-1       67MiB / 192MiB
+crm-copilot-llm-gateway-1   105MiB / 256MiB
+crm-copilot-postgres-1      36MiB / 256MiB
+crm-copilot-prediction-1    288MiB / 512MiB
+crm-copilot-proxy-1         44MiB / 64MiB
+crm-copilot-qdrant-1        76MiB / 512MiB
+crm-copilot-rag-1           374MiB / 768MiB
+crm-copilot-web-1           56MiB / 192MiB
+</code></pre></div>
+
+<p>About 450 MB for core, 700 MB more for <code>ai</code> (most of it the embedding model in <code>rag</code>) and 900 MB
+more for the chat. Every container has a <code>mem_limit</code>: one leaking service is killed and restarted
+instead of taking your laptop with it.</p>
+<h3 id="step-8--tests-and-clean-up">Step 8 — Tests, and clean up</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>23 passed · coverage 99%
+✓ check complete
+</code></pre></div>
+
+<p>The tests need no Docker. <code>test_compose.py</code> reads <code>compose.yaml</code> and checks the promises of this
+module: no secret written in it, only the proxy publishes a port, every image pinned or built here,
+every service with a health check and a memory limit, jobs gate their services, crm-api does not
+wait for its AI dependencies, the profiles, and only the gateway gets the key. The web app and the
+MCP tools are tested against fakes, like module 11.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>down<span class="w">    </span><span class="c1"># stop; the data stays in the volumes</span>
+make<span class="w"> </span>clean<span class="w">   </span><span class="c1"># also delete the volumes: the next make up seeds, trains and indexes again</span>
+</code></pre></div>
+
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>Add <code>course_docs</code> as a second RAG scenario in the UI</li>
-<li>Persist and back up the Postgres volume</li>
-<li>Hot-reload one service in development with a compose override file</li>
+<li><strong><code>course_docs</code> in the UI.</strong> Add a second knowledge-base box (or a scenario selector) on the
+   customer page that asks the <code>course_docs</code> index.</li>
+<li><strong>Back up the database.</strong> <code>docker compose exec postgres pg_dump -U crm crm &gt; backup.sql</code>.
+   Delete the volume (<code>make clean</code>), bring the stack back, restore the backup, and check your
+   tasks are still there.</li>
+<li><strong>Hot reload in development.</strong> Write a <code>compose.override.yaml</code> that mounts the web app's source
+   into its container and runs uvicorn with <code>--reload</code>. Change a template and refresh the page.</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
@@ -59,8 +465,9 @@ walkthrough and reference code are in progress.</p>
 </ul>
 <h2 id="going-further">Going further</h2>
 <ul>
-<li><a href="https://docs.docker.com/compose/">Docker Compose docs</a></li>
+<li><a href="https://docs.docker.com/compose/">Docker Compose docs</a> · <a href="https://docs.docker.com/compose/how-tos/startup-order/">Startup order</a> · <a href="https://docs.docker.com/compose/how-tos/profiles/">Profiles</a></li>
 <li><a href="https://qdrant.tech/documentation/">Qdrant</a></li>
+<li><a href="https://caddyserver.com/docs/quick-starts/reverse-proxy">Caddy reverse proxy</a></li>
 <li><a href="https://docs.openwebui.com/">Open WebUI</a> · <a href="https://www.librechat.ai/docs">LibreChat</a></li>
 </ul>
 <nav class="pager"><a class="prev" href="11-microservices.html">← 11 Microservices that talk to each other</a><a class="next" href="13-data-platform.html">13 A small data platform →</a></nav>

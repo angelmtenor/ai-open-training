@@ -13,39 +13,440 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html" aria-current=page><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Services and architecture</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html" aria-current=page><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
 <main class="content prose" data-module="11-microservices">
-<h1 id="11--microservices-that-talk-to-each-other">11 — Microservices that talk to each other</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 2</span><span class="pill">Rung 2</span><span class="pill">~3 h</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Making systems secure and reliable">2.4</span></div>
+<h1 id="11--microservices-that-talk-to-each-other">11 — Microservices that talk to each other</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 2</span><span class="pill">Rung 2</span><span class="pill">~3 h</span><span class="chip" title="Designing system architectures">2.3</span><span class="chip" title="Making systems secure and reliable">2.4</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
 <p><strong>Goal:</strong> split CRM Copilot into small services that call each other reliably: crm-api, prediction, llm-gateway and rag.</p>
 <p><strong>Level 2 (Services and architecture) · Rung 2 (local microservices) · ~3 h · Skills Map 2.3, 2.4</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>Separate services can be deployed, scaled and owned independently, but every network call can now be slow or fail. Building the habits for that (contracts, timeouts, retries, graceful degradation) is what makes a distributed system dependable.</p>
+<p>In module 10, <code>crm-api</code> was alone. Here it gets the three AI services from the
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml">module 09 design</a>, and its first endpoint that needs
+them all:</p>
+<div class="highlight"><pre><span></span><code>            GET /customers/C0754/insight
+                        │
+                   ┌────▼────┐   reads    ┌────────┐
+                   │ crm-api │ ─────────▶ │ crm-db │
+                   │  :8100  │            └────────┘
+                   └─┬─────┬─┘
+     POST /predict   │     │   POST /v1/messages
+          2 s ┌──────▼─┐ ┌─▼───────────┐ 90 s       ┌──────────────┐
+              │predic- │ │ llm-gateway │ ─────────▶ │ Claude/Ollama│
+              │tion    │ │    :8103    │    45 s    └──────────────┘
+              │ :8101  │ └─▲───────────┘
+              └────────┘   │ POST /v1/messages, 50 s
+                     ┌─────┴─┐
+                     │  rag  │  POST /search, POST /ask
+                     │ :8102 │
+                     └───────┘
+</code></pre></div>
+
+<p>Every arrow has a <strong>timeout</strong> and a <strong>fallback</strong>, copied from <code>architecture.yaml</code>. That is the
+whole module: what happens on each arrow when the other side is slow, broken or gone.</p>
 <h2 id="concepts">Concepts</h2>
+<h3 id="four-services-one-workspace">Four services, one workspace</h3>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Owns</th>
+<th>Built from</th>
+<th>Job (runs before it)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crm-api</code></td>
+<td>crm-db</td>
+<td>module 10, imported and extended</td>
+<td><code>seed</code></td>
+</tr>
+<tr>
+<td><code>prediction</code></td>
+<td>the model bundle</td>
+<td>module 04's feature builder and training</td>
+<td><code>train</code></td>
+</tr>
+<tr>
+<td><code>rag</code></td>
+<td>the indexes (files now, Qdrant in module 12)</td>
+<td>module 06's chunking and hybrid search</td>
+<td><code>index</code></td>
+</tr>
+<tr>
+<td><code>llm-gateway</code></td>
+<td>the API key</td>
+<td>module 05's idea: one client for Claude and Ollama</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>The lab is a <a href="https://docs.astral.sh/uv/concepts/projects/workspaces/">uv workspace</a>: one lock
+file and one <code>.venv</code> for the lab, but each service is its own package under <code>services/</code>, with its
+own dependencies. <code>prediction</code> needs LightGBM; the gateway does not. In module 12 each one becomes
+its own small image.</p>
+<p>Nothing is copied from earlier modules. <code>crm-api</code> v2 builds module 10's app and adds one route;
+<code>prediction</code> loads module 04's bundle and uses its <code>FeatureBuilder</code>, so training and serving
+transform features with the same code.</p>
+<h3 id="service-contracts-shared-models-or-not">Service contracts: shared models or not?</h3>
+<p>Two ways for <code>crm-api</code> to know what <code>prediction</code> returns:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Shared Pydantic models (one package both import)</th>
+<th>Each side owns its models</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pro</td>
+<td>One definition, no drift</td>
+<td>Services change and deploy independently</td>
+</tr>
+<tr>
+<td>Con</td>
+<td>A change forces both to redeploy together</td>
+<td>Drift is possible: catch it with a contract test</td>
+</tr>
+</tbody>
+</table>
+<p>This lab shares only <strong>plumbing</strong> (<code>shared/servicekit</code>: logs and the HTTP client), never business
+models. <code>crm-api</code> reads just the fields it needs from prediction's answer, and <code>prediction</code>
+ignores fields it does not know in its request. That is the <strong>tolerant reader</strong> rule: be strict in
+what you send, lenient in what you accept. Challenge 1 adds the contract test that catches drift.</p>
+<h3 id="calling-another-service-timeouts-retries-back-off">Calling another service: timeouts, retries, back-off</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/shared/servicekit/src/servicekit/http.py"><code>servicekit/http.py</code></a> wraps
+<a href="https://www.python-httpx.org/">HTTPX</a> with the rules every call needs:</p>
 <ul>
-<li>Service contracts: shared Pydantic models vs OpenAPI-generated clients</li>
-<li>HTTP clients with <code>httpx</code>: timeouts, retries with back-off, connection reuse</li>
-<li>Failure handling: fallbacks (the rule-based score when prediction is down), circuit-breaker idea</li>
-<li>The LLM gateway pattern: one service owns provider keys, routing, budgets and logging</li>
-<li>Correlation IDs across services</li>
-<li>Running several services locally with one command (<code>make run-all</code>)</li>
+<li><strong>A timeout, always.</strong> Without one, a hung service hangs every caller, and then their callers.
+  <code>prediction</code> gets 2 s: a churn score that takes longer is not worth waiting for.</li>
+<li><strong>Retries only when safe.</strong> The question is: <em>could the other side already have done the work?</em></li>
 </ul>
-<h2 id="lab-plan">Lab plan</h2>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Retried?</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connection refused</td>
+<td>always</td>
+<td>the request never arrived</td>
+</tr>
+<tr>
+<td>Timeout, <code>502</code>/<code>503</code>/<code>504</code></td>
+<td>only if idempotent</td>
+<td>the work may already be done</td>
+</tr>
+<tr>
+<td>Any other <code>4xx</code>/<code>5xx</code></td>
+<td>never</td>
+<td>asking again gets the same answer</td>
+</tr>
+</tbody>
+</table>
+<p><code>POST /predict</code> is idempotent (it only computes), so it is retried. <code>POST /v1/messages</code> is not
+  treated as such: each call spends tokens, so a timeout is not retried.
+- <strong>Back-off with jitter.</strong> Wait a little, then twice as long, with some randomness, so a hundred
+  clients do not retry at the same instant.
+- <strong>Connection reuse.</strong> One <code>httpx.Client</code> per dependency, created at startup: no new TCP
+  handshake for every request.</p>
+<h3 id="fallbacks-and-the-circuit-breaker">Fallbacks and the circuit breaker</h3>
+<p>A failed call is not a failed request. <code>GET /insight</code> degrades instead
+(<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/crm-api/src/crm_insight/insight.py"><code>insight.py</code></a>):</p>
+<table>
+<thead>
+<tr>
+<th>Dependency down</th>
+<th>The insight still has…</th>
+<th>And says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>prediction</code></td>
+<td>the rule-based health score from module 01</td>
+<td><code>"prediction: connection refused — used the rule-based health score"</code></td>
+</tr>
+<tr>
+<td><code>llm-gateway</code></td>
+<td>the risk and its reasons</td>
+<td><code>"llm-gateway: … — no written summary"</code></td>
+</tr>
+<tr>
+<td>both</td>
+<td>the rule-based score and its inputs</td>
+<td>both lines</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>degraded</code> list makes the fallback visible. A silent fallback is a bug nobody will find.</p>
+<p>A <strong>circuit breaker</strong> stops calling a service that keeps failing. After 3 failures in a row it
+<em>opens</em>: calls fail at once, without touching the network. After 15 s it <em>half-opens</em> and lets
+one call through; success closes it. When a dependency hangs instead of refusing, this turns a
+2-second wait on every request into an instant fallback, and gives the struggling service room
+to recover.</p>
+<h3 id="the-llm-gateway-pattern">The LLM gateway pattern</h3>
+<p>One service owns everything about LLMs (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/llm-gateway/src/llm_gateway/app.py"><code>app.py</code></a>):</p>
+<ul>
+<li><strong>The key.</strong> It lives in <code>services/llm-gateway/.env</code>, read by no other service. <code>services.sh</code>
+  even removes <code>ANTHROPIC_API_KEY</code> from the environment of the other three. A test in
+  <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/tests/test_boundaries.py"><code>tests/test_boundaries.py</code></a> fails if any other service's code
+  mentions a provider or a key.</li>
+<li><strong>Routing.</strong> Clients ask for <code>"default"</code> or <code>"fast"</code>; the gateway picks the model. Changing
+  provider or model is one line in one <code>.env</code>.</li>
+<li><strong>A token budget per client.</strong> <code>crm-api</code> and <code>rag</code> send <code>X-Client-ID</code>; each has 200 000 tokens a
+  day. Past it, the gateway answers <code>429</code>, and the caller falls back.</li>
+<li><strong>One log line per call:</strong> client, model, tokens, cost, time. Never the prompt, which may hold
+  customer data.</li>
+</ul>
+<p>It speaks the <strong>Messages API</strong> (<code>POST /v1/messages</code>), so any Anthropic SDK can use it by changing
+<code>base_url</code>. Chat apps usually speak OpenAI's format instead, so the gateway also answers
+<code>POST /v1/chat/completions</code> and <code>GET /v1/models</code>: it translates to the Messages API and back, and
+the request takes the same path (routing, budget, log line). Module 12 plugs a chat app into it. It has three providers: <code>claude</code>, <code>ollama</code> and <code>fake</code>. <strong><code>fake</code> is the default</strong>: a
+placeholder answer, no key, no model, so the whole system runs on any laptop. Switch to a real
+provider when you want real text.</p>
+<h3 id="correlation-ids-across-services">Correlation ids across services</h3>
+<p>Module 10 tagged each request with an id. Now the id must <strong>travel</strong>:</p>
 <ol>
-<li><code>prediction</code> service serving the module 04 model</li>
-<li><code>llm-gateway</code> service: the Messages API (<code>/v1/messages</code>) over Claude or Ollama, with a token budget, as decided in module 09</li>
-<li><code>rag</code> service: <code>/ask</code> over a scenario index</li>
-<li><code>crm-api</code> calls prediction and the LLM gateway for <code>/customers/{id}/insight</code></li>
-<li>Kill a service while the others run and observe the fallback; add correlation IDs to logs</li>
+<li>The first service takes the caller's <code>X-Request-ID</code>, or makes one, and keeps it in a context
+   variable (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/shared/servicekit/src/servicekit/logs.py"><code>servicekit/logs.py</code></a>).</li>
+<li>Every log line written while serving the request carries it.</li>
+<li>Every outgoing call sends it as <code>X-Request-ID</code>, so the next service logs the same id.</li>
 </ol>
+<p>Then one <code>grep</code> shows a request's whole path through the system. Module 14 replaces the grep with
+a log store and traces, on exactly these ids.</p>
+<h3 id="liveness-readiness-and-dependencies">Liveness, readiness and dependencies</h3>
+<p>Each service's <code>/readyz</code> checks <strong>its own</strong> state only: a loaded model, a loaded index, a seeded
+database, a configured provider. It does not check its dependencies. If <code>crm-api</code> were "not
+ready" whenever <code>prediction</code> was down, a prediction outage would take the customer pages down too,
+which is exactly what the fallback avoids.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/11-microservices/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<p>No API key needed: the gateway starts with the <code>fake</code> provider. Ports 8100–8103 must be free.</p>
+<h3 id="step-0--run-the-jobs">Step 0 — Run the jobs</h3>
+<p>Each service owns a store, and a job fills it:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>prepare
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>… crm_churn.train: LightGBM (tuned)  PR-AUC 0.609  ROC-AUC 0.892  precision@79 0.62
+… crm_churn.train: model → …/lab/output/models/churn_model.joblib
+… crm_rag.rag: acme_crm: … chunks from … documents → …/lab/output/indexes/acme_crm
+… crm_api.seed: seeded 789 customers (as of 2026-06-30) into …/lab/output/crm.db
+✓ ready — next: make run-all
+</code></pre></div>
+
+<p>It takes a minute or two: <code>train</code> runs module 03's pipeline into its own scratch lake, then module
+04's training with 10 Optuna trials (module 04 uses 40), and <code>index</code> downloads the embedding model
+once.</p>
+<h3 id="step-1--the-prediction-service">Step 1 — The prediction service</h3>
+<p>Start all four services. Each one waits until the previous one answers <code>/healthz</code>:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>run-all
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>  ✓ llm-gateway on http://127.0.0.1:8103
+  ✓ prediction on http://127.0.0.1:8101
+  ✓ rag on http://127.0.0.1:8102
+  ✓ crm-api on http://127.0.0.1:8100
+  SERVICE      PORT   LIVE      READY
+  llm-gateway  8103   200       {"status":"ready","provider":"fake","models":{"default":"fake-model","fast":"fake-model"}}
+  prediction   8101   200       {"status":"ready","model_version":"96cfb998e5a6"}
+  rag          8102   200       {"status":"ready","scenarios":["acme_crm","course_docs"]}
+  crm-api      8100   200       {"status":"ready","customers":789,"reason":null}
+</code></pre></div>
+
+<p><code>prediction</code> is stateless: everything it needs comes in the request. Send it a customer by taking
+one from crm-api and passing it straight on:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8100/customers/C0754<span class="w"> </span><span class="p">|</span><span class="w"> </span>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8101/predict<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span>-d<span class="w"> </span>@-<span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{
+    "customer_id": "C0754",
+    "churn_probability": 0.8003,
+    "level": "high",
+    "threshold": 0.4…,
+    "reasons": [
+        {"feature": "active_ratio_3m", "value": 0.333, "impact": 1.77},
+        {"feature": "last_nps", "value": 6.0, "impact": 0.53},
+        {"feature": "features_used_3m", "value": 7.0, "impact": 0.52}
+    ],
+    "model_version": "96cfb998e5a6"
+}
+</code></pre></div>
+
+<p>crm-api's customer has more fields than prediction needs (<code>name</code>, <code>as_of</code>…): they are ignored.
+<code>model_version</code> is the start of the model file's hash, so every answer says which model gave it.
+Open <a href="http://127.0.0.1:8101/docs">http://127.0.0.1:8101/docs</a> and look at the <code>POST /predict</code> schema.</p>
+<h3 id="step-2--the-llm-gateway">Step 2 — The LLM gateway</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8103/v1/messages<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-Client-ID: me'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"model": "fast", "max_tokens": 200, "messages": [{"role": "user", "content": "Say hello"}]}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+curl<span class="w"> </span>-s<span class="w"> </span>localhost:8103/v1/usage
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{
+    "id": "msg_fake",
+    "type": "message",
+    "role": "assistant",
+    "model": "fake-model",
+    "content": [{"type": "text", "text": "[fake model] This answer is a placeholder: … The prompt began: Say hello…"}],
+    …
+    "usage": {"input_tokens": 2, "output_tokens": 33}
+}
+{"daily_budget":200000,"used_today":{"me":35}}
+</code></pre></div>
+
+<p>Ask for a model that is not routed (<code>"model": "gpt-9"</code>): <code>400</code>. Now switch to a real model. Edit
+<code>services/llm-gateway/.env</code> (Claude with your key, or Ollama), then restart only the gateway:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stop<span class="w"> </span><span class="nv">S</span><span class="o">=</span>llm-gateway<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>make<span class="w"> </span>start<span class="w"> </span><span class="nv">S</span><span class="o">=</span>llm-gateway
+</code></pre></div>
+
+<p>Nothing else restarts or changes: that is the point of the gateway. The rest of this lab works
+with either the fake or a real provider; real text appears where the fake placeholder was.</p>
+<h3 id="step-3--the-rag-service">Step 3 — The rag service</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>ask<span class="w"> </span><span class="nv">Q</span><span class="o">=</span><span class="s2">"How do I get my money back?"</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{
+    "scenario": "acme_crm",
+    "answer": "…a cited answer, like module 06's, with [1] [3]…",
+    "sources": [
+        {"rank": 1, "source": "kb/02-billing-and-invoices.md", "section": "Billing and invoices", "text": "…"},
+        …
+    ],
+    "degraded": null
+}
+</code></pre></div>
+
+<p><code>/search</code> returns only the chunks, without an LLM: fast and free. It is what the MCP servers of
+module 07 call in module 12. Try it on the other index:</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-s<span class="w"> </span>localhost:8102/search<span class="w"> </span>-H<span class="w"> </span><span class="s1">'content-type: application/json'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"scenario": "course_docs", "query": "What do I need to finish module 04?", "k": 2}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool
+</code></pre></div>
+
+<h3 id="step-4--the-insight-crm-api-calls-both">Step 4 — The insight: crm-api calls both</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>insight<span class="w"> </span><span class="nv">ID</span><span class="o">=</span>C0754
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{
+    "customer_id": "C0754",
+    "name": "Novabase Analytics",
+    "as_of": "2026-06-30",
+    "risk": {
+        "level": "high",
+        "method": "model",
+        "churn_probability": 0.8003,
+        "health_score": null,
+        "reasons": [
+            "active_ratio_3m = 0.333 (raises the risk, SHAP +1.77)",
+            "last_nps = 6 (raises the risk, SHAP +0.53)",
+            "features_used_3m = 7 (raises the risk, SHAP +0.52)"
+        ]
+    },
+    "summary": "[fake model] This answer is a placeholder: … The prompt began: You help an account manager at Acme Cloud keep their customers. Customer: Novabase Analytics — business plan, 22 seats, €606 per month…",
+    "degraded": []
+}
+x-request-id: a39a01523f27
+</code></pre></div>
+
+<p>With a real provider, <code>summary</code> holds two sentences on why the account is at risk and a short
+draft email. Read the prompt in <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/crm-api/prompts/insight.md"><code>prompts/insight.md</code></a>:
+it passes only the facts the model may use, and the SHAP reasons from <code>prediction</code>.</p>
+<h3 id="step-5--break-it-fallbacks-the-breaker-and-one-id-everywhere">Step 5 — Break it: fallbacks, the breaker and one id everywhere</h3>
+<p>Stop <code>prediction</code> while the others keep running, and ask again with your own request id:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stop<span class="w"> </span><span class="nv">S</span><span class="o">=</span>prediction
+curl<span class="w"> </span>-s<span class="w"> </span>localhost:8100/customers/C0754/insight<span class="w"> </span>-H<span class="w"> </span><span class="s1">'X-Request-ID: demo-down'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>json.tool<span class="w"> </span>--no-ensure-ascii
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{
+    …
+    "risk": {
+        "level": "medium",
+        "method": "rules",
+        "churn_probability": null,
+        "health_score": 50,
+        "reasons": ["monthly_active_ratio = 0.333", "support_tickets_90d = 8", "days_since_last_contact = 16", "nps = 6"]
+    },
+    "summary": "…",
+    "degraded": ["prediction: connection refused — used the rule-based health score"]
+}
+</code></pre></div>
+
+<p><code>200</code>, in about 0.1 s, not an error. Now follow that request through every service:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>trace<span class="w"> </span><span class="nv">ID</span><span class="o">=</span>demo-down
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>{… "service": "crm-api", "request_id": "demo-down", "logger": "servicekit.http", "msg": "prediction POST /predict: attempt 1/2 failed (connection refused), retrying in 0.12 s"}
+{… "service": "crm-api", "request_id": "demo-down", "logger": "servicekit.http", "msg": "prediction POST /predict: gave up (connection refused)"}
+{… "service": "crm-api", "request_id": "demo-down", "logger": "crm_insight.insight", "msg": "prediction failed for C0754 (connection refused): fallback to rules"}
+{… "service": "llm-gateway", "request_id": "demo-down", "logger": "llm_gateway.app", "msg": "crm-api -&gt; fake-model: 152 + 70 tokens", "client": "crm-api", …, "cost_usd": 0.0, …}
+{… "service": "llm-gateway", "request_id": "demo-down", "logger": "servicekit.access", "msg": "POST /v1/messages 200", …}
+{… "service": "crm-api", "request_id": "demo-down", "logger": "crm_api.access", "msg": "GET /customers/C0754/insight 200", …, "ms": 126.8}
+</code></pre></div>
+
+<p>Two services, two log files, one id: the retry, the fallback, the gateway call and its cost, and
+the final answer.</p>
+<p>Call the insight three more times and watch <code>degraded</code>:</p>
+<div class="highlight"><pre><span></span><code>prediction: connection refused — used the rule-based health score
+prediction: circuit open (too many recent failures) — used the rule-based health score
+</code></pre></div>
+
+<p>After three failures in a row the breaker is open: crm-api no longer even tries. Bring
+prediction back and keep asking; within 15 s the breaker half-opens, one call succeeds, and
+<code>method</code> is <code>model</code> again:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>start<span class="w"> </span><span class="nv">S</span><span class="o">=</span>prediction
+make<span class="w"> </span>insight
+</code></pre></div>
+
+<p>Now the other arrow. Stop the gateway (<code>make stop S=llm-gateway</code>) and ask for the insight: the
+risk is from the model, <code>summary</code> is <code>null</code>, and <code>degraded</code> says why. <code>make ask</code> still returns
+the sources. Start it again with <code>make start S=llm-gateway</code>.</p>
+<p>Finally, check the key boundary. Even if your shell exports a key, only the gateway sees it:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stop-all
+<span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span>sk-demo<span class="w"> </span>make<span class="w"> </span>run-all<span class="w"> </span>&gt;/dev/null
+<span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>crm-api<span class="w"> </span>llm-gateway<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">: </span><span class="k">$(</span>tr<span class="w"> </span><span class="s1">'\0'</span><span class="w"> </span><span class="s1">'\n'</span><span class="w"> </span>&lt;<span class="w"> </span>/proc/<span class="k">$(</span>cat<span class="w"> </span>output/run/<span class="nv">$s</span>.pid<span class="k">)</span>/environ<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span>ANTHROPIC_API_KEY<span class="k">)</span><span class="s2">"</span><span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>crm-api: 0
+llm-gateway: 1
+</code></pre></div>
+
+<h3 id="step-6--tests">Step 6 — Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stop-all
+make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>80 passed · coverage 99%
+✓ check complete
+</code></pre></div>
+
+<p>No service runs during the tests. <code>crm-api</code>'s clients talk to fake services through
+<code>httpx.MockTransport</code>: one answers, one refuses the connection, one times out, one returns <code>503</code>.
+The tests check each fallback, that a timeout to the gateway is never retried, that one request
+id reaches both dependencies, and the committed OpenAPI contract of crm-api v2
+(<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/crm-api/openapi.json"><code>openapi.json</code></a>).</p>
+<h2 id="what-comes-next">What comes next</h2>
+<p>Four terminals' worth of processes started by a shell script is as far as rung 2 goes. Module 12
+puts each service in its own image and starts the whole system, with Postgres, a vector database,
+a web app, a chat app and a reverse proxy, with one <code>docker compose up</code>.</p>
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>Contract test that fails when prediction changes its response</li>
-<li>A cache in crm-api for repeated insights</li>
-<li>Rate-limit the LLM gateway per client</li>
+<li><strong>Contract test that fails when prediction changes its response.</strong> Commit prediction's
+   <code>openapi.json</code> and, in crm-api's tests, check that every field <code>risk_from_model</code> reads exists in
+   it with the right type. Rename <code>churn_probability</code> in prediction and watch it fail.</li>
+<li><strong>A cache in crm-api for repeated insights.</strong> Keep each insight for 10 minutes, keyed by
+   customer and snapshot date. Do not cache degraded answers. How much do repeated calls cost now?</li>
+<li><strong>Rate-limit the LLM gateway per client.</strong> The budget caps tokens per day; add at most 10
+   requests per minute per <code>X-Client-ID</code> (a token bucket), answering <code>429</code> with a <code>Retry-After</code>
+   header. What should crm-api do with it?</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
@@ -55,8 +456,12 @@ walkthrough and reference code are in progress.</p>
 </ul>
 <h2 id="going-further">Going further</h2>
 <ul>
-<li><a href="https://www.python-httpx.org/">HTTPX</a></li>
+<li><a href="https://www.python-httpx.org/">HTTPX</a> · <a href="https://www.python-httpx.org/advanced/timeouts/">HTTPX timeouts</a></li>
 <li><a href="https://microservices.io/patterns/">Microservices patterns</a></li>
+<li><a href="https://martinfowler.com/bliki/CircuitBreaker.html">Circuit breaker (Martin Fowler)</a></li>
+<li><a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Timeouts, retries and backoff with jitter (Amazon Builders' Library)</a></li>
+<li><a href="https://martinfowler.com/bliki/TolerantReader.html">Tolerant reader (Martin Fowler)</a></li>
+<li><a href="https://docs.astral.sh/uv/concepts/projects/workspaces/">uv workspaces</a></li>
 </ul>
 <nav class="pager"><a class="prev" href="10-first-microservice.html">← 10 Your first microservice</a><a class="next" href="12-docker-compose-app.html">12 A full app with Docker Compose →</a></nav>
 </main>

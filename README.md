@@ -159,9 +159,9 @@ works with either one.
 |---|---|---|---|---|---|
 | 09 | [Architecture: from scripts to a system](modules/09-architecture/README.md) | 1–4 | 3 | 2.3, 4.3 | ✅ ready |
 | 10 | [Your first microservice](modules/10-first-microservice/README.md) | 2 | 3 | 2.1, 2.4 | ✅ ready |
-| 11 | [Microservices that talk to each other](modules/11-microservices/README.md) | 2 | 3 | 2.3 | 📝 outline |
-| 12 | [A full app with Docker Compose](modules/12-docker-compose-app/README.md) | 3 | 4 | 2.1–2.3, 2.5 | 📝 outline |
-| 13 | [A small data platform](modules/13-data-platform/README.md) | 3 | 4 | 2.2, 1.5 | 📝 outline |
+| 11 | [Microservices that talk to each other](modules/11-microservices/README.md) | 2 | 3 | 2.3 | ✅ ready |
+| 12 | [A full app with Docker Compose](modules/12-docker-compose-app/README.md) | 3 | 4 | 2.1–2.3, 2.5 | ✅ ready |
+| 13 | [A small data platform](modules/13-data-platform/README.md) | 3 | 4 | 2.2, 1.5 | ✅ ready |
 
 ### Level 3 — Production
 
@@ -169,7 +169,7 @@ works with either one.
 
 | # | Module | Rung | Hours | Skills Map | Status |
 |---|---|---|---|---|---|
-| 14 | [Observability](modules/14-observability/README.md) | 3–4 | 4 | 1.5, 2.5 | 📝 outline |
+| 14 | [Observability](modules/14-observability/README.md) | 3–4 | 4 | 1.5, 2.5 | ✅ ready |
 | 15 | [Security, reliability and CI/CD](modules/15-security-cicd/README.md) | 3 | 4 | 2.4, 3.3 | 📝 outline |
 | 16 | [Infrastructure with Kubernetes](modules/16-kubernetes/README.md) | 4 | 5 | 2.5, 2.3 | 📝 outline |
 | 17 | [Capstone: shape and ship](modules/17-capstone/README.md) | 1–4 | 8 | 4.1–4.4 | 📝 outline |

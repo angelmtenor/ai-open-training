@@ -13,41 +13,380 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other <span class=tag>outline</span></a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose <span class=tag>outline</span></a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform <span class=tag>outline</span></a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html" aria-current=page><span class="num">14</span> Observability <span class=tag>outline</span></a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html" aria-current=page><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
 <main class="content prose" data-module="14-observability">
-<h1 id="14--observability">14 — Observability</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 3</span><span class="pill">Rung 3–4</span><span class="pill">~4 h</span><span class="chip" title="Operating in production">1.5</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
+<h1 id="14--observability">14 — Observability</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 3</span><span class="pill">Rung 3–4</span><span class="pill">~4 h</span><span class="chip" title="Operating in production">1.5</span><span class="chip" title="Scaling and operating in production">2.5</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
 <p><strong>Goal:</strong> see inside the running CRM Copilot: logs, metrics, traces and dashboards, plus the AI-specific signals (LLM latency, tokens, cost and model drift).</p>
 <p><strong>Level 3 (Production) · Rung 3 (Docker Compose), 4 (Kubernetes) · ~4 h · Skills Map 1.5, 2.5</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>In production you cannot attach a debugger. Observability is how you know the system works, find out why it does not, and prove what an AI component did. AI adds signals of its own: token spend, time to first token, judge scores and drift.</p>
+<p>Module 11 gave every service JSON logs and one request id across all of them. You could follow a
+request with <code>grep</code>, one log file at a time. This module adds the other two signals and one
+place to look at all three:</p>
+<div class="highlight"><pre><span></span><code> web ─▶ crm-api ─▶ prediction          each service, started under `opentelemetry-instrument`,
+  │        └─────▶ llm-gateway ◀─ rag  sends traces, metrics and logs (OTLP) ─┐
+  └──────────────▶ rag                                                         ▼
+                                 [ lgtm ]  OpenTelemetry collector → Tempo (traces)
+                                                                   → Prometheus (metrics)
+                                                                   → Loki (logs)
+                                           Grafana: dashboard + alert ◀──┘   http://grafana.localhost:8080
+</code></pre></div>
+
 <h2 id="concepts">Concepts</h2>
-<ul>
-<li>The three signals: logs (events), metrics (numbers over time), traces (one request across services)</li>
-<li>OpenTelemetry: one standard for instrumenting every service; the collector</li>
-<li>Structured JSON logs carrying the trace id</li>
-<li>Prometheus-style metrics: RED (rate, errors, duration) per service</li>
-<li>GenAI semantic conventions: tokens, cost, model, latency, time to first token</li>
-<li>Model drift with the Population Stability Index (PSI)</li>
-<li>Dashboards and alerts that someone will actually act on</li>
-<li>Privacy: no prompts or personal data in telemetry</li>
-</ul>
-<h2 id="lab-plan">Lab plan</h2>
-<ol>
-<li>Add the <code>obs</code> profile: an all-in-one Grafana + OpenTelemetry stack (Grafana LGTM image)</li>
-<li>Instrument FastAPI and httpx in every service; see one request as a trace across services</li>
-<li>LLM gateway metrics: tokens, cost, latency, errors per model; a dashboard</li>
-<li>A drift metric in <code>prediction</code>, and an alert when it crosses 0.25</li>
-<li>Optional: LLM traces with Langfuse, joined to the request trace id</li>
-</ol>
+<h3 id="three-signals">Three signals</h3>
+<table>
+<thead>
+<tr>
+<th>Signal</th>
+<th>Answers</th>
+<th>Example here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Logs</strong></td>
+<td>What happened, in words?</td>
+<td><code>ALERT run 2026-07-03 blocked…</code>, <code>crm-api -&gt; fake-model: 163 + 70 tokens</code></td>
+</tr>
+<tr>
+<td><strong>Metrics</strong></td>
+<td>How much, how fast, how often, over time?</td>
+<td>requests per second, p95 latency, tokens per minute, PSI</td>
+</tr>
+<tr>
+<td><strong>Traces</strong></td>
+<td>Where did <em>this one request</em> spend its time?</td>
+<td>one page view: web → crm-api → prediction + llm-gateway, 34 spans</td>
+</tr>
+</tbody>
+</table>
+<p>They are most useful <strong>joined</strong>: a metric shows that something is slow, a trace shows where, and
+the log lines of that trace say why. The join key is the <strong>trace id</strong>, which every log line now
+carries next to module 11's request id.</p>
+<h3 id="opentelemetry-instrument-once-send-anywhere">OpenTelemetry: instrument once, send anywhere</h3>
+<p><a href="https://opentelemetry.io/">OpenTelemetry</a> (OTel) is the standard for producing the three signals:
+one API, one wire protocol (OTLP), and exporters for every backend. You instrument your code once
+and choose the backend (Grafana, Datadog, Azure Monitor, Honeycomb…) with configuration.</p>
+<p>Most of the instrumentation here is <strong>zero-code</strong>. <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/14-observability/lab/compose.otel.yaml"><code>compose.otel.yaml</code></a>
+starts each of module 12's services under <code>opentelemetry-instrument</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">crm-api</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">command</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"opentelemetry-instrument"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"crm-insight"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"serve"</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">environment</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">{</span><span class="nt">OTEL_SERVICE_NAME</span><span class="p">:</span><span class="w"> </span><span class="nv">crm-api</span><span class="p p-Indicator">,</span><span class="nt"> OTEL_EXPORTER_OTLP_ENDPOINT</span><span class="p">:</span><span class="w"> </span><span class="nv">http</span><span class="p p-Indicator">:</span><span class="nv">//lgtm</span><span class="p p-Indicator">:</span><span class="nv">4318</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">…</span><span class="p p-Indicator">}</span>
+</code></pre></div>
+
+<p>Before the app starts, the wrapper patches FastAPI and httpx. Every request the service answers
+becomes a <strong>span</strong>. Every call it makes to another service becomes a child span and sends a
+<code>traceparent</code> header, so the next service continues the same <strong>trace</strong>. It also records the
+standard HTTP metrics (<code>http.server.request.duration</code>) and ships the logs. No service code
+changed for any of that.</p>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/14-observability/lab/compose.yaml"><code>compose.yaml</code></a> merges this override into module 12's file, which is left
+unchanged:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">include</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">path</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../../12-docker-compose-app/lab/compose.yaml</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">compose.otel.yaml</span><span class="w">  </span><span class="c1"># merged on top</span>
+</code></pre></div>
+
+<p>Three small pieces are written by hand, because only the code knows them:</p>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>Where</th>
+<th>Why by hand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>trace_id</code> in each JSON log line</td>
+<td><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/shared/servicekit/src/servicekit/logs.py"><code>servicekit/logs.py</code></a></td>
+<td>to join a log line to its trace, even when you read it with <code>docker compose logs</code></td>
+</tr>
+<tr>
+<td>LLM metrics</td>
+<td><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/llm-gateway/src/llm_gateway/telemetry.py"><code>llm_gateway/telemetry.py</code></a></td>
+<td>only the gateway knows tokens and cost</td>
+</tr>
+<tr>
+<td>the drift gauge</td>
+<td><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/11-microservices/lab/services/prediction/src/prediction_service/drift.py"><code>prediction_service/drift.py</code></a></td>
+<td>only the model service sees its inputs</td>
+</tr>
+</tbody>
+</table>
+<p>Without OTel (module 11 on your laptop, the tests) these calls do nothing.</p>
+<h3 id="red-three-numbers-per-service">RED: three numbers per service</h3>
+<p>For any request-driven service, start with <strong>R</strong>ate (requests per second), <strong>E</strong>rrors (failed
+requests per second) and <strong>D</strong>uration (how long they take, as a percentile). They come straight
+from <code>http.server.request.duration</code>. Use a percentile such as p95 for duration, not the average:
+one request in twenty slower than the p95 is a user waiting. An average hides it.</p>
+<h3 id="llm-signals-the-genai-conventions">LLM signals: the GenAI conventions</h3>
+<p>OTel has <a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">semantic conventions for generative AI</a>:
+agreed names, so that every tool reads the same metrics. The gateway records:</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Attributes</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gen_ai.client.token.usage</code></td>
+<td><code>gen_ai.request.model</code>, <code>gen_ai.token.type</code> (input/output), <code>client</code></td>
+<td>tokens per minute, per model, per caller</td>
+</tr>
+<tr>
+<td><code>gen_ai.client.operation.duration</code></td>
+<td>the same, plus <code>error.type</code> when a call failed</td>
+<td>LLM latency and error rate per model</td>
+</tr>
+<tr>
+<td><code>llm_gateway.cost</code> (USD)</td>
+<td>the same</td>
+<td>estimated spend, from module 05's price list</td>
+</tr>
+</tbody>
+</table>
+<p>The same attributes go on the gateway's span, so a trace shows the model and the tokens of each
+call. With a streaming model you would add <strong>time to first token</strong> (what a user feels). The
+gateway does not stream (module 11), so it has none.</p>
+<h3 id="privacy-numbers-not-content">Privacy: numbers, not content</h3>
+<p>Telemetry is copied to more places and kept longer than your database, and more people can read
+it. So it holds no prompts, no answers and no customer data: counts, durations, model names,
+status codes and ids. The gateway's test checks that no metric attribute contains the prompt.
+The automatic instrumentation records URL paths (<code>/customers/{customer_id}</code>) and status codes, not
+request bodies.</p>
+<h3 id="model-drift-with-psi">Model drift with PSI</h3>
+<p>A model learns from data of one period and is used on another. When the incoming customers stop
+looking like the training ones, its predictions get worse, and no error is raised.
+<strong>Drift monitoring</strong> watches the inputs for that.</p>
+<p>The training job now saves a <strong>reference</strong>: for five key features, the decile edges of the
+training rows and the share of rows in each bin. The prediction service keeps the last 200
+customers it scored and computes the <strong>Population Stability Index</strong> per feature:</p>
+<div class="highlight"><pre><span></span><code>PSI = Σ over bins of (actual% − expected%) × ln(actual% / expected%)
+
+&lt; 0.10 stable · 0.10–0.25 moderate shift · &gt; 0.25 major shift: look at the data, maybe retrain
+</code></pre></div>
+
+<p>It is exposed at <code>GET /drift</code> and as the gauge <code>model.feature.psi</code>. Below 100 samples it reports
+nothing: with 10 bins, 60 customers give PSI values of 0.4 from noise alone. (We measured it.)</p>
+<h3 id="alerts-someone-will-act-on">Alerts someone will act on</h3>
+<p>An alert should mean "a person must do something now", name the thing, and say what to do. The
+one rule here (<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/14-observability/lab/grafana/alerting.yaml"><code>alerting.yaml</code></a>) fires when any feature's PSI stays
+above 0.25 for 30 s. It names the feature and says to check the source data, then retrain. No
+data is not an alert: an idle service has not drifted.</p>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/14-observability/lab
+make<span class="w"> </span>setup
+make<span class="w"> </span>build
+</code></pre></div>
+
+<p><code>make build</code> rebuilds module 12's images: the services now carry the OpenTelemetry packages
+(servicekit depends on them). Memory: module 12's core and <code>ai</code> profiles, plus about 1.1 GB for
+the Grafana stack.</p>
+<h3 id="step-0--start-the-stack">Step 0 — Start the stack</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>up
+make<span class="w"> </span>ps
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ http://localhost:8080 · Grafana: http://grafana.localhost:8080/d/crm-copilot
+SERVICE       STATE     STATUS
+course-mcp    running   Up 12 seconds (healthy)
+crm-api       running   Up 18 seconds (healthy)
+…
+lgtm          running   Up 27 seconds (healthy)
+…
+train         exited    Exited (0) 10 seconds ago
+web           running   Up 12 seconds (healthy)
+</code></pre></div>
+
+<p><code>train</code> runs again even if module 12 already trained a model: the model has no drift reference
+yet, and <code>--if-missing</code> now looks for both files.</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>train<span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>train-1  | {… "msg": "drift reference → /data/models/reference.json"}
+</code></pre></div>
+
+<h3 id="step-1--one-page-view-one-trace">Step 1 — One page view, one trace</h3>
+<p>Open <a href="http://localhost:8080/customers/C0754">http://localhost:8080/customers/C0754</a>, type a question in the knowledge-base box and
+press <strong>Ask</strong>. Then find the page view's trace id in the web app's log:</p>
+<div class="highlight"><pre><span></span><code>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span>web<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'"trace_id": "[0-9a-f]*"'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>tail<span class="w"> </span>-1
+</code></pre></div>
+
+<p>In Grafana (<a href="http://grafana.localhost:8080">http://grafana.localhost:8080</a>), open <strong>Explore</strong>, choose <strong>Tempo</strong>, and paste the id.
+Our run, as a waterfall (some spans left out):</p>
+<div class="highlight"><pre><span></span><code>web          GET /customers/{customer_id}                    303.8 ms
+web          GET                                             136.9 ms
+crm-api      GET /customers/{customer_id}/insight            133.8 ms
+crm-api      POST                                            107.8 ms
+prediction   POST /predict                                   105.1 ms
+crm-api      POST                                              6.6 ms
+llm-gateway  POST /v1/messages                                 4.7 ms
+web          GET                                              16.8 ms
+crm-api      GET /tasks                                       16.1 ms
+web          POST                                            144.8 ms
+rag          POST /ask                                       142.3 ms
+rag          POST                                             84.4 ms
+llm-gateway  POST /v1/messages                                 1.9 ms
+34 spans, 5 services
+</code></pre></div>
+
+<p>Read it like a profiler. The page took 304 ms. The insight took 134 ms, of which <code>prediction</code>
+took 105 ms (LightGBM and SHAP). The knowledge-base answer took 142 ms, mostly embedding the
+question in <code>rag</code>. The gateway's spans are short because the fake model answers at once. With
+Claude they would be the longest bars. The <code>GET</code> and <code>POST</code> spans without a path are the httpx
+calls going out of a service: the gap between a client span and the server span under it is the
+network.</p>
+<p>The same id is in every log line of that page view, in each service:</p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span><span class="w"> </span>s<span class="w"> </span><span class="k">in</span><span class="w"> </span>web<span class="w"> </span>crm-api<span class="w"> </span>prediction<span class="w"> </span>llm-gateway<span class="w"> </span>rag<span class="p">;</span><span class="w"> </span><span class="k">do</span><span class="w"> </span><span class="nb">echo</span><span class="w"> </span>-n<span class="w"> </span><span class="s2">"</span><span class="nv">$s</span><span class="s2">: "</span><span class="p">;</span><span class="w"> </span>docker<span class="w"> </span>compose<span class="w"> </span>logs<span class="w"> </span><span class="nv">$s</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-c<span class="w"> </span>&lt;trace-id&gt;<span class="p">;</span><span class="w"> </span><span class="k">done</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>web: 1
+crm-api: 2
+prediction: 2
+llm-gateway: 4
+rag: 1
+</code></pre></div>
+
+<p>In Grafana, a span's <strong>Logs for this span</strong> button runs that search in Loki for you.</p>
+<h3 id="step-2--the-dashboard">Step 2 — The dashboard</h3>
+<p>Make some traffic:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>traffic<span class="w"> </span><span class="nv">N</span><span class="o">=</span><span class="m">200</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>200 pages in 9.9s, status codes: {200: 200}
+</code></pre></div>
+
+<p>Open <strong>Dashboards → CRM Copilot → CRM Copilot</strong> (<a href="http://grafana.localhost:8080/d/crm-copilot">http://grafana.localhost:8080/d/crm-copilot</a>).
+It is provisioned from <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/14-observability/lab/grafana/crm-copilot.json"><code>crm-copilot.json</code></a> and refreshes every
+10 s:</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Panels</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Services (RED)</td>
+<td>requests/s, 5xx errors/s, p95 duration, per service</td>
+<td><code>crm-api</code> answers about twice as many requests as <code>web</code> (the insight and the tasks); <code>prediction</code> is the slowest</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>tokens per minute by client and type, spend in the last hour, p95 call duration and errors</td>
+<td><code>crm-api</code> sends more than twice as many input tokens as output tokens; spend is 0 with the fake model</td>
+</tr>
+<tr>
+<td>Model</td>
+<td>PSI per feature with the 0.25 line; warnings and errors from every service's logs</td>
+<td><code>active_ratio_3m</code> sits around 0.2, the others below 0.1</td>
+</tr>
+</tbody>
+</table>
+<p>The 5xx panel is empty, and that is the point of module 11's fallbacks: stop <code>llm-gateway</code> and
+the page still answers 200, without a summary. To see errors there, take away <code>rag</code>'s vector
+store: <code>docker compose stop qdrant</code>, then ask the knowledge base three times. The page still
+answers 200 (the box says the answer is unavailable), but the panel shows <code>rag</code> answering
+<code>POST /ask</code> with 500, twice. The third time, the web app's circuit breaker (module 11) did not
+even call it. <code>docker compose start qdrant</code> to repair.</p>
+<p><code>active_ratio_3m</code> at about 0.2 is real drift, not a bug. Usage in the scenario falls over time,
+and the customers of June 2026 use the product less than the training customers of 2025. Over the
+whole test snapshot the PSI is 0.14: a moderate shift, and part of why module 13's retraining
+matters.</p>
+<h3 id="step-3--make-the-model-drift">Step 3 — Make the model drift</h3>
+<p>Send the model 150 customers unlike any it learned from: product usage collapsed, many tickets.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>drift
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>scored 150 unusual customers: {'high': 150}
+{
+  "window": 200,
+  "threshold": 0.25,
+  "psi": {
+    "active_ratio_3m": 2.7872,
+    "sessions_per_user_3m": 2.2973,
+    "tickets_3m": 2.3353,
+    "last_nps": 2.7037,
+    "mrr_eur": 1.0666
+  },
+  "drifting": ["active_ratio_3m", "sessions_per_user_3m", "tickets_3m", "last_nps", "mrr_eur"]
+}
+</code></pre></div>
+
+<p>Every prediction succeeded, and all 150 came back "high". No error would ever have told you that
+something changed. Watch the alert (<strong>Alerting → Alert rules</strong> in Grafana, or the terminal):</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>alerts
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Model input drift → pending []
+…
+Model input drift → firing ['active_ratio_3m', 'last_nps', 'mrr_eur', 'sessions_per_user_3m', 'tickets_3m']
+</code></pre></div>
+
+<p>It goes from <code>inactive</code> to <code>pending</code> on the first evaluation above 0.25, and to <code>firing</code> after 30
+more seconds (about 50 s in our run). Send normal traffic again, and the unusual customers leave
+the 200-customer window:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>traffic<span class="w"> </span><span class="nv">N</span><span class="o">=</span><span class="m">200</span>
+make<span class="w"> </span>alerts
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Model input drift → inactive []
+</code></pre></div>
+
+<p>In production the alert would go to a channel (Grafana's <strong>contact points</strong>: email, Slack, Teams,
+PagerDuty). Here it stays in Grafana.</p>
+<h3 id="step-4--what-it-costs">Step 4 — What it costs</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>stats
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>NAME                        MEM USAGE / LIMIT
+crm-copilot-lgtm-1          1.08GiB / 1.5GiB
+crm-copilot-rag-1           140MiB / 768MiB
+crm-copilot-prediction-1    72MiB / 512MiB
+…
+</code></pre></div>
+
+<p>The <code>grafana/otel-lgtm</code> image runs a collector, Prometheus, Tempo, Loki, Pyroscope and Grafana in
+one container: perfect for learning and for a laptop, not for production (no high availability,
+one disk). In production each part runs on its own, or as a managed service, and only the
+<code>OTEL_EXPORTER_OTLP_ENDPOINT</code> of the services changes.</p>
+<h3 id="step-5--tests-and-clean-up">Step 5 — Tests, and clean up</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>7 passed
+✓ check complete
+</code></pre></div>
+
+<p>The tests need no Docker. They check that every long-running Python service of module 12 runs
+under <code>opentelemetry-instrument</code> with its own name, that the dashboard queries the metrics the
+services really export, and that the alert's threshold is the prediction service's.</p>
+<p>The instrumentation itself is tested where it lives, in module 11:
+<code>make -C ../../11-microservices/lab test</code> (80 passed). Those tests cover the trace id in the log
+line, the GenAI metrics read through an in-memory reader (with no prompt in any attribute), and
+PSI on similar and shifted data.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>down<span class="w">    </span><span class="c1"># stop; the data and the telemetry stay in their volumes</span>
+make<span class="w"> </span>clean<span class="w">   </span><span class="c1"># also delete the volumes</span>
+</code></pre></div>
+
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>An alert for LLM spend per hour</li>
-<li>Find a slow request from a dashboard down to the log line</li>
-<li>Run the same bundle on the module 16 cluster</li>
+<li><strong>An alert for LLM spend.</strong> Add a rule to <code>alerting.yaml</code> that fires when
+   <code>sum(increase(llm_gateway_cost_USD_total[1h]))</code> passes a limit. Test it with a tiny limit and
+   the fake model's tokens priced by hand.</li>
+<li><strong>From a dashboard to a log line.</strong> Make one request slow (for example <code>docker compose pause
+   prediction</code> for 3 s while you open a page). Find it on the p95 panel, then its trace in Tempo,
+   then its log lines in Loki, using only Grafana.</li>
+<li><strong>The same bundle on Kubernetes.</strong> In module 16, deploy the stack to the cluster and point the
+   services' <code>OTEL_EXPORTER_OTLP_ENDPOINT</code> at an OTel collector there.</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
@@ -57,9 +396,12 @@ walkthrough and reference code are in progress.</p>
 </ul>
 <h2 id="going-further">Going further</h2>
 <ul>
-<li><a href="https://opentelemetry.io/docs/languages/python/">OpenTelemetry Python</a></li>
+<li><a href="https://opentelemetry.io/docs/languages/python/">OpenTelemetry Python</a> · <a href="https://opentelemetry.io/docs/zero-code/python/">zero-code instrumentation</a></li>
+<li><a href="https://opentelemetry.io/docs/specs/semconv/gen-ai/">GenAI semantic conventions</a></li>
 <li><a href="https://github.com/grafana/docker-otel-lgtm">Grafana docker-otel-lgtm</a></li>
-<li><a href="https://langfuse.com/docs">Langfuse</a></li>
+<li><a href="https://grafana.com/blog/2018/08/02/the-red-method-how-to-instrument-your-services/">The RED method</a></li>
+<li><a href="https://langfuse.com/docs">Langfuse</a>: LLM traces with prompts and evaluations, where content is
+  allowed and access is controlled</li>
 </ul>
 <nav class="pager"><a class="prev" href="13-data-platform.html">← 13 A small data platform</a><a class="next" href="15-security-cicd.html">15 Security, reliability and CI/CD →</a></nav>
 </main>

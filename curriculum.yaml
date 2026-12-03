@@ -221,7 +221,7 @@ modules:
     title: Microservices that talk to each other
     level: 2
     hours: 3
-    status: outline
+    status: ready
     runtimes: [services]
     skills: ["2.3", "2.4"]
     summary: crm-api, prediction, llm-gateway and rag as separate services — configuration, timeouts, retries and failure.
@@ -231,7 +231,7 @@ modules:
     title: A full app with Docker Compose
     level: 2
     hours: 4
-    status: outline
+    status: ready
     runtimes: [compose]
     skills: ["2.1", "2.2", "2.3", "2.5"]
     summary: Postgres, a vector DB, the services, a web UI, a chat app (Open WebUI or LibreChat) with the MCP tools and a reverse proxy — one command, with profiles for the optional parts.
@@ -241,7 +241,7 @@ modules:
     title: A small data platform
     level: 2
     hours: 4
-    status: outline
+    status: ready
     runtimes: [compose]
     skills: ["2.2", "1.5"]
     summary: S3-compatible object storage, a scheduled ETL job, data contracts, quality gates and an event stream — the lakehouse idea in miniature.
@@ -252,7 +252,7 @@ modules:
     title: Observability
     level: 3
     hours: 4
-    status: outline
+    status: ready
     runtimes: [compose, k8s]
     skills: ["1.5", "2.5"]
     summary: JSON logs, metrics, OpenTelemetry traces and Grafana — plus LLM latency, tokens and cost, model drift and alerts.
