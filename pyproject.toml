@@ -1,7 +1,7 @@
 # Repo-level tooling only (site generator, linters). Each lab under modules/*/lab is its own uv project.
 [project]
 name = "ai-open-training"
-version = "0.2.0"
+version = "0.3.0"
 description = "A hands-on path from an empty laptop to production AI systems."
 readme = "README.md"
 requires-python = ">=3.12"
