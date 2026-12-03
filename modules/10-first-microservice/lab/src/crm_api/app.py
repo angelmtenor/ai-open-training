@@ -8,7 +8,6 @@ responses and the OpenAPI docs at /docs.
 from __future__ import annotations
 
 import logging
-import sqlite3
 from collections.abc import Iterator
 from datetime import UTC, datetime
 from typing import Annotated, Any
@@ -18,7 +17,7 @@ from fastapi.responses import JSONResponse
 
 from crm_api import __version__
 from crm_api.config import Settings, get_settings
-from crm_api.db import connect, count_customers
+from crm_api.db import Connection, connect, count_customers
 from crm_api.health import score_customer
 from crm_api.logs import log_requests
 from crm_api.models import CUSTOMER_ID, Customer, CustomerSummary, HealthScore, Readiness, Task, TaskIn
@@ -29,16 +28,16 @@ CustomerId = Annotated[str, Path(pattern=CUSTOMER_ID, examples=["C0754"])]
 NOT_FOUND: dict[int | str, dict[str, Any]] = {404: {"description": "No customer with this id"}}
 
 
-def db(request: Request) -> Iterator[sqlite3.Connection]:
+def db(request: Request) -> Iterator[Connection]:
     """One connection per request (a FastAPI dependency), to the database in the app's settings."""
-    with connect(request.app.state.settings.db_path) as con:
+    with connect(request.app.state.settings.db_target) as con:
         yield con
 
 
-Db = Annotated[sqlite3.Connection, Depends(db)]
+Db = Annotated[Connection, Depends(db)]  # SQLite or Postgres (db.py)
 
 
-def load_customer(con: sqlite3.Connection, customer_id: str) -> Customer:
+def load_customer(con: Connection, customer_id: str) -> Customer:
     """Read one customer, or answer 404."""
     row = con.execute("SELECT * FROM customers WHERE customer_id = ?", (customer_id,)).fetchone()
     if row is None:
@@ -67,7 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.get("/readyz", tags=["probes"], response_model=Readiness, responses={503: {"model": Readiness}})
     def readyz() -> Readiness | JSONResponse:
         """Readiness: the database is there and seeded, so requests can succeed."""
-        n = count_customers(settings.db_path)
+        n = count_customers(settings.db_target)
         if n == 0:
             body = Readiness(status="not ready", customers=0, reason="no customers — run the seed job")
             return JSONResponse(body.model_dump(), status_code=status.HTTP_503_SERVICE_UNAVAILABLE)
@@ -104,11 +103,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         """Create a follow-up task. Not idempotent: sending it twice creates two tasks."""
         load_customer(con, task.customer_id)  # 404 if the customer does not exist
         now = datetime.now(UTC).replace(microsecond=0)
-        cur = con.execute(
-            "INSERT INTO tasks (customer_id, title, due_date, created_at) VALUES (?, ?, ?, ?)",
+        new_id = con.execute(
+            "INSERT INTO tasks (customer_id, title, due_date, created_at) VALUES (?, ?, ?, ?) RETURNING id",
             (task.customer_id, task.title, task.due_date.isoformat(), now.isoformat()),
-        )
-        logger.info("task %s created for %s", cur.lastrowid, task.customer_id)
-        return Task(id=cur.lastrowid or 0, created_at=now, **task.model_dump())
+        ).fetchone()[0]
+        logger.info("task %s created for %s", new_id, task.customer_id)
+        return Task(id=new_id, created_at=now, **task.model_dump())
 
     return app

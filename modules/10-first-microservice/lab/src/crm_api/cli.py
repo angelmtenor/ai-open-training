@@ -25,7 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "seed":
         from crm_api.seed import seed
 
-        seed(settings.scenario_dir, settings.db_path)
+        seed(settings.scenario_dir, settings.db_target)
     elif args.command == "openapi":
         from crm_api.app import create_app
 

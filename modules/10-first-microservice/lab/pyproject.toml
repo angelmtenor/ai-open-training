@@ -9,6 +9,7 @@ dependencies = [
     "acme-crm",   # module 01: the Customer model and the rule-based health score
     "crm-data",   # module 03: the bronze → silver → gold pipeline the seed job runs
     "fastapi>=0.115",
+    "psycopg[binary]>=3.2",  # Postgres, when CRM_API_DB_URL is set (module 12)
     "pydantic>=2.11",
     "pydantic-settings>=2.9",
     "uvicorn>=0.34",

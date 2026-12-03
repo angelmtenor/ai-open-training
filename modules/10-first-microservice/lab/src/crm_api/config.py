@@ -24,9 +24,15 @@ class Settings(BaseSettings):
     host: str = "127.0.0.1"
     port: int = 8100
     db_path: Path = LAB_DIR / "output" / "crm.db"
+    db_url: str = ""  # postgresql://user:password@host/db — set it, and crm-api uses Postgres (module 12)
     scenario_dir: Path = REPO_ROOT / "scenarios" / "acme_crm"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     log_format: Literal["text", "json"] = "json"
+
+    @property
+    def db_target(self) -> Path | str:
+        """Where crm-db is: the Postgres URL if one is set, else the SQLite file."""
+        return self.db_url or self.db_path
 
 
 @lru_cache

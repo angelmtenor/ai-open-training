@@ -106,7 +106,9 @@ mapping down where people will read it.
 
 - Every setting is a `CRM_API_*` environment variable, read by a typed `Settings` class like
   module 01's: host, port, database path, scenario folder, log format. The same image runs
-  anywhere; only the environment changes.
+  anywhere; only the environment changes. Even the database: set `CRM_API_DB_URL` to a
+  `postgresql://…` URL and the same code uses Postgres instead of the SQLite file
+  ([`db.py`](lab/src/crm_api/db.py) hides the three differences). Module 12 does exactly that.
 - Each request writes **one JSON line**: method, path, status, duration and a **request id**. The
   id comes from the caller's `X-Request-ID` header, or a new one is made, and it is sent back in
   the response. In module 11 one id follows a request across services; in module 14 a log
@@ -326,13 +328,14 @@ make check
 ```
 
 ```text
-18 passed · coverage 98%
+20 passed, 1 skipped · coverage 96%
 ✓ check complete
 ```
 
 The tests use FastAPI's `TestClient`: real HTTP requests against the app, in memory, no server. They
 cover every endpoint, each `404` and `422`, readiness without data, the seed job (idempotent, keeps
-tasks, never loads the label) and the contract.
+tasks, never loads the label) and the contract. The one skipped test runs the same checks on Postgres when
+`CRM_API_TEST_DB_URL` points at one; module 12 gives you that database.
 
 ## What comes next
 
