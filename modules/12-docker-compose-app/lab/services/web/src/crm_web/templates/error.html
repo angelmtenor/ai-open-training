@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Unavailable{% endblock %}
+{% block main %}
+<div class="card">
+  <h1>{% if status == 404 %}Not found{% else %}Temporarily unavailable{% endif %}</h1>
+  <p class="muted">{{ message }}</p>
+  <p><a href="/">Back to customers</a></p>
+</div>
+{% endblock %}

@@ -1,0 +1,18 @@
+[project]
+name = "copilot-mcp"
+version = "0.1.0"
+description = "crm-mcp and course-mcp: module 07's MCP servers, now calling crm-api and rag over HTTP."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["mcp>=1.20", "pydantic-settings>=2.9", "servicekit"]
+
+[tool.uv.sources]
+servicekit = { path = "../../../../11-microservices/lab/shared/servicekit", editable = true }
+
+[project.scripts]
+crm-mcp = "copilot_mcp.crm:main"
+course-mcp = "copilot_mcp.course:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

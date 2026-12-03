@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ insight.name }}{% endblock %}
+{% block main %}
+<h1>{{ insight.name }} <span class="muted">{{ insight.customer_id }}</span></h1>
+
+{% for note in insight.degraded %}<div class="warn">Degraded — {{ note }}</div>{% endfor %}
+
+<div class="card">
+  <h2>Churn risk <span class="pill {{ insight.risk.level }}">{{ insight.risk.level }}</span></h2>
+  {% if insight.risk.method == "model" %}
+    <p>{{ "%.0f"|format(insight.risk.churn_probability * 100) }}% chance of leaving in the next 6 months
+       <span class="muted">(churn model, data as of {{ insight.as_of }})</span></p>
+  {% else %}
+    <p>Health score {{ insight.risk.health_score }}/100 <span class="muted">(rule-based fallback)</span></p>
+  {% endif %}
+  <ul>{% for r in insight.risk.reasons %}<li>{{ r }}</li>{% endfor %}</ul>
+</div>
+
+<div class="card">
+  <h2>Summary and draft email</h2>
+  {% if insight.summary %}<pre class="summary">{{ insight.summary }}</pre>
+  {% else %}<p class="muted">No written summary right now: the LLM is unavailable.</p>{% endif %}
+</div>
+
+<div class="card">
+  <h2>Follow-up tasks</h2>
+  <ul>{% for t in tasks %}<li>{{ t.title }} <span class="muted">due {{ t.due_date }}</span></li>{% else %}<li class="muted">None yet.</li>{% endfor %}</ul>
+  <form method="post" action="/customers/{{ insight.customer_id }}/tasks">
+    <input type="text" name="title" required minlength="3" maxlength="200" placeholder="Call to discuss the renewal" aria-label="Task title">
+    <input type="date" name="due_date" aria-label="Due date">
+    <button>Add task</button>
+  </form>
+</div>
+
+{% if kb is not none %}
+<div class="card">
+  <h2>Ask the knowledge base</h2>
+  <form method="get" action="/customers/{{ insight.customer_id }}">
+    <input type="text" name="question" value="{{ question }}" placeholder="What can we offer at renewal?" aria-label="Question">
+    <button>Ask</button>
+  </form>
+  {% if kb.answer %}<pre class="summary">{{ kb.answer }}</pre>{% endif %}
+  {% if kb.degraded %}<div class="warn">{{ kb.degraded }}: the sources below, without an answer.</div>{% endif %}
+  {% for s in kb.sources %}<p class="muted">[{{ s.rank }}] {{ s.source }} — {{ s.section }}</p>{% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,275 @@
+# CRM Copilot — the whole system with Docker Compose (module 12).
+#
+#   make up        core:  postgres, crm-api, prediction, web, proxy          (+ the seed and train jobs)
+#   make up-ai     + ai:  llm-gateway, qdrant, rag, crm-mcp, course-mcp       (+ the index job)
+#   make up-all    + chat: Open WebUI with the MCP servers
+#
+# Open http://localhost:8080 (the web app), http://chat.localhost:8080 (the chat) and
+# http://api.localhost:8080/docs (crm-api). Only the proxy publishes a port.
+# Secrets come from .env (make setup writes it); nothing secret is written in this file.
+
+name: crm-copilot
+
+x-build: &build
+  context: ../../..
+  dockerfile: modules/12-docker-compose-app/lab/Dockerfile
+
+# Every Python service: JSON logs, restart on crash, and the same health check on its own port.
+x-service: &service
+  restart: unless-stopped
+  init: true
+
+x-health: &health
+  interval: 5s
+  timeout: 3s
+  retries: 20
+  start_period: 10s
+
+services:
+  # ── State ───────────────────────────────────────────────────────────────────
+  postgres:  # crm-db: only crm-api (and its seed job) connect to it
+    image: postgres:18-alpine@sha256:0115267ab5a509022df9319c77be365cef335adb71556c75f60f5360ee247e71
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: crm
+      POSTGRES_DB: crm
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run make setup to create .env}
+    volumes: [pg-data:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "crm", "-d", "crm"]
+      <<: *health
+    mem_limit: 256m
+
+  qdrant:  # the vector database: only rag (and its index job) connect to it
+    image: qdrant/qdrant:v1.20.0@sha256:9bfc89f9914fc14876a88c05270685921a55b8877b254a98bcc1cc2f0a424cd2
+    profiles: [ai, chat]
+    restart: unless-stopped
+    volumes: [qdrant-data:/qdrant/storage]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/6333"]  # the image has no curl
+      <<: *health
+    mem_limit: 512m
+
+  # ── Jobs: run once, exit, and let the services that need them start ──────────
+  seed:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: crm-insight}}
+    image: crm-copilot/crm-api:dev
+    command: ["crm-insight", "seed"]
+    restart: "no"
+    environment:
+      CRM_API_DB_URL: postgresql://crm:${POSTGRES_PASSWORD}@postgres/crm
+      CRM_API_SCENARIO_DIR: /app/scenarios/acme_crm
+    depends_on:
+      postgres: {condition: service_healthy}
+
+  train:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: prediction-service}}
+    image: crm-copilot/prediction:dev
+    command: ["prediction-service", "train", "--if-missing"]
+    restart: "no"
+    environment:
+      PREDICTION_MODEL_DIR: /data/models
+      PREDICTION_SCENARIO_DIR: /app/scenarios/acme_crm
+    volumes: [models:/data/models]
+    mem_limit: 1g
+
+  index:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: rag-service}}
+    image: crm-copilot/rag:dev
+    profiles: [ai, chat]
+    entrypoint: ["sh", "-c"]
+    command: ["rag-service index --scenario acme_crm --if-missing && rag-service index --scenario course_docs --if-missing"]
+    restart: "no"
+    environment: &rag-env
+      RAG_QDRANT_URL: http://qdrant:6333
+      RAG_SCENARIOS_DIR: /app/scenarios
+      RAG_CACHE_DIR: /data/hf  # the embedding model, downloaded once into a volume
+    volumes: [hf-cache:/data/hf]
+    depends_on:
+      qdrant: {condition: service_healthy}
+    mem_limit: 1g
+
+  # ── Domain ──────────────────────────────────────────────────────────────────
+  crm-api:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: crm-insight}}
+    image: crm-copilot/crm-api:dev
+    command: ["crm-insight", "serve"]
+    environment:
+      CRM_API_HOST: 0.0.0.0
+      CRM_API_DB_URL: postgresql://crm:${POSTGRES_PASSWORD}@postgres/crm
+      CRM_API_PROMPTS_DIR: /app/prompts/crm-api
+      CRM_API_PREDICTION_URL: http://prediction:8101
+      CRM_API_GATEWAY_URL: http://llm-gateway:8103
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8100/readyz', timeout=2)"]
+      <<: *health
+    # Not prediction or llm-gateway: crm-api starts without them and falls back (module 11).
+    depends_on:
+      postgres: {condition: service_healthy}
+      seed: {condition: service_completed_successfully}
+    mem_limit: 256m
+
+  # ── AI ──────────────────────────────────────────────────────────────────────
+  prediction:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: prediction-service}}
+    image: crm-copilot/prediction:dev
+    command: ["prediction-service", "serve"]
+    environment:
+      PREDICTION_HOST: 0.0.0.0
+      PREDICTION_MODEL_DIR: /data/models
+    volumes: [models:/data/models:ro]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8101/readyz', timeout=2)"]
+      <<: *health
+    depends_on:
+      train: {condition: service_completed_successfully}
+    mem_limit: 512m
+
+  llm-gateway:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: llm-gateway}}
+    image: crm-copilot/llm-gateway:dev
+    profiles: [ai, chat]
+    command: ["llm-gateway", "serve"]
+    environment:
+      LLM_GATEWAY_HOST: 0.0.0.0
+      LLM_GATEWAY_PROVIDER: ${LLM_PROVIDER:-fake}
+      LLM_GATEWAY_ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}  # the only service that gets it
+      LLM_GATEWAY_OLLAMA_URL: http://host.docker.internal:11434
+      LLM_GATEWAY_MODEL_DEFAULT: ${LLM_MODEL_DEFAULT:-}
+      LLM_GATEWAY_MODEL_FAST: ${LLM_MODEL_FAST:-}
+    extra_hosts: ["host.docker.internal:host-gateway"]  # Ollama on your machine, if you use it
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8103/healthz', timeout=2)"]
+      <<: *health
+    mem_limit: 256m
+
+  rag:
+    <<: *service
+    build: {<<: *build, args: {LAB: 11-microservices, PACKAGE: rag-service}}
+    image: crm-copilot/rag:dev
+    profiles: [ai, chat]
+    command: ["rag-service", "serve"]
+    environment:
+      <<: *rag-env
+      RAG_HOST: 0.0.0.0
+      RAG_GATEWAY_URL: http://llm-gateway:8103
+      RAG_PROMPT_PATH: /app/prompts/answer.md
+    volumes: [hf-cache:/data/hf]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8102/readyz', timeout=2)"]
+      <<: *health
+    depends_on:
+      qdrant: {condition: service_healthy}
+      index: {condition: service_completed_successfully}
+    mem_limit: 768m
+
+  # ── Apps ────────────────────────────────────────────────────────────────────
+  crm-mcp:
+    <<: *service
+    build: {<<: *build, args: {LAB: 12-docker-compose-app, PACKAGE: copilot-mcp}}
+    image: crm-copilot/mcp:dev
+    profiles: [ai, chat]
+    command: ["crm-mcp"]
+    environment: &mcp-env
+      MCP_HOST: 0.0.0.0
+      MCP_CRM_API_URL: http://crm-api:8100
+      MCP_RAG_URL: http://rag:8102
+      MCP_COURSE_DIR: /app
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8001), 2)"]
+      <<: *health
+    depends_on:
+      crm-api: {condition: service_healthy}
+    mem_limit: 192m
+
+  course-mcp:
+    <<: *service
+    build: {<<: *build, args: {LAB: 12-docker-compose-app, PACKAGE: copilot-mcp}}
+    image: crm-copilot/mcp:dev
+    profiles: [ai, chat]
+    command: ["course-mcp"]
+    environment: *mcp-env
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8002), 2)"]
+      <<: *health
+    depends_on:
+      crm-api: {condition: service_healthy}
+    mem_limit: 192m
+
+  web:
+    <<: *service
+    build: {<<: *build, args: {LAB: 12-docker-compose-app, PACKAGE: crm-web}}
+    image: crm-copilot/web:dev
+    command: ["crm-web", "serve"]
+    environment:
+      WEB_HOST: 0.0.0.0
+      WEB_CRM_API_URL: http://crm-api:8100
+      WEB_RAG_URL: http://rag:8102
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8104/healthz', timeout=2)"]
+      <<: *health
+    depends_on:
+      crm-api: {condition: service_healthy}
+    mem_limit: 192m
+
+  chat:
+    image: ghcr.io/open-webui/open-webui:v0.12.5@sha256:03443b8de6b617da9d900edd09b4bf1cb0ddbfdcba6afb42c548336a0b821ded
+    profiles: [chat]
+    restart: unless-stopped
+    environment:
+      WEBUI_URL: http://chat.localhost:8080
+      WEBUI_AUTH: "False"  # one user on your laptop; module 15 adds sign-in
+      WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?run make setup to create .env}
+      ENABLE_PERSISTENT_CONFIG: "false"  # this file is the configuration, not the app's database
+      ENABLE_OLLAMA_API: "false"
+      OPENAI_API_BASE_URLS: http://llm-gateway:8103/v1  # the gateway's OpenAI-compatible door
+      OPENAI_API_KEYS: chat  # not a secret: the gateway uses it as the client name (its budget)
+      DEFAULT_MODELS: default
+      RAG_EMBEDDING_ENGINE: openai  # Open WebUI's own document RAG is not used here: skip its model download
+      HF_HUB_OFFLINE: "1"
+      ENABLE_VERSION_UPDATE_CHECK: "false"
+      ANONYMIZED_TELEMETRY: "false"
+      DO_NOT_TRACK: "true"
+      TOOL_SERVER_CONNECTIONS: >-
+        [{"type": "mcp", "url": "http://crm-mcp:8001/mcp", "path": "", "auth_type": "none", "key": "",
+          "config": {"enable": true, "access_grants": [{"principal_type": "user", "principal_id": "*", "permission": "read"}]},
+          "info": {"id": "crm", "name": "Acme CRM", "description": "Customers, churn risk, tasks and the knowledge base"}},
+         {"type": "mcp", "url": "http://course-mcp:8002/mcp", "path": "", "auth_type": "none", "key": "",
+          "config": {"enable": true, "access_grants": [{"principal_type": "user", "principal_id": "*", "permission": "read"}]},
+          "info": {"id": "course", "name": "AI Open Training", "description": "Search and read this course"}}]
+    volumes: [chat-data:/app/backend/data]
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://127.0.0.1:8080/health"]
+      <<: *health
+      start_period: 60s
+    depends_on:
+      llm-gateway: {condition: service_healthy}
+      crm-mcp: {condition: service_healthy}
+      course-mcp: {condition: service_healthy}
+    mem_limit: 1536m
+
+  # ── Edge ────────────────────────────────────────────────────────────────────
+  proxy:
+    image: caddy:2.11-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports: ["${PROXY_PORT:-8080}:80"]
+    volumes: [./Caddyfile:/etc/caddy/Caddyfile:ro]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:2019/config/"]  # Caddy's admin API, inside the container
+      <<: *health
+    depends_on:
+      web: {condition: service_healthy}
+    mem_limit: 64m
+
+volumes:
+  pg-data:
+  qdrant-data:
+  models:
+  hf-cache:
+  chat-data:

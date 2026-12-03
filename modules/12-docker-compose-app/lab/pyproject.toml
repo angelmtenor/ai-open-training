@@ -1,0 +1,57 @@
+# Module 12 lab: the two new services (web, the MCP servers) and the Compose stack that runs everything.
+# The other services are module 11's, unchanged: the Dockerfile builds them from module 11's workspace.
+[project]
+name = "crm-copilot-stack"
+version = "0.1.0"
+description = "Module 12 lab: the whole CRM Copilot in Docker Compose."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["crm-web", "copilot-mcp"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["services/*"]
+
+[tool.uv.sources]
+crm-web = { workspace = true }
+copilot-mcp = { workspace = true }
+
+[dependency-groups]
+dev = ["httpx2>=2.17", "pyrefly>=0.53", "pytest>=8.3", "pytest-cov>=6.1", "pyyaml>=6.0", "ruff>=0.16", "types-pyyaml>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path", "fastapi.Form"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["crm_web", "copilot_mcp"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["services/*/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["services", "tests"]
+addopts = [
+    "-q",
+    "--import-mode=importlib",
+    "--cov=crm_web",
+    "--cov=copilot_mcp",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]

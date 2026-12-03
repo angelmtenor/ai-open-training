@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block main %}
+<div class="card">
+  <form method="get" action="/">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search by name" aria-label="Search by name">
+    <button>Search</button>
+  </form>
+</div>
+<div class="card">
+  <table>
+    <thead><tr><th>Customer</th><th>Plan</th><th class="num">Seats</th><th class="num">MRR</th><th>Account manager</th></tr></thead>
+    <tbody>
+    {% for c in customers %}
+      <tr>
+        <td><a href="/customers/{{ c.customer_id }}">{{ c.name }}</a> <span class="muted">{{ c.customer_id }}</span></td>
+        <td>{{ c.plan }}</td>
+        <td class="num">{{ c.seats }}</td>
+        <td class="num">€{{ "{:,.0f}".format(c.mrr_eur) }}</td>
+        <td>{{ c.account_manager }}</td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="muted">No customers match “{{ q }}”.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

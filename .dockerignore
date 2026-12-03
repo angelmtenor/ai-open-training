@@ -10,3 +10,6 @@
 .git
 docs
 assessment
+!assessment/README.md
+**/.cache
+modules/04-ml-scripts/lab/data

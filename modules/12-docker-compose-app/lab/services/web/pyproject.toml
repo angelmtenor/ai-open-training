@@ -1,0 +1,20 @@
+[project]
+name = "crm-web"
+version = "0.1.0"
+description = "web: the CRM Copilot's pages — customers, churn risk, the insight and the knowledge base."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["fastapi>=0.115", "jinja2>=3.1", "pydantic-settings>=2.9", "python-multipart>=0.0.20", "servicekit", "uvicorn>=0.34"]
+
+[tool.uv.sources]
+servicekit = { path = "../../../../11-microservices/lab/shared/servicekit", editable = true }
+
+[project.scripts]
+crm-web = "crm_web.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/crm_web"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

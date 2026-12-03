@@ -1,0 +1,37 @@
+# The single door from outside (module 09: the edge layer). One port, three sites by host name.
+# Browsers and curl resolve *.localhost to your own machine: no /etc/hosts changes needed.
+:80 {
+	log {
+		output stdout
+		format json
+	}
+
+	@chat host chat.localhost
+	handle @chat {
+		reverse_proxy chat:8080
+	}
+
+	@api host api.localhost
+	handle @api {
+		reverse_proxy crm-api:8100
+	}
+
+	# Module 14 adds Grafana (until then this site answers 502).
+	@grafana host grafana.localhost
+	handle @grafana {
+		reverse_proxy lgtm:3000
+	}
+
+	# Module 13 adds the model registry (until then this site answers 502). MLflow only accepts
+	# known Host headers (DNS-rebinding protection), so the proxy sends it the name it expects.
+	@mlflow host mlflow.localhost
+	handle @mlflow {
+		reverse_proxy mlflow:5000 {
+			header_up Host mlflow:5000
+		}
+	}
+
+	handle {
+		reverse_proxy web:8104
+	}
+}
