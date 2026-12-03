@@ -1,0 +1,28 @@
+[project]
+name = "prediction-service"
+version = "0.1.0"
+description = "prediction: churn risk with SHAP reasons for one customer, from the module 04 LightGBM model."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "crm-churn",   # module 04: the feature builder and the training job
+    "crm-data",    # module 03: the pipeline that builds the gold table the job trains on
+    "fastapi>=0.115",
+    "joblib>=1.4",
+    "polars>=1.20",
+    "pydantic-settings>=2.9",
+    "servicekit",
+    "uvicorn>=0.34",
+]
+
+[tool.uv.sources]
+crm-churn = { path = "../../../../04-ml-scripts/lab", editable = true }
+crm-data = { path = "../../../../03-data-scripts/lab", editable = true }
+servicekit = { workspace = true }
+
+[project.scripts]
+prediction-service = "prediction_service.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

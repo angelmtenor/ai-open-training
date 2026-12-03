@@ -1,0 +1,64 @@
+# Module 11 lab: four services in one uv workspace.
+# One lock file and one .venv for the whole lab, but each service is its own package with its own
+# dependencies, so module 12 can build one small image per service (`uv sync --package <name>`).
+[project]
+name = "crm-copilot-services"
+version = "0.1.0"
+description = "Module 11 lab: crm-api, prediction, llm-gateway and rag as services that call each other."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = ["servicekit", "prediction-service", "llm-gateway", "rag-service", "crm-insight"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["shared/*", "services/*"]
+
+[tool.uv.sources]
+servicekit = { workspace = true }
+prediction-service = { workspace = true }
+llm-gateway = { workspace = true }
+rag-service = { workspace = true }
+crm-insight = { workspace = true }
+
+[dependency-groups]
+dev = ["httpx2>=2.17", "pyrefly>=0.53", "pytest>=8.3", "pytest-cov>=6.1", "ruff>=0.16"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213", "S301"]  # S301: prediction loads the model bundle it trained itself (module 04)
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Path"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["prediction_service", "llm_gateway", "rag_service", "crm_insight"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["shared/*/src", "services/*/src"]
+
+[tool.pytest.ini_options]
+testpaths = ["shared", "services", "tests"]
+addopts = [
+    "-q",
+    "--import-mode=importlib",  # several services have a tests/ folder: no package-name clashes
+    "--cov=servicekit",
+    "--cov=prediction_service",
+    "--cov=llm_gateway",
+    "--cov=rag_service",
+    "--cov=crm_insight",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]

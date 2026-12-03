@@ -1,0 +1,28 @@
+[project]
+name = "crm-insight"
+version = "0.2.0"
+description = "crm-api, version 2: module 10's service plus GET /customers/{id}/insight, which calls prediction and llm-gateway."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "crm-api",     # module 10: the app, the database and the seed job, imported and extended
+    "acme-crm",
+    "crm-data",
+    "fastapi>=0.115",
+    "pydantic-settings>=2.9",
+    "servicekit",
+    "uvicorn>=0.34",
+]
+
+[tool.uv.sources]
+crm-api = { path = "../../../../10-first-microservice/lab", editable = true }
+acme-crm = { path = "../../../../01-python-tooling/lab", editable = true }
+crm-data = { path = "../../../../03-data-scripts/lab", editable = true }
+servicekit = { workspace = true }
+
+[project.scripts]
+crm-insight = "crm_insight.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

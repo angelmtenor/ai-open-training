@@ -1,0 +1,20 @@
+[project]
+name = "servicekit"
+version = "0.1.0"
+description = "What every CRM Copilot service shares: JSON logs with a request id, and a careful HTTP client."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "httpx>=0.28",
+    "starlette>=0.46",
+    # Module 14: OpenTelemetry. Off unless OTEL_* variables are set and the service is started with
+    # `opentelemetry-instrument` (see modules/14-observability).
+    "opentelemetry-distro>=0.60b0",
+    "opentelemetry-exporter-otlp-proto-http>=1.39",
+    "opentelemetry-instrumentation-fastapi>=0.60b0",
+    "opentelemetry-instrumentation-httpx>=0.60b0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

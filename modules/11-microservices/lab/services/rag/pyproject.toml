@@ -1,0 +1,27 @@
+[project]
+name = "rag-service"
+version = "0.1.0"
+description = "rag: search and cited answers over a scenario's documents, with module 06's retrieval."
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "crm-rag",     # module 06: chunking, hybrid search and the answer prompt
+    "crm-llm",
+    "fastapi>=0.115",
+    "pydantic-settings>=2.9",
+    "qdrant-client>=1.15",  # the vector database, from module 12 (RAG_QDRANT_URL)
+    "servicekit",
+    "uvicorn>=0.34",
+]
+
+[tool.uv.sources]
+crm-rag = { path = "../../../../06-rag-scripts/lab", editable = true }
+crm-llm = { path = "../../../../05-llm-scripts/lab", editable = true }
+servicekit = { workspace = true }
+
+[project.scripts]
+rag-service = "rag_service.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
