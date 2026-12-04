@@ -30,6 +30,11 @@ class Settings(BaseSettings):
     # Circuit breaker, per dependency: open after this many failures in a row, for this many seconds.
     breaker_threshold: int = 3
     breaker_cooldown: float = 15.0
+    # Module 15: bearer tokens. Empty issuer = no check (modules 10 to 14).
+    auth_issuer: str = ""
+    auth_jwks_url: str = ""
+    auth_audience: str = "crm-api"
+    auth_role: str = "crm-reader"
 
 
 @lru_cache

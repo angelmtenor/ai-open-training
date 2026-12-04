@@ -6,6 +6,7 @@ requires-python = ">=3.12"
 license = { text = "MIT" }
 dependencies = [
     "httpx>=0.28",
+    "pyjwt[crypto]>=2.10",  # module 15: check bearer tokens (off unless configured)
     "starlette>=0.46",
     # Module 14: OpenTelemetry. Off unless OTEL_* variables are set and the service is started with
     # `opentelemetry-instrument` (see modules/14-observability).

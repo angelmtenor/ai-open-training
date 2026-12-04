@@ -96,9 +96,14 @@ class ServiceClient:
         caller: str = "",
         breaker: CircuitBreaker | None = None,
         transport: httpx.BaseTransport | None = None,
+        auth: Callable[[], str | None] | None = None,
     ) -> None:
-        """`caller` goes out as `X-Client-ID`, so the other side knows who is asking."""
-        self.service, self.retries, self.backoff = service, retries, backoff
+        """`caller` goes out as `X-Client-ID`, so the other side knows who is asking.
+
+        `auth` returns the bearer token to send, if any (module 15): `servicekit.auth.forward_token`
+        passes the user's token on, a `servicekit.auth.ClientCredentials` gets the service's own.
+        """
+        self.service, self.retries, self.backoff, self.auth = service, retries, backoff, auth
         self.breaker = breaker or CircuitBreaker()
         headers = {"X-Client-ID": caller} if caller else {}
         self.http = httpx.Client(base_url=base_url, timeout=timeout, headers=headers, transport=transport)
@@ -144,6 +149,9 @@ class ServiceClient:
             request_id = REQUEST_ID.get()
             # Outside a request (a job, an MCP tool call) there is no id: let the other side make one.
             headers = {"X-Request-ID": request_id} if request_id != "-" else {}
+            token = self.auth() if self.auth else None
+            if token:
+                headers["Authorization"] = f"Bearer {token}"
             response = self.http.request(method, path, headers=headers, **kwargs)
         except httpx.ConnectError:
             return None, "connection refused", True

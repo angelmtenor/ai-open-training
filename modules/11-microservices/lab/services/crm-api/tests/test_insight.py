@@ -150,3 +150,21 @@ def test_cli(monkeypatch, tmp_path, capsys):
     assert calls[0] == tmp_path / "crm.db"
     assert json.loads(capsys.readouterr().out)["info"]["version"] == "0.2.0"
     assert calls[1]["port"] == 8100
+
+
+def test_with_an_issuer_set_every_data_endpoint_needs_a_token(seeded_db):
+    # Module 15 turns auth on with settings. The probes and the docs stay open; data does not.
+    settings = Settings(
+        db_path=seeded_db, scenario_dir=SCENARIO, auth_issuer="http://kc/realms/acme", auth_jwks_url="http://kc/certs"
+    )
+    prediction, gateway = FakeService(PREDICTION), FakeService(llm_reply("x"))
+    api = create_app(settings, prediction.client("prediction"), gateway.client("llm-gateway"))
+    with TestClient(api) as c:
+        assert c.get("/healthz").status_code == 200
+        assert c.get("/openapi.json").status_code == 200
+        for path in ("/customers", "/customers/C0754", "/customers/C0754/insight", "/tasks?customer_id=C0754"):
+            r = c.get(path)
+            assert r.status_code == 401, path
+            assert r.json() == {"detail": "missing bearer token"}
+        assert c.post("/tasks", json={}).status_code == 401
+    assert prediction.requests == []  # rejected before any work

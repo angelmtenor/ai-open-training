@@ -14,7 +14,7 @@ from typing import Annotated
 from crm_api.app import NOT_FOUND, CustomerId, Db, load_customer
 from crm_api.app import create_app as create_base_app
 from fastapi import FastAPI, Query
-from servicekit import CircuitBreaker, RequestIdMiddleware, ServiceClient
+from servicekit import CircuitBreaker, RequestIdMiddleware, ServiceClient, TokenAuthMiddleware, TokenVerifier
 
 from crm_insight import __version__
 from crm_insight.config import Settings, get_settings
@@ -52,6 +52,11 @@ def create_app(
         gateway.close()
 
     app.router.lifespan_context = lifespan
+    if settings.auth_issuer:  # module 15: every endpoint but the probes and the docs needs a token
+        verifier = TokenVerifier(
+            settings.auth_issuer, settings.auth_audience, settings.auth_jwks_url, settings.auth_role
+        )
+        app.add_middleware(TokenAuthMiddleware, verifier=verifier)
     # Outermost: it sets the request id before module 10's logging middleware reads it.
     app.add_middleware(RequestIdMiddleware, access_log=False)
     template = Template((settings.prompts_dir / "insight.md").read_text(encoding="utf-8"))

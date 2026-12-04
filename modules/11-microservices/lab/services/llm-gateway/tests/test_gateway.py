@@ -168,3 +168,20 @@ def test_cli_serve(monkeypatch):
     monkeypatch.setattr("uvicorn.run", lambda app, **kw: calls.append(kw))
     assert cli.main(["serve"]) == 0
     assert calls[0]["port"] == 8103
+
+
+def test_the_key_can_come_from_a_secret_file(tmp_path, monkeypatch):
+    # Module 15: Docker mounts the key as /run/secrets/anthropic_api_key, not as an environment variable.
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("LLM_GATEWAY_ANTHROPIC_API_KEY", raising=False)
+    (tmp_path / "anthropic_api_key").write_text("sk-test-from-file\n")
+    s = Settings(_env_file=None, _secrets_dir=tmp_path)
+    assert s.anthropic_api_key is not None
+    assert s.anthropic_api_key.get_secret_value() == "sk-test-from-file"
+
+
+def test_an_empty_key_is_no_key(tmp_path, monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("LLM_GATEWAY_ANTHROPIC_API_KEY", raising=False)
+    (tmp_path / "anthropic_api_key").write_text("")
+    assert Settings(_env_file=None, _secrets_dir=tmp_path).anthropic_api_key is None
