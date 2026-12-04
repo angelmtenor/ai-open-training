@@ -1,0 +1,112 @@
+{
+  "realm": "acme",
+  "displayName": "Acme Cloud",
+  "enabled": true,
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 300,
+  "ssoSessionIdleTimeout": 3600,
+  "roles": {
+    "realm": [
+      {"name": "crm-reader", "description": "Read customers, insights and tasks"},
+      {"name": "crm-writer", "description": "Create and change tasks"}
+    ]
+  },
+  "users": [
+    {
+      "username": "alex",
+      "firstName": "Alex",
+      "lastName": "Analyst",
+      "email": "alex@acme.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{"type": "password", "value": "${DEMO_PASSWORD}", "temporary": false}],
+      "realmRoles": ["crm-reader"]
+    },
+    {
+      "username": "morgan",
+      "firstName": "Morgan",
+      "lastName": "Manager",
+      "email": "morgan@acme.example",
+      "emailVerified": true,
+      "enabled": true,
+      "credentials": [{"type": "password", "value": "${DEMO_PASSWORD}", "temporary": false}],
+      "realmRoles": ["crm-reader", "crm-writer"]
+    },
+    {
+      "username": "service-account-crm-mcp",
+      "enabled": true,
+      "serviceAccountClientId": "crm-mcp",
+      "realmRoles": ["crm-reader", "crm-writer"]
+    },
+    {
+      "username": "service-account-crm-cli",
+      "enabled": true,
+      "serviceAccountClientId": "crm-cli",
+      "realmRoles": ["crm-reader"]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "crm-web",
+      "name": "CRM Copilot web app (through oauth2-proxy)",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${WEB_CLIENT_SECRET}",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": ["http://localhost:${PROXY_PORT}/oauth2/callback"],
+      "webOrigins": ["http://localhost:${PROXY_PORT}"],
+      "attributes": {
+        "pkce.code.challenge.method": "S256",
+        "post.logout.redirect.uris": "http://localhost:${PROXY_PORT}/*"
+      },
+      "protocolMappers": [
+        {
+          "name": "audience crm-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {"included.custom.audience": "crm-api", "access.token.claim": "true", "id.token.claim": "false"}
+        }
+      ]
+    },
+    {
+      "clientId": "crm-mcp",
+      "name": "CRM MCP server (calls crm-api as itself)",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${MCP_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience crm-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {"included.custom.audience": "crm-api", "access.token.claim": "true", "id.token.claim": "false"}
+        }
+      ]
+    },
+    {
+      "clientId": "crm-cli",
+      "name": "You, with curl (make token)",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${CLI_CLIENT_SECRET}",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audience crm-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {"included.custom.audience": "crm-api", "access.token.claim": "true", "id.token.claim": "false"}
+        }
+      ]
+    }
+  ]
+}

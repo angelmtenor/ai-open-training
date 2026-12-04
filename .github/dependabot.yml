@@ -1,0 +1,14 @@
+# Dependabot opens a pull request when something we pin has a newer version (module 15).
+# The pipeline then tests, scans and evaluates the update like any other change.
+version: 2
+updates:
+  - package-ecosystem: github-actions  # the actions in .github/workflows, pinned by commit
+    directory: /
+    schedule: {interval: monthly}
+    groups:
+      actions: {patterns: ["*"]}
+  - package-ecosystem: docker  # the python base image of the services, pinned by digest
+    directories: [/modules/10-first-microservice/lab, /modules/12-docker-compose-app/lab]
+    schedule: {interval: monthly}
+    groups:
+      base-images: {patterns: ["*"]}

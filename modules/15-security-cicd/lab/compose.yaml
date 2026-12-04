@@ -1,0 +1,79 @@
+# Module 15 — module 12's CRM Copilot, secured.
+#
+#   make up        module 12's core + ai profiles, with sign-in, tokens and the LLM key as a secret
+#   make token     a token for curl (the crm-cli client)
+#
+# Open http://localhost:8080: you are sent to Keycloak's sign-in page first.
+
+name: crm-copilot
+
+include:
+  - path:
+      - ../../12-docker-compose-app/lab/compose.yaml
+      - compose.security.yaml  # merged on top: tokens, sign-in, the key as a secret
+    env_file:
+      - ../../12-docker-compose-app/lab/.env
+      - .env
+
+services:
+  keycloak:  # the identity provider: users, roles, clients; signs the tokens
+    image: quay.io/keycloak/keycloak:26.8.2@sha256:7e66a96e4739239070aeaf72e4c5decf0f7f682cfc725b9f7ea2b336eaba38b3
+    restart: unless-stopped
+    # start-dev: HTTP, an in-memory-like file database, no build step. For a laptop, not production.
+    # --import-realm loads keycloak/acme-realm.json at start: the realm file IS the configuration.
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD:?run make setup}
+      KC_HOSTNAME: http://auth.localhost:${PROXY_PORT:-8080}  # the URL browsers use, and the token issuer
+      KC_HOSTNAME_BACKCHANNEL_DYNAMIC: "true"  # containers may call it as http://keycloak:8080
+      KC_HEALTH_ENABLED: "true"
+      # Read by the realm file's ${...} placeholders, so no secret is written in it.
+      PROXY_PORT: ${PROXY_PORT:-8080}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:?run make setup}
+      WEB_CLIENT_SECRET: ${WEB_CLIENT_SECRET:?run make setup}
+      MCP_CLIENT_SECRET: ${MCP_CLIENT_SECRET:?run make setup}
+      CLI_CLIENT_SECRET: ${CLI_CLIENT_SECRET:?run make setup}
+    volumes:
+      - ./keycloak/acme-realm.json:/opt/keycloak/data/import/acme-realm.json:ro
+    healthcheck:  # the image has no curl: a raw HTTP request on the management port
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/9000 && printf 'GET /health/ready HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 5s
+      timeout: 3s
+      retries: 60
+      start_period: 20s
+    mem_limit: 768m
+
+  signin:  # oauth2-proxy: no page of the web app without signing in
+    image: quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048
+    restart: unless-stopped
+    environment:
+      OAUTH2_PROXY_HTTP_ADDRESS: 0.0.0.0:4180
+      OAUTH2_PROXY_UPSTREAMS: http://web:8104
+      OAUTH2_PROXY_PROVIDER: oidc
+      OAUTH2_PROXY_PROVIDER_DISPLAY_NAME: Acme Cloud
+      OAUTH2_PROXY_CLIENT_ID: crm-web
+      OAUTH2_PROXY_CLIENT_SECRET: ${WEB_CLIENT_SECRET:?run make setup}
+      OAUTH2_PROXY_CODE_CHALLENGE_METHOD: S256
+      OAUTH2_PROXY_SCOPE: openid profile email
+      # The browser is sent to auth.localhost; the proxy itself talks to keycloak:8080. With two
+      # different URLs, OIDC discovery cannot be used: the endpoints are listed one by one.
+      OAUTH2_PROXY_OIDC_ISSUER_URL: http://auth.localhost:${PROXY_PORT:-8080}/realms/acme
+      OAUTH2_PROXY_SKIP_OIDC_DISCOVERY: "true"
+      OAUTH2_PROXY_LOGIN_URL: http://auth.localhost:${PROXY_PORT:-8080}/realms/acme/protocol/openid-connect/auth
+      OAUTH2_PROXY_REDEEM_URL: http://keycloak:8080/realms/acme/protocol/openid-connect/token
+      OAUTH2_PROXY_OIDC_JWKS_URL: http://keycloak:8080/realms/acme/protocol/openid-connect/certs
+      OAUTH2_PROXY_REDIRECT_URL: http://localhost:${PROXY_PORT:-8080}/oauth2/callback
+      OAUTH2_PROXY_EMAIL_DOMAINS: "*"
+      OAUTH2_PROXY_PASS_ACCESS_TOKEN: "true"  # the web app gets the user's token (X-Forwarded-Access-Token)
+      OAUTH2_PROXY_SKIP_PROVIDER_BUTTON: "true"
+      OAUTH2_PROXY_REVERSE_PROXY: "true"
+      OAUTH2_PROXY_COOKIE_SECRET: ${COOKIE_SECRET:?run make setup}
+      OAUTH2_PROXY_COOKIE_SECURE: "false"  # plain HTTP on your laptop; always true behind HTTPS
+      OAUTH2_PROXY_COOKIE_EXPIRE: 1h
+      OAUTH2_PROXY_COOKIE_REFRESH: 4m  # the access token lives 5 minutes: refresh it before
+      OAUTH2_PROXY_WHITELIST_DOMAINS: auth.localhost:${PROXY_PORT:-8080}  # allowed after sign-out
+    depends_on:
+      keycloak: {condition: service_healthy}
+      web: {condition: service_healthy}
+    mem_limit: 64m

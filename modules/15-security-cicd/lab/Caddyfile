@@ -1,0 +1,29 @@
+# Module 15's edge: module 12's Caddyfile with two changes.
+#   1. The web app is reached only through oauth2-proxy (`signin`), which signs the user in first.
+#   2. auth.localhost is Keycloak, the identity provider: its login page and its token endpoint.
+# crm-api (api.localhost) checks the token itself, so it needs no proxy in front.
+:80 {
+	log {
+		output stdout
+		format json
+	}
+
+	@auth host auth.localhost
+	handle @auth {
+		reverse_proxy keycloak:8080
+	}
+
+	@api host api.localhost
+	handle @api {
+		reverse_proxy crm-api:8100
+	}
+
+	@grafana host grafana.localhost
+	handle @grafana {
+		reverse_proxy lgtm:3000
+	}
+
+	handle {
+		reverse_proxy signin:4180
+	}
+}
