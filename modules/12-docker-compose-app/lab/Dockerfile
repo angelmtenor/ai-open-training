@@ -8,7 +8,7 @@
 # `docker compose build` passes both for each service (see compose.yaml).
 
 # ── Stage 1: build one service's virtual environment with uv ───────────────────
-FROM python:3.14-slim@sha256:c3e521df8b2b498a7a682e7e18676771cb80c6b75b8699af886b2d554ce40151 AS build
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604 AS build
 COPY --from=ghcr.io/astral-sh/uv:0.12 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy UV_PYTHON_DOWNLOADS=never UV_PROJECT_ENVIRONMENT=/app/.venv
 ARG LAB
@@ -27,7 +27,7 @@ RUN mkdir -p /docs/modules && for d in /src/modules/*/; do \
     done
 
 # ── Stage 2: the runtime image — no uv, no build tools, no source tree ─────────
-FROM python:3.14-slim@sha256:c3e521df8b2b498a7a682e7e18676771cb80c6b75b8699af886b2d554ce40151
+FROM python:3.14-slim@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
 # libgomp1: the OpenMP runtime LightGBM needs (about 1 MB; the slim base does not have it).
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --no-create-home app \
