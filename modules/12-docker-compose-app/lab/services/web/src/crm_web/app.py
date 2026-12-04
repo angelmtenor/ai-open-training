@@ -20,7 +20,15 @@ from fastapi import FastAPI, Form, Request
 from fastapi import Path as PathParam
 from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
-from servicekit import CallFailed, CircuitBreaker, RequestIdMiddleware, ServiceClient
+from servicekit import (
+    CallFailed,
+    CircuitBreaker,
+    RequestIdMiddleware,
+    ServiceClient,
+    TokenAuthMiddleware,
+    TokenVerifier,
+)
+from servicekit.auth import forward_token
 
 from crm_web import __version__
 from crm_web.config import Settings, get_settings
@@ -35,7 +43,10 @@ def create_app(
 ) -> FastAPI:
     """Build the web app. Tests pass clients on fake transports."""
     settings = settings or get_settings()
-    crm = crm or ServiceClient("crm-api", settings.crm_api_url, settings.crm_api_timeout, caller="web")
+    # The user's token goes to crm-api (it decides what they may see), and to no other service.
+    crm = crm or ServiceClient(
+        "crm-api", settings.crm_api_url, settings.crm_api_timeout, caller="web", auth=forward_token
+    )
     rag = rag or ServiceClient(
         "rag", settings.rag_url, settings.rag_timeout, retries=0, caller="web", breaker=CircuitBreaker(2, 30)
     )
@@ -47,9 +58,13 @@ def create_app(
         rag.close()
 
     app = FastAPI(title="web", version=__version__, lifespan=lifespan, docs_url=None, redoc_url=None)
+    if settings.auth_issuer:  # module 15: no page without a signed-in user
+        verifier = TokenVerifier(settings.auth_issuer, settings.auth_audience, settings.auth_jwks_url)
+        app.add_middleware(TokenAuthMiddleware, verifier=verifier, header="x-forwarded-access-token")
     app.add_middleware(RequestIdMiddleware)
 
     def page(request: Request, name: str, code: int = 200, **context: Any) -> HTMLResponse:  # noqa: ANN401
+        context = {"sign_out_url": settings.sign_out_url, **context}
         return templates.TemplateResponse(request, name, context, status_code=code)
 
     def failed(request: Request, err: CallFailed) -> HTMLResponse:

@@ -224,7 +224,7 @@ services:
     restart: unless-stopped
     environment:
       WEBUI_URL: http://chat.localhost:8080
-      WEBUI_AUTH: "False"  # one user on your laptop; module 15 adds sign-in
+      WEBUI_AUTH: "False"  # one user on your laptop; shared, it needs sign-in (OIDC, see module 15)
       WEBUI_SECRET_KEY: ${WEBUI_SECRET_KEY:?run make setup to create .env}
       ENABLE_PERSISTENT_CONFIG: "false"  # this file is the configuration, not the app's database
       ENABLE_OLLAMA_API: "false"

@@ -23,6 +23,11 @@ class Settings(BaseSettings):
     crm_api_url: str = "http://127.0.0.1:8100"
     rag_url: str = "http://127.0.0.1:8102"
     timeout: float = 20.0
+    # Module 15: crm-api wants a token. The MCP server gets its own (OAuth client credentials).
+    # Empty token URL = no token (module 12).
+    token_url: str = ""
+    client_id: str = "crm-mcp"
+    client_secret: str = ""
     course_dir: Path = REPO_ROOT  # where modules/*/README.md are, for read_module
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     log_format: Literal["text", "json"] = "json"

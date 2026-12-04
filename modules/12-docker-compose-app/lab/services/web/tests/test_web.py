@@ -155,3 +155,13 @@ def test_cli(monkeypatch):
     monkeypatch.setattr("uvicorn.run", lambda app, **kw: calls.append(kw))
     assert cli.main(["serve"]) == 0
     assert calls[0]["port"] == 8104
+
+
+def test_with_sign_in_on_no_page_without_a_token():
+    # Module 15: oauth2-proxy sits in front and passes the user's token. Without it: 401.
+    settings = Settings(auth_issuer="http://kc/realms/acme", auth_jwks_url="http://kc/certs")
+    crm = crm_ok()
+    with TestClient(create_app(settings, crm.client("crm-api"), Fake({}).client("rag"))) as c:
+        assert c.get("/healthz").status_code == 200
+        assert c.get("/").status_code == 401
+        assert c.get("/customers/C0754").status_code == 401

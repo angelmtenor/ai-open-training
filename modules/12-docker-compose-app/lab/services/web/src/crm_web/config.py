@@ -19,6 +19,12 @@ class Settings(BaseSettings):
     crm_api_timeout: float = 120.0  # web -> crm-api: 120 s (the insight may wait for the LLM)
     rag_url: str = "http://127.0.0.1:8102"
     rag_timeout: float = 60.0  # web -> rag: 60 s, then hide the knowledge-base box
+    # Module 15: oauth2-proxy signs the user in and passes their token; web checks it and sends it on
+    # to crm-api. Empty issuer = no sign-in (module 12).
+    auth_issuer: str = ""
+    auth_jwks_url: str = ""
+    auth_audience: str = "crm-api"  # the token is for crm-api: web only checks it and passes it on
+    sign_out_url: str = ""
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
     log_format: Literal["text", "json"] = "json"
 

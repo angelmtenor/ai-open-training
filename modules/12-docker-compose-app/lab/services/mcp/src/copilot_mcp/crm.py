@@ -9,9 +9,10 @@ from __future__ import annotations
 import json
 from datetime import date
 
+import httpx
 from mcp.server.mcpserver import MCPServer
 from mcp.types import ToolAnnotations
-from servicekit import CallFailed, ServiceClient, setup_logging
+from servicekit import CallFailed, ClientCredentials, ServiceClient, setup_logging
 
 from copilot_mcp.config import Settings, get_settings
 
@@ -74,10 +75,24 @@ class CrmTools:
         return json.dumps([{k: h[k] for k in ("source", "section", "text")} for h in result["hits"]])
 
 
+def crm_api_client(settings: Settings, transport: httpx.BaseTransport | None = None) -> ServiceClient:
+    """The client for crm-api. With a token URL (module 15) it gets and sends the server's own token.
+
+    The server calls as itself, with its own client id and secret (OAuth client credentials). A next
+    step would pass on the chat user's token instead, so crm-api knows which person is asking.
+    """
+    creds = None
+    if settings.token_url:
+        creds = ClientCredentials(settings.token_url, settings.client_id, settings.client_secret, transport)
+    return ServiceClient(
+        "crm-api", settings.crm_api_url, settings.timeout, caller="crm-mcp", auth=creds, transport=transport
+    )
+
+
 def build_server(settings: Settings, crm: ServiceClient | None = None, rag: ServiceClient | None = None) -> MCPServer:
     """Register every tool, marked read-only or not, so clients know which ones change data."""
     tools = CrmTools(
-        crm or ServiceClient("crm-api", settings.crm_api_url, settings.timeout, caller="crm-mcp"),
+        crm or crm_api_client(settings),
         rag or ServiceClient("rag", settings.rag_url, settings.timeout, caller="crm-mcp"),
     )
     server = MCPServer(

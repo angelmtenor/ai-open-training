@@ -100,3 +100,19 @@ def test_main_runs_streamable_http(monkeypatch):
         ("streamable-http", {"host": "127.0.0.1", "port": 8001}),
         ("streamable-http", {"host": "127.0.0.1", "port": 8002}),
     ]
+
+
+def test_with_a_token_url_crm_api_calls_carry_the_servers_own_token():
+    # Module 15: the MCP server asks the identity provider for a token (client credentials), once.
+    fake = Fake({"POST /token": {"access_token": "t1", "expires_in": 300}, "GET /customers": []})
+    client = crm.crm_api_client(Settings(token_url="http://kc/token", client_secret="s"), httpx.MockTransport(fake))
+    client.get("/customers")
+    client.get("/customers")
+    assert [r.url.path for r in fake.requests] == ["/token", "/customers", "/customers"]
+    assert fake.requests[1].headers["authorization"] == "Bearer t1"
+
+
+def test_without_a_token_url_no_token_is_sent():
+    fake = Fake({"GET /customers": []})
+    crm.crm_api_client(Settings(), httpx.MockTransport(fake)).get("/customers")
+    assert "authorization" not in fake.requests[0].headers

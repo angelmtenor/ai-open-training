@@ -12,6 +12,8 @@
     header { background: #fff; border-bottom: 1px solid var(--line); padding: .8rem 1.5rem; display: flex; gap: 1.5rem; align-items: baseline; }
     header a { color: var(--fg); text-decoration: none; font-weight: 600; }
     header nav a { font-weight: 400; color: var(--muted); }
+    header .user { margin-left: auto; color: var(--muted); font-size: .9rem; }
+    header .user a { font-weight: 400; color: var(--muted); text-decoration: underline; }
     main { max-width: 960px; margin: 1.5rem auto; padding: 0 1.5rem; }
     .card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
     table { width: 100%; border-collapse: collapse; }
@@ -33,6 +35,9 @@
   <header>
     <a href="/">CRM Copilot</a>
     <nav><a href="/">Customers</a></nav>
+    {% if request.state.claims %}
+    <span class="user">{{ request.state.claims.get("preferred_username", "") }}{% if sign_out_url %} · <a href="{{ sign_out_url }}">Sign out</a>{% endif %}</span>
+    {% endif %}
   </header>
   <main>{% block main %}{% endblock %}</main>
 </body>
