@@ -1,0 +1,56 @@
+# web: stateless, two replicas. It calls crm-api and rag by their Service names, as in Compose.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  selector: {app: web}
+  ports: [{name: http, port: 8104}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: web}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: web}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: web
+          image: crm-copilot/web:dev
+          command: [crm-web, serve]
+          env:
+            - {name: WEB_HOST, value: 0.0.0.0}
+            - {name: WEB_CRM_API_URL, value: "http://crm-api:8100"}
+            - {name: WEB_RAG_URL, value: "http://rag:8102"}  # not in the lite profile: the page hides the box
+          ports: [{containerPort: 8104}]
+          lifecycle:
+            preStop: {sleep: {seconds: 5}}  # keep serving while the endpoints update
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8104}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8104}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 192Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

@@ -1,0 +1,84 @@
+# prediction: the churn model. It needs a trained model on its volume before it can serve.
+# Kubernetes has no `depends_on`: an init container runs to the end before the service starts.
+# Here it trains the model if there is none yet (module 12's train job, `--if-missing`).
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: models
+spec:
+  accessModes: [ReadWriteOnce]  # one node can mount it (k3d has one): the service and the retrain job
+  resources:
+    requests: {storage: 1Gi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prediction
+spec:
+  selector: {app: prediction}
+  ports: [{name: http, port: 8101}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prediction
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: prediction}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: prediction}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      initContainers:
+        - name: train
+          image: crm-copilot/prediction:dev
+          command: [prediction-service, train, --if-missing]
+          env:
+            - {name: PREDICTION_MODEL_DIR, value: /data/models}
+            - {name: PREDICTION_SCENARIO_DIR, value: /app/scenarios/acme_crm}
+          resources:
+            requests: {cpu: 250m, memory: 256Mi}
+            limits: {memory: 1Gi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: models, mountPath: /data/models}, {name: tmp, mountPath: /tmp}]
+      containers:
+        - name: prediction
+          image: crm-copilot/prediction:dev
+          command: [prediction-service, serve]
+          env:
+            - {name: PREDICTION_HOST, value: 0.0.0.0}
+            - {name: PREDICTION_MODEL_DIR, value: /data/models}
+          ports: [{containerPort: 8101}]
+          lifecycle:
+            preStop: {sleep: {seconds: 5}}  # keep serving while the endpoints update
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8101}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8101}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 192Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: models, mountPath: /data/models, readOnly: true}, {name: tmp, mountPath: /tmp}]
+      volumes:
+        - {name: models, persistentVolumeClaim: {claimName: models}}
+        - {name: tmp, emptyDir: {}}

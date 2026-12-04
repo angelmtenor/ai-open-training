@@ -1,0 +1,8 @@
+# Retrieval: the vector database, the rag service (which indexes the documents first, in an init
+# container) and the course MCP server.
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - qdrant.yaml
+  - rag.yaml
+  - course-mcp.yaml

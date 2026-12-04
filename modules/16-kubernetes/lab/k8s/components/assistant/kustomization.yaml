@@ -1,0 +1,14 @@
+# The assistant: the LLM gateway and the CRM MCP server (module 07's tools, over HTTP).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - llm-gateway.yaml
+  - crm-mcp.yaml
+# Settings that are not secret: a ConfigMap. The name gets a hash of the content, so changing a
+# value here rolls out new gateway pods (an edited ConfigMap alone would not restart them).
+configMapGenerator:
+  - name: llm-settings
+    literals:
+      - LLM_GATEWAY_PROVIDER=fake  # claude or ollama; the key is the llm-key Secret
+      - LLM_GATEWAY_MODEL_DEFAULT=
+      - LLM_GATEWAY_MODEL_FAST=

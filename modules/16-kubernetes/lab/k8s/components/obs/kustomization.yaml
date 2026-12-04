@@ -1,0 +1,39 @@
+# Observability: module 14's all-in-one Grafana stack, and every Python service started under
+# OpenTelemetry (the same change as module 14's compose.otel.yaml, as patches).
+apiVersion: kustomize.config.k8s.io/v1alpha1
+kind: Component
+resources:
+  - lgtm.yaml
+# Module 14's dashboard and alert rule, unchanged. They live outside this folder, so the Makefile
+# builds with `--load-restrictor LoadRestrictionsNone` (by default Kustomize reads only below the
+# kustomization, so that a kustomization cannot read arbitrary files of your machine).
+configMapGenerator:
+  - name: grafana-provisioning
+    files:
+      - dashboards.yaml=../../../../../14-observability/lab/grafana/dashboards.yaml
+      - crm-copilot.json=../../../../../14-observability/lab/grafana/crm-copilot.json
+      - alerting.yaml=../../../../../14-observability/lab/grafana/alerting.yaml
+patches:
+  - path: otel.yaml  # the OTel settings, on every Python service (the name is a regular expression)
+    target: {kind: Deployment, name: "crm-api|prediction|web|llm-gateway|rag|crm-mcp|course-mcp"}
+  # The command of each service, wrapped in opentelemetry-instrument.
+  - target: {kind: Deployment, name: crm-api}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "crm-insight", "serve"]}]'
+  - target: {kind: Deployment, name: prediction}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "prediction-service", "serve"]}]'
+  - target: {kind: Deployment, name: web}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "crm-web", "serve"]}]'
+  - target: {kind: Deployment, name: llm-gateway}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "llm-gateway", "serve"]}]'
+  - target: {kind: Deployment, name: rag}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "rag-service", "serve"]}]'
+  - target: {kind: Deployment, name: crm-mcp}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "crm-mcp"]}]'
+  - target: {kind: Deployment, name: course-mcp}
+    patch: '[{"op": "replace", "path": "/spec/template/spec/containers/0/command", "value": ["opentelemetry-instrument", "course-mcp"]}]'
+  # The lgtm image runs as root. The namespace's "restricted" standard would refuse it, so this
+  # profile relaxes the namespace to "baseline" and keeps warning about anything not restricted.
+  - target: {kind: Namespace, name: crm-copilot}
+    patch: |
+      - {op: replace, path: /metadata/labels/pod-security.kubernetes.io~1enforce, value: baseline}
+      - {op: add, path: /metadata/labels/pod-security.kubernetes.io~1warn, value: restricted}

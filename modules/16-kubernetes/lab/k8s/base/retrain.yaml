@@ -1,0 +1,78 @@
+# Nightly retraining: a CronJob trains a new model on the models volume, then restarts the
+# prediction deployment, which rolls out a new pod with the new model (the old one serves until
+# the new one is ready). Restarting needs the Kubernetes API, so the job gets its own identity
+# (a ServiceAccount) allowed to do exactly that, and nothing more (a Role).
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: retrain
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: restart-prediction
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [prediction]  # this one deployment, not the others
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: retrain-restarts-prediction
+subjects: [{kind: ServiceAccount, name: retrain}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: restart-prediction}
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: retrain
+spec:
+  schedule: "0 3 * * *"  # every night at 03:00 (the cluster's time zone, UTC in k3d)
+  concurrencyPolicy: Forbid  # never two at once
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 2
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          serviceAccountName: retrain
+          restartPolicy: Never
+          enableServiceLinks: false
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            fsGroup: 10001
+            seccompProfile: {type: RuntimeDefault}
+          initContainers:  # first train (in order), then restart
+            - name: train
+              image: crm-copilot/prediction:dev
+              command: [prediction-service, train]
+              env:
+                - {name: PREDICTION_MODEL_DIR, value: /data/models}
+                - {name: PREDICTION_SCENARIO_DIR, value: /app/scenarios/acme_crm}
+              resources:
+                requests: {cpu: 250m, memory: 256Mi}
+                limits: {memory: 1Gi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+              volumeMounts: [{name: models, mountPath: /data/models}, {name: tmp, mountPath: /tmp}]
+          containers:
+            - name: restart
+              image: registry.k8s.io/kubectl:v1.35.5@sha256:ecc1c77b6d799dce39328a8622fc8ff9d089e8a85c982f264d17a7cbb85deed5
+              command: [kubectl, rollout, restart, deployment/prediction]
+              resources:
+                requests: {cpu: 10m, memory: 32Mi}
+                limits: {memory: 64Mi}
+              securityContext:
+                allowPrivilegeEscalation: false
+                readOnlyRootFilesystem: true
+                capabilities: {drop: [ALL]}
+          volumes:
+            - {name: models, persistentVolumeClaim: {claimName: models}}
+            - {name: tmp, emptyDir: {}}

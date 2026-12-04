@@ -1,0 +1,14 @@
+# Module 14's OpenTelemetry settings, added to the first container of each Python deployment.
+# The service name comes from the pod's own `app` label (the "downward API"), so one patch fits all.
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_SERVICE_NAME, valueFrom: {fieldRef: {fieldPath: "metadata.labels['app']"}}}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: POD_NAME, valueFrom: {fieldRef: {fieldPath: metadata.name}}}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_RESOURCE_ATTRIBUTES, value: "k8s.pod.name=$(POD_NAME),k8s.namespace.name=crm-copilot"}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_EXPORTER_OTLP_ENDPOINT, value: "http://lgtm:4318"}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_EXPORTER_OTLP_PROTOCOL, value: http/protobuf}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_TRACES_EXPORTER, value: otlp}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_METRICS_EXPORTER, value: otlp}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_LOGS_EXPORTER, value: otlp}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED, value: "true"}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_METRIC_EXPORT_INTERVAL, value: "5000"}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_PYTHON_EXCLUDED_URLS, value: "healthz,readyz"}}
+- {op: add, path: /spec/template/spec/containers/0/env/-, value: {name: OTEL_SEMCONV_STABILITY_OPT_IN, value: http}}

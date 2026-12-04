@@ -1,0 +1,39 @@
+# The seed job: load the scenario into crm-db, once. crm-api does not wait for it: its readiness
+# probe (/readyz) fails until there are customers, so it gets no traffic before then.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: seed
+spec:
+  backoffLimit: 6  # postgres may not be up yet: retry, with a growing pause
+  ttlSecondsAfterFinished: 86400
+  template:
+    spec:
+      restartPolicy: OnFailure
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: seed
+          image: crm-copilot/crm-api:dev
+          command: [crm-insight, seed]
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: crm-secrets, key: postgres-password}
+            - {name: CRM_API_DB_URL, value: "postgresql://crm:$(POSTGRES_PASSWORD)@postgres/crm"}
+            - {name: CRM_API_SCENARIO_DIR, value: /app/scenarios/acme_crm}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}, {name: home, mountPath: /data}]
+      volumes: [{name: tmp, emptyDir: {}}, {name: home, emptyDir: {}}]

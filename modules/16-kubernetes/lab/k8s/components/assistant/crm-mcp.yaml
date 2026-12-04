@@ -1,0 +1,52 @@
+# The CRM MCP server: module 07's tools, calling crm-api and rag over HTTP.
+apiVersion: v1
+kind: Service
+metadata:
+  name: crm-mcp
+spec:
+  selector: {app: crm-mcp}
+  ports: [{name: mcp, port: 8001}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crm-mcp
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: crm-mcp}
+  template:
+    metadata:
+      labels: {app: crm-mcp}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: crm-mcp
+          image: crm-copilot/mcp:dev
+          command: [crm-mcp]
+          env:
+            - {name: MCP_HOST, value: 0.0.0.0}
+            - {name: MCP_CRM_API_URL, value: "http://crm-api:8100"}
+            - {name: MCP_RAG_URL, value: "http://rag:8102"}
+          ports: [{containerPort: 8001}]
+          readinessProbe:
+            tcpSocket: {port: 8001}  # an MCP endpoint has no health route: is the port open?
+            periodSeconds: 5
+          livenessProbe:
+            tcpSocket: {port: 8001}
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 25m, memory: 64Mi}
+            limits: {memory: 192Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]

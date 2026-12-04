@@ -1,0 +1,61 @@
+# The only pod with the LLM key: a Secret mounted as a file, readable by this pod's user only.
+apiVersion: v1
+kind: Service
+metadata:
+  name: llm-gateway
+spec:
+  selector: {app: llm-gateway}
+  ports: [{name: http, port: 8103}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llm-gateway
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: llm-gateway}
+  template:
+    metadata:
+      labels: {app: llm-gateway}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001  # owns the secret file below
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: llm-gateway
+          image: crm-copilot/llm-gateway:dev
+          command: [llm-gateway, serve]
+          envFrom: [{configMapRef: {name: llm-settings}}]
+          env:
+            - {name: LLM_GATEWAY_HOST, value: 0.0.0.0}
+          ports: [{containerPort: 8103}]
+          lifecycle:
+            preStop: {sleep: {seconds: 5}}  # keep serving while the endpoints update
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8103}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /healthz, port: 8103}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 64Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts:
+            - {name: llm-key, mountPath: /run/secrets, readOnly: true}  # module 15: read by secrets_dir
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: llm-key
+          secret:
+            secretName: llm-key
+            defaultMode: 0440  # owner root, group 10001 (fsGroup): this pod's user reads it, no one else
+        - {name: tmp, emptyDir: {}}

@@ -1,0 +1,9 @@
+# Everything of the CRM Copilot lives in one namespace: `kubectl delete namespace crm-copilot`
+# removes all of it, and nothing else in the cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: crm-copilot
+  labels:
+    # Kubernetes refuses pods that run as root, can gain privileges, etc. (the "restricted" standard).
+    pod-security.kubernetes.io/enforce: restricted

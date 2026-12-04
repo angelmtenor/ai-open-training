@@ -1,0 +1,37 @@
+# Module 16 lab: Kubernetes manifests (k8s/) and a Makefile. This project only holds the tests,
+# which build every profile with Kustomize and check it against module 12's compose file.
+[project]
+name = "crm-k8s"
+version = "0.1.0"
+description = "Module 16 lab: the CRM Copilot on Kubernetes, with Kustomize profiles."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = []
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = ["pyrefly>=0.53", "pytest>=8.3", "pyyaml>=6.0", "ruff>=0.16", "types-pyyaml>=6.0"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "SIM", "S", "D", "ANN", "T20", "RUF"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S603", "S607", "D", "ANN"]
+
+[tool.pyrefly]
+project-includes = ["tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-q"]

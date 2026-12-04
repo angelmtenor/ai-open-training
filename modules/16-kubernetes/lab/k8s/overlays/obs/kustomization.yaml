@@ -1,0 +1,8 @@
+# obs: full + module 14's observability bundle, every service under OpenTelemetry. About 3.5 GB.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: crm-copilot
+labels:
+  - pairs: {app.kubernetes.io/part-of: crm-copilot}  # on every object: kubectl get all -l app.kubernetes.io/part-of=crm-copilot
+resources: [../../base]
+components: [../../components/assistant, ../../components/rag, ../../components/obs]

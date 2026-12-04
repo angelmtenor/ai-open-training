@@ -1,0 +1,60 @@
+# Module 14's all-in-one stack: an OpenTelemetry collector, Prometheus, Tempo, Loki and Grafana.
+# For a laptop: one pod, its data in an emptyDir (lost when the pod goes). In production, each part
+# runs on its own, or as a managed service; only OTEL_EXPORTER_OTLP_ENDPOINT changes in the services.
+apiVersion: v1
+kind: Service
+metadata:
+  name: lgtm
+spec:
+  selector: {app: lgtm}
+  ports:
+    - {name: otlp-http, port: 4318}
+    - {name: grafana, port: 3000}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lgtm
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: lgtm}
+  template:
+    metadata:
+      labels: {app: lgtm}
+    spec:
+      enableServiceLinks: false
+      automountServiceAccountToken: false
+      containers:
+        - name: lgtm
+          image: grafana/otel-lgtm:0.41.2@sha256:79dbbe04d810bfe93fd0310610a1643ba4ed420e7432143a810e71e9cba2541e
+          ports: [{containerPort: 4318}, {containerPort: 3000}]
+          readinessProbe:
+            exec: {command: [test, -f, /tmp/ready]}  # the image writes it when all its parts are up
+            periodSeconds: 5
+            failureThreshold: 60
+          resources:
+            requests: {cpu: 200m, memory: 512Mi}
+            limits: {memory: 1536Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+          volumeMounts:
+            - {name: data, mountPath: /data}
+            - {name: provisioning, mountPath: /otel-lgtm/grafana/conf/provisioning/dashboards/crm-copilot.yaml, subPath: dashboards.yaml}
+            - {name: provisioning, mountPath: /otel-lgtm/dashboards/crm-copilot.json, subPath: crm-copilot.json}
+            - {name: provisioning, mountPath: /otel-lgtm/grafana/conf/provisioning/alerting/crm-copilot.yaml, subPath: alerting.yaml}
+      volumes:
+        - {name: data, emptyDir: {}}
+        - {name: provisioning, configMap: {name: grafana-provisioning}}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: grafana
+spec:
+  rules:
+    - host: grafana.localhost
+      http:
+        paths:
+          - {path: /, pathType: Prefix, backend: {service: {name: lgtm, port: {number: 3000}}}}

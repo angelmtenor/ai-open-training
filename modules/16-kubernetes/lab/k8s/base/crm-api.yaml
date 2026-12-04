@@ -1,0 +1,67 @@
+# crm-api: stateless (its data is in crm-db), so a Deployment with two interchangeable replicas.
+apiVersion: v1
+kind: Service
+metadata:
+  name: crm-api
+spec:
+  selector: {app: crm-api}
+  ports: [{name: http, port: 8100}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: crm-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: crm-api}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}  # a new pod must be ready before an old one goes
+  template:
+    metadata:
+      labels: {app: crm-api}
+    spec:
+      # Kubernetes would add CRM_API_PORT=tcp://10.43.…:8100 and friends for every Service, which
+      # clash with our CRM_API_* settings (crm-api's port must be a number). We use DNS names instead.
+      enableServiceLinks: false
+      # No token for the Kubernetes API in this pod: crm-api never calls it (only retrain does).
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: crm-api
+          image: crm-copilot/crm-api:dev
+          command: [crm-insight, serve]
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef: {name: crm-secrets, key: postgres-password}
+            - {name: CRM_API_HOST, value: 0.0.0.0}
+            - {name: CRM_API_DB_URL, value: "postgresql://crm:$(POSTGRES_PASSWORD)@postgres/crm"}
+            - {name: CRM_API_PROMPTS_DIR, value: /app/prompts/crm-api}
+            - {name: CRM_API_PREDICTION_URL, value: "http://prediction:8101"}
+            - {name: CRM_API_GATEWAY_URL, value: "http://llm-gateway:8103"}
+          ports: [{containerPort: 8100}]
+          # On delete, Kubernetes removes the pod from the Service and sends it SIGTERM at the same
+          # time. The ingress may still send a request or two: wait 5 s before shutting down.
+          lifecycle:
+            preStop: {sleep: {seconds: 5}}
+          # Liveness: is the process stuck? (restart it). Readiness: can it serve? (send it traffic).
+          livenessProbe:
+            httpGet: {path: /healthz, port: 8100}
+            periodSeconds: 10
+          readinessProbe:
+            httpGet: {path: /readyz, port: 8100}  # 503 until the seed job has loaded customers
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+          volumeMounts: [{name: tmp, mountPath: /tmp}]
+      volumes: [{name: tmp, emptyDir: {}}]
