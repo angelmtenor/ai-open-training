@@ -13,41 +13,450 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html" aria-current=page><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD</a></li><li><a href="16-kubernetes.html" aria-current=page><span class="num">16</span> Infrastructure with Kubernetes</a></li><li><a href="17-capstone.html"><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
 <main class="content prose" data-module="16-kubernetes">
-<h1 id="16--infrastructure-with-kubernetes">16 — Infrastructure with Kubernetes</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 3</span><span class="pill">Rung 4</span><span class="pill">~5 h</span><span class="chip" title="Scaling and operating in production">2.5</span><span class="chip" title="Designing system architectures">2.3</span></div>
+<h1 id="16--infrastructure-with-kubernetes">16 — Infrastructure with Kubernetes</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 3</span><span class="pill">Rung 4</span><span class="pill">~5 h</span><span class="chip" title="Scaling and operating in production">2.5</span><span class="chip" title="Designing system architectures">2.3</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
 <p><strong>Goal:</strong> run the same CRM Copilot images on Kubernetes: a local k3d cluster first, then k3s on a VM, in a lite profile with optional observability.</p>
 <p><strong>Level 3 (Production) · Rung 4 (Kubernetes) · ~5 h · Skills Map 2.5, 2.3</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>Kubernetes is the standard way to run many services reliably: self-healing, scaling, rolling updates and declarative configuration. Learning it on your own small cluster, with services you already understand, removes most of the mystery.</p>
+<p>Compose runs containers on <strong>one machine</strong> and starts them in order. When a container dies, Compose
+restarts it. When the machine dies, everything is gone. Kubernetes runs containers on <strong>a cluster</strong>
+of machines. You describe what should be running, and it keeps it that way: it replaces pods that
+die, spreads them over machines, adds replicas, and swaps versions without downtime.</p>
+<p>The images are module 12's, unchanged. Only the description changes: <code>compose.yaml</code> becomes a set
+of Kubernetes manifests.</p>
+<div class="highlight"><pre><span></span><code> http://localhost:8090 ─▶ [ k3d load balancer ] ─▶ Traefik (Ingress) ─┬─ localhost         ─▶ Service web ─▶ 2 pods
+                                                                      ├─ api.localhost     ─▶ Service crm-api ─▶ 2 pods
+ cluster "crm-copilot" (k3s in one Docker container)                  └─ grafana.localhost ─▶ Service lgtm (obs)
+   namespace crm-copilot
+     Deployments:  web ×2 · crm-api ×2 · prediction · llm-gateway · crm-mcp · (rag · course-mcp · lgtm)
+     StatefulSets: postgres · (qdrant)            Job: seed      CronJob: retrain (03:00)
+     Volumes:      postgres data · models · (qdrant data · hf-cache)
+     Secrets:      crm-secrets (database password) · llm-key (the API key, as a file)
+</code></pre></div>
+
 <h2 id="concepts">Concepts</h2>
+<h3 id="from-compose-to-kubernetes">From Compose to Kubernetes</h3>
+<table>
+<thead>
+<tr>
+<th>Compose</th>
+<th>Kubernetes</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a service</td>
+<td>a <strong>Deployment</strong> (stateless) or a <strong>StatefulSet</strong> (has state), which run <strong>pods</strong></td>
+<td><code>crm-api</code> is a Deployment, <code>postgres</code> a StatefulSet</td>
+</tr>
+<tr>
+<td><code>container_name</code>, the service's DNS name</td>
+<td>a <strong>Service</strong>: one stable name and address in front of the pods</td>
+<td><code>http://crm-api:8100</code>, as in Compose</td>
+</tr>
+<tr>
+<td>the <code>proxy</code> (Caddy) with a published port</td>
+<td>an <strong>Ingress</strong>, served by an ingress controller (Traefik in k3s)</td>
+<td><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/16-kubernetes/lab/k8s/base/ingress.yaml"><code>ingress.yaml</code></a></td>
+</tr>
+<tr>
+<td>a named volume</td>
+<td>a <strong>PersistentVolumeClaim</strong></td>
+<td><code>models</code>, postgres' <code>data</code></td>
+</tr>
+<tr>
+<td><code>environment:</code></td>
+<td><code>env:</code> in the pod, a <strong>ConfigMap</strong> for settings, a <strong>Secret</strong> for secrets</td>
+<td><code>llm-settings</code>, <code>crm-secrets</code>, <code>llm-key</code></td>
+</tr>
+<tr>
+<td><code>healthcheck:</code></td>
+<td><strong>probes</strong>: liveness and readiness</td>
+<td><code>/healthz</code>, <code>/readyz</code></td>
+</tr>
+<tr>
+<td><code>mem_limit:</code></td>
+<td><strong>requests</strong> (reserved) and <strong>limits</strong> (the most it may use)</td>
+<td>the same limits as module 12</td>
+</tr>
+<tr>
+<td>a job (<code>restart: "no"</code>)</td>
+<td>a <strong>Job</strong>, or an <strong>init container</strong></td>
+<td><code>seed</code> is a Job, <code>train</code> an init container</td>
+</tr>
+<tr>
+<td><code>depends_on:</code></td>
+<td>nothing: readiness probes and init containers instead</td>
+<td>see below</td>
+</tr>
+<tr>
+<td>profiles (<code>--profile ai</code>)</td>
+<td><strong>Kustomize</strong> overlays and components</td>
+<td><code>lite</code>, <code>full</code>, <code>obs</code></td>
+</tr>
+</tbody>
+</table>
+<p>A <strong>pod</strong> is one or more containers that share a network address and volumes, scheduled together on
+one machine (a <strong>node</strong>). You rarely create pods yourself: a Deployment does, and replaces any that
+disappear. A <strong>namespace</strong> groups everything of one application: <code>kubectl delete namespace
+crm-copilot</code> would remove all of it, and nothing else in the cluster.</p>
+<h3 id="desired-state">Desired state</h3>
+<p>You never tell Kubernetes "start this container". You apply a document that says "two pods of
+crm-api, this image, these settings". Controllers compare that <strong>desired state</strong> with what is
+running, all the time, and fix any difference. A pod deleted, a node lost, a new image: the
+same loop handles all of them. That is why a deleted pod comes back without you doing anything.</p>
+<h3 id="no-depends_on">No <code>depends_on</code></h3>
+<p>Compose starts <code>crm-api</code> after <code>seed</code> has finished. Kubernetes starts everything at once and
+lets each part wait in its own way:</p>
+<table>
+<thead>
+<tr>
+<th>Need</th>
+<th>Tool</th>
+<th>Here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>don't send traffic until it can answer</td>
+<td><strong>readiness probe</strong></td>
+<td>crm-api's <code>/readyz</code> answers 503 until the seed Job has loaded customers</td>
+</tr>
+<tr>
+<td>do something before the service starts</td>
+<td><strong>init container</strong></td>
+<td>prediction trains a model if there is none; rag indexes the documents if they are not indexed</td>
+</tr>
+<tr>
+<td>run once, retry on failure</td>
+<td><strong>Job</strong></td>
+<td><code>seed</code> retries while postgres is still starting (<code>backoffLimit</code>)</td>
+</tr>
+<tr>
+<td>restart if stuck</td>
+<td><strong>liveness probe</strong></td>
+<td><code>/healthz</code> on every service</td>
+</tr>
+</tbody>
+</table>
+<h3 id="probes-requests-and-limits">Probes, requests and limits</h3>
+<p><strong>Readiness</strong> decides whether a pod gets traffic. <strong>Liveness</strong> decides whether it is restarted.
+Never point liveness at something outside the pod, such as a database: if the database goes down,
+Kubernetes would restart every healthy pod in a loop.</p>
+<p>A <strong>request</strong> is what the scheduler reserves for a pod on a node. A <strong>limit</strong> is the most it may
+use. A pod that goes over its memory limit is killed (<code>OOMKilled</code>) and restarted. The limits here
+are module 12's <code>mem_limit</code>, and a test checks that they still match.</p>
+<h3 id="kustomize-one-base-several-profiles">Kustomize: one base, several profiles</h3>
+<p><a href="https://kustomize.io/">Kustomize</a> (built into <code>kubectl</code>) builds the final manifests from plain
+YAML files, without templates:</p>
+<div class="highlight"><pre><span></span><code>k8s/base/                   the core: namespace, postgres, seed, crm-api, prediction, retrain, web, ingress
+k8s/components/assistant/   llm-gateway + crm-mcp (+ the llm-settings ConfigMap)
+k8s/components/rag/         qdrant + rag + course-mcp
+k8s/components/obs/         module 14's Grafana stack + OpenTelemetry patches for every service
+k8s/overlays/lite/          base + assistant                ~1.9 GB for the whole node
+k8s/overlays/full/          base + assistant + rag
+k8s/overlays/obs/           base + assistant + rag + obs    ~3.5 GB
+</code></pre></div>
+
+<p>A <strong>component</strong> adds resources and <strong>patches</strong>. The <code>obs</code> component patches every Python
+deployment: it wraps the command in <code>opentelemetry-instrument</code> and adds the OTel settings, exactly
+what module 14's <code>compose.otel.yaml</code> did. The service name comes from the pod's own <code>app</code> label
+(the <strong>downward API</strong>), so one patch fits all seven services.</p>
+<h3 id="secrets-on-kubernetes">Secrets on Kubernetes</h3>
+<p>A Kubernetes <strong>Secret</strong> holds a few key-value pairs, and a pod gets them as environment variables
+or as files. Here, <code>crm-secrets</code> (the database password, random) is made by <code>make secrets</code>, not
+written in any file of the repo. <code>llm-key</code> is mounted into the gateway as
+<code>/run/secrets/anthropic_api_key</code>, the file module 15's gateway already reads, with mode <code>0440</code>
+for its group only. Two more things to know: a Secret is only base64, not encrypted (anyone who may
+read Secrets in the namespace can read it), and in production it usually comes from a secret store
+(Vault, a cloud key vault) through an operator.</p>
+<h3 id="pod-security">Pod security</h3>
+<p>The namespace enforces the <strong>restricted</strong> <a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/">Pod Security Standard</a>:
+Kubernetes refuses any pod that runs as root, can gain privileges, keeps Linux capabilities or has
+no seccomp profile. Every pod here also has a <strong>read-only root filesystem</strong> (it can write only to
+its volumes and <code>/tmp</code>) and <strong>no token for the Kubernetes API</strong>, except the retrain job, which
+needs one. Together they shrink what an attacker can do with a compromised container.</p>
+<p>The Grafana stack of the <code>obs</code> profile runs as root, so that profile relaxes the namespace to
+<strong>baseline</strong> and keeps <code>warn: restricted</code>. <code>kubectl apply</code> then prints the warning, and you can see
+the trade-off you made.</p>
+<h3 id="k3d-k3s-and-a-real-cluster">k3d, k3s, and a real cluster</h3>
+<p><a href="https://k3s.io/">k3s</a> is a small, complete Kubernetes distribution (one binary, about 500 MB of
+RAM). <a href="https://k3d.io/">k3d</a> runs k3s inside Docker containers, so a cluster on your laptop takes
+20 seconds to create and one command to delete. On a VM, you install k3s itself. On a cloud
+(AKS, EKS, GKE) the provider runs the control plane. The manifests stay the same; only the
+ingress, the storage class and how images reach the nodes change.</p>
+<h2 id="lab">Lab</h2>
+<p>You need Docker, <a href="https://k3d.io/#installation">k3d</a> and <code>kubectl</code>, and module 12's images.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/16-kubernetes/lab
+make<span class="w"> </span>setup<span class="w">     </span><span class="c1"># the test venv; builds module 12's images if they are missing</span>
+</code></pre></div>
+
+<h3 id="step-0--a-cluster-and-the-lite-profile-from-nothing">Step 0 — A cluster and the lite profile, from nothing</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>k8s-up
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ cluster crm-copilot (kubectl context k3d-crm-copilot)
+INFO Successfully imported 6 image(s) into 1 cluster(s)
+secret/crm-secrets created
+secret/llm-key created
+…
+deployment.apps/crm-api created
+…
+job.batch/seed condition met
+deployment "crm-api" successfully rolled out
+…
+✓ http://localhost:8090 · http://api.localhost:8090/docs
+</code></pre></div>
+
+<p>About two and a half minutes. <code>make k8s-up</code> runs five targets, which you can also run one by one:</p>
+<table>
+<thead>
+<tr>
+<th>Target</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>make cluster</code></td>
+<td><code>k3d cluster create crm-copilot</code> with port 8090 to the ingress and at most 6 GB</td>
+</tr>
+<tr>
+<td><code>make images</code></td>
+<td><code>k3d image import</code>: copies module 12's images into the cluster (no registry)</td>
+</tr>
+<tr>
+<td><code>make secrets</code></td>
+<td>creates the two Secrets, once</td>
+</tr>
+<tr>
+<td><code>make apply</code></td>
+<td><code>kubectl kustomize k8s/overlays/lite \| kubectl apply -f -</code></td>
+</tr>
+<tr>
+<td><code>make wait</code></td>
+<td>waits for the seed Job and for every Deployment</td>
+</tr>
+</tbody>
+</table>
+<p>k3d also switched your <code>kubectl</code> context to <code>k3d-crm-copilot</code>. Every <code>kubectl</code> below talks to it.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>pods
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>NAME                           READY   STATUS      RESTARTS   AGE
+crm-api-785cf54954-jpsxt       1/1     Running     0          57s
+crm-api-785cf54954-tnjbp       1/1     Running     0          57s
+crm-mcp-5cf86b49c5-j47dw       1/1     Running     0          57s
+llm-gateway-7f7d568c95-57pd2   1/1     Running     0          57s
+postgres-0                     1/1     Running     0          57s
+prediction-f4668ddbb-99qnb     1/1     Running     0          57s
+seed-p7982                     0/1     Completed   3          57s
+web-58d555f7c9-5gkqg           1/1     Running     0          57s
+web-58d555f7c9-vj4mf           1/1     Running     0          57s
+</code></pre></div>
+
+<p>Read it. The two crm-api pods have random suffixes: they are interchangeable. <code>postgres-0</code> has a
+fixed name: a StatefulSet's pod keeps its name and its volume. <code>seed</code> restarted 3 times: postgres
+was not ready yet, and the Job retried until it was. Nobody had to order them.</p>
+<p>Open <a href="http://localhost:8090/customers/C0754">http://localhost:8090/customers/C0754</a>. It is the same page as module 12, without the
+knowledge-base box: <code>lite</code> has no rag service, and web falls back (module 11).</p>
+<h3 id="step-1--read-the-manifests">Step 1 — Read the manifests</h3>
+<p>Open <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/16-kubernetes/lab/k8s/base/crm-api.yaml"><code>k8s/base/crm-api.yaml</code></a> next to module 12's
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/12-docker-compose-app/lab/compose.yaml"><code>compose.yaml</code></a>. Same image, same command, same
+settings, same memory limit. New: two replicas, the rolling-update strategy, the two probes, the
+requests and the security settings.</p>
+<p>Then <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/16-kubernetes/lab/k8s/base/prediction.yaml"><code>k8s/base/prediction.yaml</code></a>: the <code>train</code> init container runs
+<code>prediction-service train --if-missing</code>, module 12's train job, before the service starts.</p>
+<p>Two settings in every pod are there because we hit the problem while building this lab:</p>
 <ul>
-<li>Cluster, node, pod, deployment, service, ingress, namespace</li>
-<li>ConfigMaps and Secrets; mapping the compose environment to Kubernetes</li>
-<li>Probes (liveness, readiness), resource requests and limits</li>
-<li>Kustomize: a base + overlays (lite, full, obs)</li>
-<li>Jobs and CronJobs for seeding, indexing and re-training</li>
-<li>Scaling and rolling updates; what happens when a pod dies</li>
-<li>k3d (k3s in Docker) on a laptop vs k3s on a VM; GPUs as an optional node</li>
+<li><code>enableServiceLinks: false</code>. By default Kubernetes adds variables such as
+  <code>WEB_PORT=tcp://10.43.193.69:8104</code> to every pod, one set per Service. Our web app reads its port
+  from <code>WEB_PORT</code>, and crashed with <code>Input should be a valid integer … 'tcp://10.43…'</code>. We use DNS
+  names, so we turn the old variables off.</li>
+<li><code>automountServiceAccountToken: false</code>. Every pod gets a token for the Kubernetes API by default,
+  mounted under <code>/var/run/secrets/</code>. Our gateway mounts its key at <code>/run/secrets</code> (the same place:
+  <code>/var/run</code> is <code>/run</code>), and the pod failed to start. Turning the token off fixed it, and is safer:
+  these pods never call the Kubernetes API.</li>
 </ul>
-<h2 id="lab-plan">Lab plan</h2>
-<ol>
-<li><code>k3d cluster create</code> with an ingress; import the module 12 images</li>
-<li>Manifests for each service with probes and limits; a Kustomize base</li>
-<li>Overlays: <code>lite</code> (core + LLM gateway + one agent/MCP server) and <code>full</code>; <code>obs</code> adds the observability bundle</li>
-<li>Seed and index as Jobs; nightly re-training as a CronJob</li>
-<li>Delete a pod, scale a deployment, roll out a new version, roll it back</li>
-<li>Optional: the same overlays on a k3s VM</li>
-</ol>
+<p>To see the final YAML of a profile without applying it:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>kustomize<span class="w"> </span>--load-restrictor<span class="w"> </span>LoadRestrictionsNone<span class="w"> </span>k8s/overlays/lite<span class="w"> </span><span class="p">|</span><span class="w"> </span>less
+</code></pre></div>
+
+<h3 id="step-2--delete-a-pod">Step 2 — Delete a pod</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>chaos
+</code></pre></div>
+
+<p>It sends 100 page views (web → crm-api → prediction, one every 0.1 s) and, two seconds in, deletes
+one of the two crm-api pods:</p>
+<div class="highlight"><pre><span></span><code>pod "crm-api-644885f567-9dbt4" deleted
+    100 200
+NAME                       READY   STATUS    RESTARTS   AGE
+crm-api-644885f567-5bb49   1/1     Running   0          19s
+crm-api-644885f567-dv5tg   1/1     Running   0          2m4s
+</code></pre></div>
+
+<p>Every request succeeded. The Service stopped sending traffic to the deleted pod, the other replica
+answered, and the Deployment started a replacement (19 seconds old). Now delete both at once:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>chaos<span class="w"> </span><span class="nv">ALL</span><span class="o">=</span><span class="m">1</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>     95 200
+      4 502
+      1 504
+</code></pre></div>
+
+<p>With no replica left, a few requests failed until the new pods were ready. Two replicas protect
+you from one failure, not from all of them. In production a <strong>PodDisruptionBudget</strong> stops
+voluntary disruptions (node upgrades, <code>kubectl drain</code>) from taking all of them at once.</p>
+<h3 id="step-3--scale-roll-out-roll-back">Step 3 — Scale, roll out, roll back</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>scale<span class="w"> </span><span class="nv">D</span><span class="o">=</span>web<span class="w"> </span><span class="nv">N</span><span class="o">=</span><span class="m">3</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>deployment.apps/web scaled
+deployment "web" successfully rolled out
+</code></pre></div>
+
+<p>A new version, rolled out pod by pod while you keep browsing (in a second terminal, <code>make load</code>):</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>rollout
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>deployment.apps/web env updated
+deployment "web" successfully rolled out
+REVISION  CHANGE-CAUSE
+1         &lt;none&gt;
+2         &lt;none&gt;
+3         rag timeout 60 s -&gt; 30 s
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>rollback
+make<span class="w"> </span>load
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>deployment "web" successfully rolled out
+    100 200
+</code></pre></div>
+
+<p><code>maxUnavailable: 0, maxSurge: 1</code>: Kubernetes starts one new pod, waits until it is <strong>ready</strong>, then
+stops one old pod, and repeats. Our first try lost 1 request in 100. When a pod is deleted, it is
+removed from the Service and gets its stop signal <strong>at the same time</strong>, and the ingress still sent
+it a request. The fix is in every web-facing pod: <code>preStop: sleep 5</code>, so the pod keeps serving
+for five seconds while the rest of the cluster catches up. After that: 100 out of 100.</p>
+<h3 id="step-4--the-nightly-retraining">Step 4 — The nightly retraining</h3>
+<p><a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/16-kubernetes/lab/k8s/base/retrain.yaml"><code>k8s/base/retrain.yaml</code></a> is a <strong>CronJob</strong>: every night at 03:00 it
+trains a new model on the <code>models</code> volume, then runs <code>kubectl rollout restart deployment/prediction</code>.
+The prediction pods roll over, and each new pod loads the new model. Run it now:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>retrain-now
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>job.batch/retrain-142859 created
+job.batch/retrain-142859 condition met
+{"ts": "…", "service": "prediction", "msg": "drift reference → /data/models/reference.json"}
+deployment.apps/prediction restarted
+deployment "prediction" successfully rolled out
+</code></pre></div>
+
+<p>To restart a deployment, the job needs the Kubernetes API, so it gets an identity (a
+<strong>ServiceAccount</strong>) and permissions (a <strong>Role</strong>) for exactly that:</p>
+<div class="highlight"><pre><span></span><code>kubectl<span class="w"> </span>-n<span class="w"> </span>crm-copilot<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>patch<span class="w"> </span>deployment/prediction<span class="w"> </span>--as<span class="o">=</span>system:serviceaccount:crm-copilot:retrain
+kubectl<span class="w"> </span>-n<span class="w"> </span>crm-copilot<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>patch<span class="w"> </span>deployment/web<span class="w"> </span>--as<span class="o">=</span>system:serviceaccount:crm-copilot:retrain
+kubectl<span class="w"> </span>-n<span class="w"> </span>crm-copilot<span class="w"> </span>auth<span class="w"> </span>can-i<span class="w"> </span>get<span class="w"> </span>secrets<span class="w"> </span>--as<span class="o">=</span>system:serviceaccount:crm-copilot:retrain
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>yes
+no
+no
+</code></pre></div>
+
+<p>This is least privilege (module 15), applied to machines. Module 13 does retraining properly, with
+a registry and a promotion step. Here the point is the CronJob and its permissions.</p>
+<h3 id="step-5--the-full-profile-with-observability">Step 5 — The full profile, with observability</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>apply<span class="w"> </span><span class="nv">PROFILE</span><span class="o">=</span>obs
+make<span class="w"> </span><span class="nb">wait</span>
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>Warning: would violate PodSecurity "restricted:latest": … container "lgtm" must set securityContext.runAsNonRoot=true …
+deployment.apps/lgtm created
+…
+deployment "rag" successfully rolled out
+</code></pre></div>
+
+<p>That is the warning described above. The first start of <code>rag</code> takes a minute or two: its init
+container downloads the embedding model into the <code>hf-cache</code> volume and indexes both scenarios.
+(Our first try failed here with <code>Read-only file system</code>: the Hugging Face library writes to
+<code>~/.cache</code> by default. <code>HF_HOME</code> now points it at the volume. A read-only root filesystem shows
+you every place a program writes to.)</p>
+<p>The knowledge-base box is back on <a href="http://localhost:8090/customers/C0754">http://localhost:8090/customers/C0754</a>. Make some traffic
+(<code>make load</code>), then open <a href="http://grafana.localhost:8090/d/crm-copilot">http://grafana.localhost:8090/d/crm-copilot</a>: module 14's dashboard,
+unchanged, now fed from inside the cluster. In <strong>Explore → Tempo</strong>, one page view:</p>
+<div class="highlight"><pre><span></span><code>web          web-5d78d5cb8b-c6llg          GET /customers/{customer_id}        50.3 ms
+web          web-5d78d5cb8b-c6llg          GET                                 32.4 ms
+crm-api      crm-api-54dff56f9c-lqgxd      GET /customers/{customer_id}/insight 30.8 ms
+crm-api      crm-api-54dff56f9c-lqgxd      POST                                12.6 ms
+prediction   prediction-5bf5c498cc-f86mn   POST /predict                       11.3 ms
+crm-api      crm-api-54dff56f9c-lqgxd      POST                                 2.8 ms
+llm-gateway  llm-gateway-999b74c68-j5ncq   POST /v1/messages                    1.8 ms
+23 spans
+</code></pre></div>
+
+<p>Each span now carries <code>k8s.pod.name</code> (also from the downward API), so you can see which of the two
+replicas served each request.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>top
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>NAME                          CPU(cores)   MEMORY(bytes)
+crm-api-54dff56f9c-dtkz5      29m          79Mi
+lgtm-5bf4966cd-wnvbj          86m          1067Mi
+prediction-5bf5c498cc-f86mn   41m          205Mi
+rag-79476b694c-bj9wr          5m           384Mi
+…
+</code></pre></div>
+
+<h3 id="step-6-optional--the-same-on-a-k3s-vm">Step 6 (optional) — The same on a k3s VM</h3>
+<p>On a Linux VM with 4 GB or more (any cloud, or a local VM):</p>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sfL<span class="w"> </span>https://get.k3s.io<span class="w"> </span><span class="p">|</span><span class="w"> </span>sh<span class="w"> </span>-
+sudo<span class="w"> </span>k3s<span class="w"> </span>kubectl<span class="w"> </span>get<span class="w"> </span>nodes
+</code></pre></div>
+
+<p>Then, from your laptop: copy <code>/etc/rancher/k3s/k3s.yaml</code> from the VM to your machine, replace
+<code>127.0.0.1</code> with the VM's address, and use it as your kubeconfig. Images must reach the VM: push
+them to a registry (module 15's pipeline publishes them to GHCR) and change the <code>image:</code> lines with
+an overlay (<a href="https://kubectl.docs.kubernetes.io/references/kustomize/kustomization/images/"><code>images:</code></a>
+in a <code>kustomization.yaml</code>). Then <code>make secrets apply wait</code> with your context. Ingress host names
+become real DNS names, and HTTPS comes from cert-manager.</p>
+<h3 id="step-7--tests-and-clean-up">Step 7 — Tests, and clean up</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>16 passed
+✓ check complete
+</code></pre></div>
+
+<p>The tests need <code>kubectl</code> but no cluster. They build all three profiles and check: the restricted
+security settings, probes, requests and limits, images pinned by digest, the retrain job's
+permissions, the secret mount, the OTel patches against module 14's <code>compose.otel.yaml</code>, and that
+each deployment has the same command, settings and memory limit as its service in module 12's
+<code>compose.yaml</code>. If one of them changes, a test says where.</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>k8s-down<span class="w">   </span><span class="c1"># delete the cluster and everything in it</span>
+</code></pre></div>
+
+<p>To pause it instead: <code>k3d cluster stop crm-copilot</code>, and later <code>k3d cluster start crm-copilot</code>.</p>
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>A HorizontalPodAutoscaler on crm-api under load</li>
-<li>Network policies so only the gateway reaches the LLM provider</li>
-<li>Run a local model on a GPU node</li>
+<li><strong>A HorizontalPodAutoscaler on crm-api.</strong> k3s ships metrics-server. Add an HPA (target 50 % CPU,
+   2 to 5 replicas), then load it (<code>hey</code> or a loop of <code>make load</code>) and watch
+   <code>kubectl get hpa -w</code> add pods.</li>
+<li><strong>Network policies.</strong> Allow only <code>crm-api</code> and <code>crm-mcp</code> to reach <code>postgres</code>… then only
+   <code>crm-api</code>. And only <code>llm-gateway</code> may leave the cluster (to the LLM provider). Check that
+   <code>kubectl exec deploy/web -- python -c "import urllib.request; urllib.request.urlopen('https://example.com')"</code> fails.</li>
+<li><strong>Module 15 on Kubernetes.</strong> Add Keycloak and oauth2-proxy as a component, with the realm
+   file in a ConfigMap and the client secrets in a Secret, and turn on the token checks.</li>
+<li><strong>A local model on a GPU node.</strong> Add an Ollama Deployment with <code>nvidia.com/gpu: 1</code> and point the
+   gateway at it (<code>LLM_GATEWAY_PROVIDER=ollama</code> in the <code>llm-settings</code> ConfigMap).</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
@@ -58,9 +467,11 @@ walkthrough and reference code are in progress.</p>
 <h2 id="going-further">Going further</h2>
 <ul>
 <li><a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/">Kubernetes basics</a></li>
-<li><a href="https://k3d.io/">k3d</a></li>
-<li><a href="https://docs.k3s.io/">k3s</a></li>
-<li><a href="https://kustomize.io/">Kustomize</a></li>
+<li><a href="https://k3d.io/">k3d</a> · <a href="https://docs.k3s.io/">k3s</a></li>
+<li><a href="https://kustomize.io/">Kustomize</a> · <a href="https://kubectl.docs.kubernetes.io/guides/config_management/components/">components</a></li>
+<li><a href="https://kubernetes.io/docs/concepts/security/pod-security-standards/">Pod Security Standards</a></li>
+<li><a href="https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/">Configure liveness, readiness and startup probes</a></li>
+<li><a href="https://k8s.af/">Kubernetes failure stories</a>: how real clusters break, and what people learned</li>
 </ul>
 <nav class="pager"><a class="prev" href="15-security-cicd.html">← 15 Security, reliability and CI/CD</a><a class="next" href="17-capstone.html">17 Capstone: shape and ship →</a></nav>
 </main>

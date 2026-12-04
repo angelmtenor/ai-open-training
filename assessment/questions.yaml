@@ -502,6 +502,36 @@
   answer: 1
   explain: Automate every gate you would otherwise forget, including quality gates for AI behaviour.
 
+- module: "15"
+  q: crm-api answers 401 to a token whose `aud` is `llm-gateway`, although the signature is valid. Why is that right?
+  options:
+    - It is a bug; a valid signature is enough
+    - The token was issued for another service; accepting it would let anyone who holds a gateway token replay it against crm-api
+    - Tokens can only be used once
+    - crm-api cannot read tokens signed by Keycloak
+  answer: 1
+  explain: The audience says which service a token is for. Each service checks it, so a token stolen from one service does not open the others.
+
+- module: "15"
+  q: In the red-team lab, which defence stops all three attacks even with a model that obeys every instruction it reads?
+  options:
+    - Spotlighting (wrapping tool output in data tags)
+    - Detecting instruction-like text
+    - A policy in code that checks every write (target customer, links, promises of money) before it runs
+    - A longer system prompt
+  answer: 2
+  explain: The policy never looks at what the model read, only at what the agent is about to do. Keep the other layers, but count on the one in code.
+
+- module: "15"
+  q: "Why pin a GitHub Action to a commit (`org/action@3d3c42e…`) instead of a tag (`org/action@v7`)?"
+  options:
+    - Commits run faster
+    - A tag can be moved to other code by whoever controls the repository; a commit cannot change
+    - GitHub requires it
+    - Tags are deprecated
+  answer: 1
+  explain: Pins by commit (and by digest, for images) make what runs reproducible; Dependabot then proposes the updates as reviewed pull requests.
+
 - module: "16"
   q: A pod of crm-api crashes in Kubernetes. What happens with a Deployment of 2 replicas?
   options:
@@ -522,6 +552,26 @@
   answer: 1
   explain: Secrets keep sensitive values out of images and plain configuration (and can be backed by an external store).
 
+- module: "16"
+  q: Kubernetes has no `depends_on`. How does the lab keep crm-api from getting traffic before the seed job has loaded the customers?
+  options:
+    - It starts crm-api ten seconds later
+    - crm-api's readiness probe (/readyz) fails until there are customers, so its Service sends it no traffic until then
+    - The liveness probe restarts crm-api until the data is there
+    - It cannot; you must apply the manifests in order
+  answer: 1
+  explain: Readiness decides whether a pod gets traffic; liveness decides whether it is restarted. Init containers cover work that must finish before a service starts.
+
+- module: "16"
+  q: Why does every web-facing pod in the lab have a `preStop` pause of 5 seconds?
+  options:
+    - To give the application time to warm up
+    - When a pod is deleted it leaves the Service and gets its stop signal at the same time; the pause lets it serve the few requests still on their way
+    - Kubernetes requires it
+    - To slow down rollouts on purpose
+  answer: 1
+  explain: Without it, a rolling update lost about 1 request in 100 in the lab; with it, none.
+
 - module: "17"
   q: What is the best first deliverable for a new AI product idea?
   options:
@@ -541,3 +591,13 @@
     - Whatever is most impressive
   answer: 1
   explain: Complexity is a cost. Climb the ladder when a real requirement demands it.
+
+- module: "17"
+  q: Your commit-risk model reaches an F1 of 0.51 on the last 30% of history. What do you need before calling it good?
+  options:
+    - Nothing, 0.51 is above 0.5
+    - The score of a simple baseline (like "flag the biggest commits") on the same test commits
+    - A random split instead, to get a higher score
+    - A bigger model
+  answer: 1
+  explain: A score means something only next to a baseline. In the lab the size rule gets 0.36, so 0.51 is real progress; a random split would leak the future.

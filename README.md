@@ -170,9 +170,9 @@ works with either one.
 | # | Module | Rung | Hours | Skills Map | Status |
 |---|---|---|---|---|---|
 | 14 | [Observability](modules/14-observability/README.md) | 3–4 | 4 | 1.5, 2.5 | ✅ ready |
-| 15 | [Security, reliability and CI/CD](modules/15-security-cicd/README.md) | 3 | 4 | 2.4, 3.3 | 📝 outline |
-| 16 | [Infrastructure with Kubernetes](modules/16-kubernetes/README.md) | 4 | 5 | 2.5, 2.3 | 📝 outline |
-| 17 | [Capstone: shape and ship](modules/17-capstone/README.md) | 1–4 | 8 | 4.1–4.4 | 📝 outline |
+| 15 | [Security, reliability and CI/CD](modules/15-security-cicd/README.md) | 3 | 4 | 2.4, 3.3 | ✅ ready |
+| 16 | [Infrastructure with Kubernetes](modules/16-kubernetes/README.md) | 4 | 5 | 2.5, 2.3 | ✅ ready |
+| 17 | [Capstone: shape and ship](modules/17-capstone/README.md) | 1–4 | 8 | 4.1–4.4 | ✅ ready |
 <!-- END MODULE TABLE -->
 
 ## Quick start

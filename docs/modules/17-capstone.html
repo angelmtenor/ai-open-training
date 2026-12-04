@@ -13,38 +13,374 @@
   <nav><a href="../index.html">Home</a><a href="../modules/00-environment.html" aria-current=page>Modules</a><a href="../assessment.html">Self-assessment</a><a href="https://github.com/angelmtenor/ai-open-training">GitHub</a></nav>
 </header>
 <div class="layout">
-<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD <span class=tag>outline</span></a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes <span class=tag>outline</span></a></li><li><a href="17-capstone.html" aria-current=page><span class="num">17</span> Capstone: shape and ship <span class=tag>outline</span></a></li></ul></aside>
+<aside class="sidebar"><p class="side-title">Production</p><p class="side-level">Level 0 · Foundations</p><ul><li><a href="00-environment.html"><span class="num">00</span> Your development environment</a></li><li><a href="01-python-tooling.html"><span class="num">01</span> Python projects done right</a></li><li><a href="02-coding-agents.html"><span class="num">02</span> Working with a coding agent</a></li></ul><p class="side-level">Level 1 · AI with scripts</p><ul><li><a href="03-data-scripts.html"><span class="num">03</span> Data with scripts</a></li><li><a href="04-ml-scripts.html"><span class="num">04</span> Machine learning with scripts</a></li><li><a href="05-llm-scripts.html"><span class="num">05</span> LLM foundations with scripts</a></li><li><a href="06-rag-scripts.html"><span class="num">06</span> RAG with scripts</a></li><li><a href="07-agents-mcp-scripts.html"><span class="num">07</span> Agents and MCP with scripts</a></li><li><a href="08-evals-scripts.html"><span class="num">08</span> Evals with scripts</a></li></ul><p class="side-level">Level 2 · Services and architecture</p><ul><li><a href="09-architecture.html"><span class="num">09</span> Architecture: from scripts to a system</a></li><li><a href="10-first-microservice.html"><span class="num">10</span> Your first microservice</a></li><li><a href="11-microservices.html"><span class="num">11</span> Microservices that talk to each other</a></li><li><a href="12-docker-compose-app.html"><span class="num">12</span> A full app with Docker Compose</a></li><li><a href="13-data-platform.html"><span class="num">13</span> A small data platform</a></li></ul><p class="side-level">Level 3 · Production</p><ul><li><a href="14-observability.html"><span class="num">14</span> Observability</a></li><li><a href="15-security-cicd.html"><span class="num">15</span> Security, reliability and CI/CD</a></li><li><a href="16-kubernetes.html"><span class="num">16</span> Infrastructure with Kubernetes</a></li><li><a href="17-capstone.html" aria-current=page><span class="num">17</span> Capstone: shape and ship</a></li></ul></aside>
 <main class="content prose" data-module="17-capstone">
-<h1 id="17--capstone-shape-and-ship">17 — Capstone: shape and ship</h1><div class="meta"><span class="badge badge-outline">outline</span><span class="pill">Level 3</span><span class="pill">Rung 1–4</span><span class="pill">~8 h</span><span class="chip" title="Driving the build loop">4.1</span><span class="chip" title="Making product decisions">4.2</span><span class="chip" title="Communicating and leading">4.3</span><span class="chip" title="High agency ownership">4.4</span></div>
+<h1 id="17--capstone-shape-and-ship">17 — Capstone: shape and ship</h1><div class="meta"><span class="badge badge-ready">ready</span><span class="pill">Level 3</span><span class="pill">Rung 1–4</span><span class="pill">~8 h</span><span class="chip" title="Driving the build loop">4.1</span><span class="chip" title="Making product decisions">4.2</span><span class="chip" title="Communicating and leading">4.3</span><span class="chip" title="High agency ownership">4.4</span></div>
 <blockquote>
-<p>📝 <strong>Outline.</strong> This module's objectives, lab plan and checklist are final. The full
-walkthrough and reference code are in progress.</p>
 <p><strong>Goal:</strong> shape and ship a small AI product of your own: choose the problem, decide what to build, build it in small batches and present it.</p>
 <p><strong>Level 3 (Production) · Rung 1 (scripts), 2 (local microservices), 3 (Docker Compose), 4 (Kubernetes) · ~8 h · Skills Map 4.1, 4.2, 4.3, 4.4</strong></p>
 </blockquote>
 <h2 id="why-this-matters">Why this matters</h2>
 <p>The Skills Map's fourth area is about judgement: what to build, in what order, and how to bring people along. Code is the easy part. This module asks you to own the outcome, from the one-pager to the demo.</p>
+<p>In modules 00 to 16 someone else chose the problem (keep Acme Cloud's customers), the data (the
+scenario), the technique (each module's) and the rung. Here you choose all four, and you defend
+the choice. Everything you built is now a toolbox: the scripts of modules 03 to 08, the services
+of 10 and 11, the stack of 12 to 15, the cluster of 16.</p>
 <h2 id="concepts">Concepts</h2>
+<h3 id="problem-first">Problem first</h3>
+<p>Most failed AI products are good models for a problem nobody had. Before any code, write down:</p>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>A weak answer</th>
+<th>A strong answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Who has the pain?</td>
+<td>"developers"</td>
+<td>"the two senior reviewers of the Insights team"</td>
+</tr>
+<tr>
+<td>Which decision does it support?</td>
+<td>"insights about code"</td>
+<td>"which of today's changes to review most carefully"</td>
+</tr>
+<tr>
+<td>How will you know it works?</td>
+<td>"users like it"</td>
+<td>"reading the top 25% flagged finds 50% of the commits that later needed a fix"</td>
+</tr>
+<tr>
+<td>What is it compared with?</td>
+<td>nothing</td>
+<td>"the size rule finds 40%"</td>
+</tr>
+</tbody>
+</table>
+<p>The last row matters most. A model without a <strong>baseline</strong> has no score: 0.5 F1 is great when the
+simple rule gets 0.36, and useless when it gets 0.6.</p>
+<h3 id="the-one-pager">The one-pager</h3>
+<p>One page, ten sections: problem, users, decision, success metric, scope (in and <strong>out</strong>), approach,
+rung, risks, cost, plan. If it does not fit on a page, the scope is too big. Writing "out" is the
+hardest part, and the most useful: every item there is a week you get back.</p>
+<p>The kit's <code>check-brief</code> reads your brief and points at the gaps anyone will ask about: no number
+in the success metric, nothing out of scope, no rung, fewer than three risks, no cost. It cannot
+tell you whether the idea is good. It makes sure the conversation about the idea can start.</p>
+<h3 id="the-build-loop-small-demoable-batches">The build loop: small, demoable batches</h3>
+<div class="highlight"><pre><span></span><code> one-pager ─▶ batch 1: a script, real data, a baseline ─▶ show it to ONE user ─▶ write down what changed
+                 ▲                                                                  │
+                 └────────── batch 2, 3, …: each one ends with something to show ◀──┘
+</code></pre></div>
+
+<p>A <strong>batch</strong> is a week or less and ends with a demo, not with "80% done". Show every batch to the
+same real person, and write their feedback down the same day in the build log. The rubric grades
+the loop, not only the result: "Prototype → MVP in small, demoable batches; feedback used".</p>
+<h3 id="choosing-the-rung">Choosing the rung</h3>
+<table>
+<thead>
+<tr>
+<th>Rung</th>
+<th>Choose it when</th>
+<th>Module</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 Scripts</td>
+<td>one user, data in files, results read by a person</td>
+<td>03–08</td>
+</tr>
+<tr>
+<td>2 Local services</td>
+<td>a second program must call it (an MCP client, a web page)</td>
+<td>10–11</td>
+</tr>
+<tr>
+<td>3 Docker Compose</td>
+<td>several services, a team, one machine</td>
+<td>12–15</td>
+</tr>
+<tr>
+<td>4 Kubernetes</td>
+<td>many users, uptime that matters, several machines</td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<p>Start on the lowest rung that meets a <strong>real</strong> need, and climb when a real need appears. Each rung
+up costs time to build, to run and to explain. "It might need to scale" is not a need. "Thirty
+people use it every morning and it was down twice" is.</p>
+<h3 id="product-decisions">Product decisions</h3>
 <ul>
-<li>Problem first: users, pain, the decision the AI supports, and how you will measure success</li>
-<li>Driving the build loop: prototype → MVP → production in small, demoable batches</li>
-<li>Choosing the rung: scripts, services, Compose or Kubernetes, and why not more</li>
-<li>Product decisions: scope cuts, build vs buy, risks, cost per user</li>
-<li>Communicating: a one-pager, a demo, and an honest limitations slide</li>
-<li>High-agency ownership: unblock yourself, ask early, ship</li>
+<li><strong>Build or buy.</strong> A hosted model, an open-source tool or a SaaS product often beats a week of
+  your code. Write down what you did not build, and why.</li>
+<li><strong>Cost per user.</strong> Tokens × calls × users, plus hosting. Module 05 priced tokens and module 14
+  measured them. Know the number before someone asks.</li>
+<li><strong>Risks.</strong> Data (quality, leakage, privacy), model (wrong answers, bias, prompt injection),
+  product (nobody uses it), cost. Name each one, and what you will do about it.</li>
 </ul>
-<h2 id="lab-plan">Lab plan</h2>
-<ol>
-<li>Pick a track: <strong>Dev Copilot</strong> (commit/PR risk from git history, diff summaries, RAG over a codebase), a <strong>new scenario</strong> for CRM Copilot, or your own domain</li>
-<li>Write a one-page brief: problem, users, success metric, scope, risks, rung</li>
-<li>Prototype in a week on rung 1; collect feedback from one real user</li>
-<li>Build the MVP with evals and observability from the start</li>
-<li>Present: 10-minute demo + metrics + what you would do next</li>
-</ol>
+<h3 id="communicating-and-owning-it">Communicating and owning it</h3>
+<p>The demo is ten minutes: the problem in a user's words, the main path live, the metric against the
+baseline, one architecture picture, an <strong>honest limitations slide</strong>, and the next step. Saying where
+it fails earns more trust than any metric. Ownership means you unblock yourself: you ask early, you
+cut scope when the week runs out, and you ship the smaller thing.</p>
+<h2 id="the-tracks">The tracks</h2>
+<p>Pick one. All three are graded with the same rubric.</p>
+<table>
+<thead>
+<tr>
+<th>Track</th>
+<th>What you build</th>
+<th>Start from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dev Copilot</strong></td>
+<td>which commits will need a fix: a risk model on git history, diff summaries with an LLM, RAG over the code base</td>
+<td>the kit's <code>dev-extract</code> (below) and modules 04, 05, 06</td>
+</tr>
+<tr>
+<td><strong>A new CRM scenario</strong></td>
+<td>the CRM Copilot for another business (a gym, a SaaS for schools, a bank's small-business desk)</td>
+<td><code>scenarios/README.md</code> ("Add your own scenario"): new data, same code</td>
+</tr>
+<tr>
+<td><strong>Your own domain</strong></td>
+<td>a problem you or your team really have</td>
+<td>the templates, and the module that fits your first batch</td>
+</tr>
+</tbody>
+</table>
+<h2 id="lab">Lab</h2>
+<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/17-capstone/lab
+make<span class="w"> </span>setup
+</code></pre></div>
+
+<h3 id="step-1--start-your-project">Step 1 — Start your project</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>new<span class="w"> </span><span class="nv">NAME</span><span class="o">=</span>my-product
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ …/lab/projects/my-product: brief.md, build-log.md, eval-report.md, demo.md — start with the brief
+</code></pre></div>
+
+<table>
+<thead>
+<tr>
+<th>Template</th>
+<th>Use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brief.md</code></td>
+<td>the one-pager, before any code</td>
+</tr>
+<tr>
+<td><code>build-log.md</code></td>
+<td>one entry per batch: built, shown to, feedback, changed because of it</td>
+</tr>
+<tr>
+<td><code>eval-report.md</code></td>
+<td>data, baseline, results, where it fails, limits</td>
+</tr>
+<tr>
+<td><code>demo.md</code></td>
+<td>the ten minutes, minute by minute</td>
+</tr>
+</tbody>
+</table>
+<p>Keep the project in your own copy of the repository (or in its own repository), under version
+control from the first day.</p>
+<h3 id="step-2--write-the-brief-and-check-it">Step 2 — Write the brief, and check it</h3>
+<p>Read the example first: <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/17-capstone/lab/examples/dev-copilot/brief.md"><code>examples/dev-copilot/brief.md</code></a>, a
+filled brief for the Dev Copilot track. Then write yours, and check it:</p>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check-brief<span class="w"> </span><span class="nv">NAME</span><span class="o">=</span>my-product
+</code></pre></div>
+
+<p>An empty template:</p>
+<div class="highlight"><pre><span></span><code>✗ Title: give the product a name
+✗ Problem: still empty
+…
+✗ Plan: still empty
+
+11 to fix
+</code></pre></div>
+
+<p>Halfway there:</p>
+<div class="highlight"><pre><span></span><code>✗ Success metric: no number. Give a target you can measure
+✗ Scope: nothing listed as out. Saying what you will NOT build is the point
+✗ Risks: 1 listed, give at least 3
+! Rung: say why, and why not one rung higher
+
+3 to fix
+</code></pre></div>
+
+<p>Done:</p>
+<div class="highlight"><pre><span></span><code>✓ the brief answers the usual questions
+</code></pre></div>
+
+<p>Then show it to the person you named under <strong>Users</strong>, before you write code. Their first reaction
+is your first feedback entry in <code>build-log.md</code>.</p>
+<h3 id="step-3--batch-1-data-and-a-baseline-dev-copilot-track">Step 3 — Batch 1: data and a baseline (Dev Copilot track)</h3>
+<p>The hardest part of the Dev Copilot track is the dataset. The kit makes one from any git repository:
+one row per commit, with features known <strong>at the time of the commit</strong>, and a label from the
+<strong>future</strong>: did a fix commit change the same files in the next 30 days?</p>
+<p>Try it on a real project's history (13 MB, read with <code>git log</code> only):</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>--bare<span class="w"> </span>https://github.com/pallets/flask.git<span class="w"> </span>/tmp/flask.git
+make<span class="w"> </span>dev-extract<span class="w"> </span><span class="nv">REPO</span><span class="o">=</span>/tmp/flask.git
+make<span class="w"> </span>dev-report
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>✓ 3825 commits → …/lab/output/commits.csv (1333 needed a fix within 30 days)
+{
+  "commits": 3825,
+  "train": 2677,
+  "test": 1148,
+  "positive_rate_test": 0.223,
+  "rule_threshold_lines": 32,
+  "flagged_share": 0.278,
+  "precision": 0.323,
+  "recall": 0.402,
+  "f1": 0.358
+}
+</code></pre></div>
+
+<p>Read it like module 04:</p>
+<ul>
+<li><strong>The split is by time</strong>: the first 70% of commits to train, the last 30% to test. A random split
+  would let the model learn from the future of the commits it is tested on.</li>
+<li><strong>22% of test commits needed a fix.</strong> Flagging at random would give a precision of 0.22.</li>
+<li><strong>The baseline</strong>: flag every commit bigger than 32 changed lines (the 75th percentile of the
+  training commits). It flags 28% of the test commits and finds 40% of the ones that needed a fix.
+  That is the number to beat.</li>
+<li><strong>The last 30 days are left out</strong>: their future is not written yet, so they cannot be labelled.
+  (This is why the kit finds 0 usable commits in a repository younger than 30 days.)</li>
+</ul>
+<p>As a quick check that there is something to learn, an untuned LightGBM on the same features, flagging
+the same 28%, reached an F1 of 0.51 (precision 0.46, recall 0.57) in our run. Tuning it with Optuna
+and explaining it with SHAP, as in module 04, is your batch 2.</p>
+<p><strong>Check the label by hand.</strong> It is a cheap version of the SZZ algorithm, and it is noisy: a commit
+called "fix typo" counts as a fix, and the fix may not be for the commit we blame. Open
+<code>output/commits.csv</code>, take 20 rows with <code>needed_fix = 1</code>, read the commits (<code>git show &lt;sha&gt;</code>), and
+write in your eval report how many labels you agree with. That number is a limit of every result
+you show.</p>
+<p>The features, all from the commit or its past:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Why it may matter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>n_files</code>, <code>n_dirs</code>, <code>lines_added</code>, <code>lines_deleted</code></td>
+<td>big, scattered changes are hard to review</td>
+</tr>
+<tr>
+<td><code>touches_tests</code>, <code>only_docs</code></td>
+<td>tests lower the risk; docs carry little</td>
+</tr>
+<tr>
+<td><code>is_fix</code></td>
+<td>fixes often need fixes</td>
+</tr>
+<tr>
+<td><code>files_prior_changes</code>, <code>files_prior_fixes</code>, <code>days_since_files_changed</code></td>
+<td>some files are hot spots</td>
+</tr>
+<tr>
+<td><code>author_prior_commits</code></td>
+<td>experience with this code base</td>
+</tr>
+<tr>
+<td><code>hour_utc</code>, <code>weekday</code>, <code>message_words</code></td>
+<td>late changes, terse messages</td>
+</tr>
+</tbody>
+</table>
+<h3 id="step-4--batches-2-and-up">Step 4 — Batches 2 and up</h3>
+<p>What each batch brings is yours to decide. Reuse, don't rewrite:</p>
+<table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Take it from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a tuned, explained model</td>
+<td>module 04 (LightGBM, Optuna, SHAP, a time split)</td>
+</tr>
+<tr>
+<td>an LLM summary with a schema</td>
+<td>module 05</td>
+</tr>
+<tr>
+<td>retrieval over documents or code</td>
+<td>module 06 (a new scenario folder with your documents)</td>
+</tr>
+<tr>
+<td>an agent with tools and guardrails</td>
+<td>module 07, and module 15's red team</td>
+</tr>
+<tr>
+<td>evals and a quality gate</td>
+<td>module 08</td>
+</tr>
+<tr>
+<td>an API, then a stack</td>
+<td>modules 10–12</td>
+</tr>
+<tr>
+<td>scheduled data, a registry</td>
+<td>module 13</td>
+</tr>
+<tr>
+<td>traces, metrics, cost</td>
+<td>module 14</td>
+</tr>
+<tr>
+<td>sign-in, secrets, a pipeline</td>
+<td>module 15</td>
+</tr>
+<tr>
+<td>a cluster</td>
+<td>module 16</td>
+</tr>
+</tbody>
+</table>
+<p>Every batch: run the evals against the baseline, write the build log, show it to your user.</p>
+<h3 id="step-5--present">Step 5 — Present</h3>
+<p>Fill <code>demo.md</code> and <code>eval-report.md</code>, rehearse once with a timer, and present. The checklist below is
+what you submit. Grading uses the
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/assessment/README.md#3-capstone-rubric-module-17">capstone rubric</a>: problem and product,
+build loop, engineering base, AI quality, operations, security and responsibility, communication.</p>
+<h3 id="tests">Tests</h3>
+<div class="highlight"><pre><span></span><code>make<span class="w"> </span>check
+</code></pre></div>
+
+<div class="highlight"><pre><span></span><code>16 passed
+✓ check complete
+</code></pre></div>
+
+<p>The tests build a tiny git repository with known commits and check the labels, that every feature
+uses only the past, and that the brief checker catches each gap.</p>
 <h2 id="challenges">Challenges</h2>
 <ol>
-<li>Add a second scenario to your product with no code changes</li>
-<li>Run it for a week and report the costs and incidents</li>
+<li><strong>A second scenario with no code changes.</strong> If your product reads a scenario folder, add a
+   second one (another repository, another business) and run everything again with only
+   <code>--scenario</code> changed. What broke tells you what you hard-coded.</li>
+<li><strong>Run it for a week.</strong> Deploy it on the rung you chose, use it for real for five working days,
+   and report: what it cost, what broke, how often people used it, and what you would change.</li>
+<li><strong>Better labels.</strong> Replace the file-level label with line-level blame (the real SZZ: <code>git blame</code>
+   the lines a fix changed, and label the commits that wrote them). Compare the noise on the same
+   20 commits.</li>
 </ol>
 <h2 id="done-when">Done when…</h2>
 <ul>
@@ -55,6 +391,9 @@ walkthrough and reference code are in progress.</p>
 <ul>
 <li><a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map: Shaping the build</a></li>
 <li><a href="https://github.com/angelmtenor/ai-circus-framework">AI Open Framework</a>: ideas for scenarios at full scale</li>
+<li><a href="https://basecamp.com/shapeup">Shape Up</a>: appetite, scope cuts and small batches</li>
+<li><a href="https://arxiv.org/abs/1903.01742">SZZ, unleashed</a>: how the "which commit caused the bug" label is built properly, and its limits</li>
+<li><a href="https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems">Hidden technical debt in machine learning systems</a>: why the model is the small box</li>
 </ul>
 <nav class="pager"><a class="prev" href="16-kubernetes.html">← 16 Infrastructure with Kubernetes</a><span></span></nav>
 </main>

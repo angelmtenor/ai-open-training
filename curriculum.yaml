@@ -262,7 +262,7 @@ modules:
     title: Security, reliability and CI/CD
     level: 3
     hours: 4
-    status: outline
+    status: ready
     runtimes: [compose]
     skills: ["2.4", "2.5", "3.3"]
     summary: Token auth and an identity provider, secrets, dependency and image scanning, a testing strategy and a GitHub Actions pipeline.
@@ -272,7 +272,7 @@ modules:
     title: Infrastructure with Kubernetes
     level: 3
     hours: 5
-    status: outline
+    status: ready
     runtimes: [k8s]
     skills: ["2.5", "2.3"]
     summary: From Compose to k3d/k3s — deployments, services, ingress, config, secrets, scaling, a lite profile and the observability bundle.
@@ -282,7 +282,7 @@ modules:
     title: "Capstone: shape and ship"
     level: 3
     hours: 8
-    status: outline
+    status: ready
     runtimes: [scripts, services, compose, k8s]
     skills: ["4.1", "4.2", "4.3", "4.4"]
     summary: Pick a problem (Dev Copilot or your own scenario), write the one-pager, go prototype to MVP in small batches on the rung that fits, and present it.

@@ -573,7 +573,7 @@ answers per level and use the table at the end to decide where to start.
 
 </details>
 
-## Level 3 — Production (11 questions)
+## Level 3 — Production (17 questions)
 
 **44. Which signal shows one user request as it travels across several services?** <sub>module 14</sub>
 
@@ -666,55 +666,133 @@ answers per level and use the table at the end to decide where to start.
 
 </details>
 
-**51. A pod of crm-api crashes in Kubernetes. What happens with a Deployment of 2 replicas?** <sub>module 16</sub>
+**51. crm-api answers 401 to a token whose `aud` is `llm-gateway`, although the signature is valid. Why is that right?** <sub>module 15</sub>
 
-- **A)** The service is down until you restart it
-- **B)** Kubernetes starts a replacement; the Service keeps routing to the healthy replica meanwhile
-- **C)** The cluster stops
+- **A)** The token was issued for another service; accepting it would let anyone who holds a gateway token replay it against crm-api
+- **B)** It is a bug; a valid signature is enough
+- **C)** Tokens can only be used once
+- **D)** crm-api cannot read tokens signed by Keycloak
+
+<details><summary>Show answer</summary>
+
+**A.** The audience says which service a token is for. Each service checks it, so a token stolen from one service does not open the others. → [Module 15: Security, reliability and CI/CD](../modules/15-security-cicd/README.md)
+
+</details>
+
+**52. In the red-team lab, which defence stops all three attacks even with a model that obeys every instruction it reads?** <sub>module 15</sub>
+
+- **A)** A policy in code that checks every write (target customer, links, promises of money) before it runs
+- **B)** Spotlighting (wrapping tool output in data tags)
+- **C)** A longer system prompt
+- **D)** Detecting instruction-like text
+
+<details><summary>Show answer</summary>
+
+**A.** The policy never looks at what the model read, only at what the agent is about to do. Keep the other layers, but count on the one in code. → [Module 15: Security, reliability and CI/CD](../modules/15-security-cicd/README.md)
+
+</details>
+
+**53. Why pin a GitHub Action to a commit (`org/action@3d3c42e…`) instead of a tag (`org/action@v7`)?** <sub>module 15</sub>
+
+- **A)** GitHub requires it
+- **B)** Commits run faster
+- **C)** Tags are deprecated
+- **D)** A tag can be moved to other code by whoever controls the repository; a commit cannot change
+
+<details><summary>Show answer</summary>
+
+**D.** Pins by commit (and by digest, for images) make what runs reproducible; Dependabot then proposes the updates as reviewed pull requests. → [Module 15: Security, reliability and CI/CD](../modules/15-security-cicd/README.md)
+
+</details>
+
+**54. A pod of crm-api crashes in Kubernetes. What happens with a Deployment of 2 replicas?** <sub>module 16</sub>
+
+- **A)** Kubernetes starts a replacement; the Service keeps routing to the healthy replica meanwhile
+- **B)** The cluster stops
+- **C)** The service is down until you restart it
 - **D)** All pods restart
 
 <details><summary>Show answer</summary>
 
-**B.** Deployments maintain the desired replica count; Services route only to ready pods. → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
+**A.** Deployments maintain the desired replica count; Services route only to ready pods. → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
 
 </details>
 
-**52. Where should a service's API key be configured in Kubernetes?** <sub>module 16</sub>
+**55. Where should a service's API key be configured in Kubernetes?** <sub>module 16</sub>
 
-- **A)** In a Secret, mounted as an environment variable or file
-- **B)** In a ConfigMap
-- **C)** In the pod name
-- **D)** Hard-coded in the image
+- **A)** In the pod name
+- **B)** In a Secret, mounted as an environment variable or file
+- **C)** Hard-coded in the image
+- **D)** In a ConfigMap
 
 <details><summary>Show answer</summary>
 
-**A.** Secrets keep sensitive values out of images and plain configuration (and can be backed by an external store). → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
+**B.** Secrets keep sensitive values out of images and plain configuration (and can be backed by an external store). → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
 
 </details>
 
-**53. What is the best first deliverable for a new AI product idea?** <sub>module 17</sub>
+**56. Kubernetes has no `depends_on`. How does the lab keep crm-api from getting traffic before the seed job has loaded the customers?** <sub>module 16</sub>
 
-- **A)** A 50-slide strategy deck
-- **B)** A one-page brief (problem, users, success metric, scope, risks) and a small runnable prototype
-- **C)** A fine-tuned model
-- **D)** A Kubernetes cluster
+- **A)** It cannot; you must apply the manifests in order
+- **B)** The liveness probe restarts crm-api until the data is there
+- **C)** crm-api's readiness probe (/readyz) fails until there are customers, so its Service sends it no traffic until then
+- **D)** It starts crm-api ten seconds later
 
 <details><summary>Show answer</summary>
 
-**B.** Shape the problem and test it cheaply before scaling the solution. → [Module 17: Capstone: shape and ship](../modules/17-capstone/README.md)
+**C.** Readiness decides whether a pod gets traffic; liveness decides whether it is restarted. Init containers cover work that must finish before a service starts. → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
 
 </details>
 
-**54. Which rung should an MVP use?** <sub>module 17</sub>
+**57. Why does every web-facing pod in the lab have a `preStop` pause of 5 seconds?** <sub>module 16</sub>
 
-- **A)** Always Kubernetes
-- **B)** The lowest rung that meets its real needs (users, reliability, scale), moving up only when needed
-- **C)** Whatever is most impressive
+- **A)** To give the application time to warm up
+- **B)** When a pod is deleted it leaves the Service and gets its stop signal at the same time; the pause lets it serve the few requests still on their way
+- **C)** Kubernetes requires it
+- **D)** To slow down rollouts on purpose
+
+<details><summary>Show answer</summary>
+
+**B.** Without it, a rolling update lost about 1 request in 100 in the lab; with it, none. → [Module 16: Infrastructure with Kubernetes](../modules/16-kubernetes/README.md)
+
+</details>
+
+**58. What is the best first deliverable for a new AI product idea?** <sub>module 17</sub>
+
+- **A)** A one-page brief (problem, users, success metric, scope, risks) and a small runnable prototype
+- **B)** A Kubernetes cluster
+- **C)** A 50-slide strategy deck
+- **D)** A fine-tuned model
+
+<details><summary>Show answer</summary>
+
+**A.** Shape the problem and test it cheaply before scaling the solution. → [Module 17: Capstone: shape and ship](../modules/17-capstone/README.md)
+
+</details>
+
+**59. Which rung should an MVP use?** <sub>module 17</sub>
+
+- **A)** The lowest rung that meets its real needs (users, reliability, scale), moving up only when needed
+- **B)** Whatever is most impressive
+- **C)** Always Kubernetes
 - **D)** Always scripts
 
 <details><summary>Show answer</summary>
 
-**B.** Complexity is a cost. Climb the ladder when a real requirement demands it. → [Module 17: Capstone: shape and ship](../modules/17-capstone/README.md)
+**A.** Complexity is a cost. Climb the ladder when a real requirement demands it. → [Module 17: Capstone: shape and ship](../modules/17-capstone/README.md)
+
+</details>
+
+**60. Your commit-risk model reaches an F1 of 0.51 on the last 30% of history. What do you need before calling it good?** <sub>module 17</sub>
+
+- **A)** A bigger model
+- **B)** Nothing, 0.51 is above 0.5
+- **C)** The score of a simple baseline (like "flag the biggest commits") on the same test commits
+- **D)** A random split instead, to get a higher score
+
+<details><summary>Show answer</summary>
+
+**C.** A score means something only next to a baseline. In the lab the size rule gets 0.36, so 0.51 is real progress; a random split would leak the future. → [Module 17: Capstone: shape and ship](../modules/17-capstone/README.md)
 
 </details>
 
@@ -725,7 +803,7 @@ answers per level and use the table at the end to decide where to start.
 | 0 — Foundations | 8 | | 6 or more |
 | 1 — AI with scripts | 15 | | 11 or more |
 | 2 — Services and architecture | 20 | | 14 or more |
-| 3 — Production | 11 | | 8 or more |
+| 3 — Production | 17 | | 12 or more |
 
 **Where to start:** take the lowest level where you scored under 70%, and start at the module of the
 first question you missed in that level. If you are above 70% everywhere, go to the capstone
