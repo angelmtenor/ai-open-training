@@ -21,6 +21,8 @@ You need four things:
 | **uv + Docker** | uv manages Python and its packages. Docker runs services in containers (from module 10) |
 | **Claude Code** | A coding agent in the terminal. Module 02 teaches you to work with it |
 
+<p align="center"><img src="../../docs/img/figures/00-environment.svg" alt="Your computer runs VS Code and the browser; Linux (WSL, a VM or native Ubuntu) holds the course, uv, Docker, Claude Code and the check script" width="100%"></p>
+
 ## Pick your path
 
 | You have… | Do this | Then |

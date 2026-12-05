@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="LLM foundations with scripts">
+<title>LLM foundations with scripts</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker></defs>
+<rect width="1160" height="600" rx="18" fill="#0b1020"/>
+<rect x="820.0" y="104.0" width="300.0" height="466.0" rx="14" fill="#33c7ff" fill-opacity="0.06" stroke="#33c7ff" stroke-opacity="0.35"/>
+<text x="838.0" y="131.0" font-size="13" font-weight="800" fill="#33c7ff" letter-spacing="1.5" text-anchor="start">ONE CLIENT, ANY PROVIDER</text>
+<path d="M200.0,170.0 V566" stroke="#34d399" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M640.0,170.0 V566" stroke="#f472b6" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 5"/>
+<path d="M200.0,214.0 L640.0,214.0" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M640.0,270.0 L200.0,270.0" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M200.0,396.0 L640.0,396.0" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M640.0,452.0 L200.0,452.0" fill="none" stroke="#f472b6" stroke-width="2" stroke-linecap="round" marker-end="url(#m1)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">LLM foundations with scripts</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">The model has no memory and cannot run anything: your code sends everything and runs every tool.</text>
+<rect x="90.0" y="112.0" width="220.0" height="58.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="200.0" y="137.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">your code</text>
+<text x="200.0" y="156.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">anthropic SDK</text>
+<rect x="520.0" y="112.0" width="240.0" height="58.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="640.0" y="137.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">the model</text>
+<text x="640.0" y="156.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">Claude API, or Ollama locally</text>
+<rect x="80.0" y="300.0" width="240.0" height="56.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="200.0" y="324.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">runs the tool</text>
+<text x="200.0" y="343.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">your code decides what it does</text>
+<rect x="80.0" y="482.0" width="240.0" height="76.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="200.0" y="508.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">validates the JSON</text>
+<text x="200.0" y="527.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">Pydantic; on error, send it</text>
+<text x="200.0" y="544.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">back and retry once</text>
+<rect x="844.0" y="146.0" width="252.0" height="92.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="858.0" y="180.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Claude</text>
+<text x="858.0" y="199.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">anthropic.Anthropic()</text>
+<text x="858.0" y="216.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">reads ANTHROPIC_API_KEY</text>
+<rect x="844.0" y="254.0" width="252.0" height="92.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="858.0" y="288.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Ollama, on your laptop</text>
+<text x="858.0" y="307.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">base_url = localhost:11434</text>
+<text x="858.0" y="324.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">api_key = &quot;ollama&quot;</text>
+<rect x="844.0" y="392.0" width="252.0" height="152.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="858.0" y="439.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Cost is tokens × price</text>
+<text x="858.0" y="458.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">1,000 input × $4 / M</text>
+<text x="858.0" y="475.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">+ 200 output × $20 / M</text>
+<text x="858.0" y="492.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">= $0.008 per call on Opus</text>
+<text x="858.0" y="509.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">× 10,000 customers a day</text>
+<text x="420.0" y="205.0" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">create(model, system, messages, tools)</text>
+<circle cx="216.0" cy="214.0" r="11" fill="#34d399" stroke="#0b1020" stroke-width="2"/>
+<text x="216.0" y="218.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">1</text>
+<text x="420.0" y="261.0" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">stop_reason: tool_use · get_account(C0754)</text>
+<circle cx="624.0" cy="270.0" r="11" fill="#f472b6" stroke="#0b1020" stroke-width="2"/>
+<text x="624.0" y="274.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">2</text>
+<text x="420.0" y="387.0" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">messages so far + the tool_result</text>
+<circle cx="216.0" cy="396.0" r="11" fill="#34d399" stroke="#0b1020" stroke-width="2"/>
+<text x="216.0" y="400.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">3</text>
+<text x="420.0" y="443.0" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">stop_reason: end_turn · text + usage</text>
+<circle cx="624.0" cy="452.0" r="11" fill="#f472b6" stroke="#0b1020" stroke-width="2"/>
+<text x="624.0" y="456.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">4</text>
+<text x="640.0" y="520.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">every reply: input + output tokens</text>
+<text x="640.0" y="538.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">print them, and the cost</text>
+<text x="970.0" y="370.0" font-size="12.5" font-weight="700" fill="#33c7ff" text-anchor="middle">only .env changes</text>
+</svg>

@@ -2,6 +2,10 @@
 
 **A hands-on path from an empty laptop to production AI systems.**
 
+<p align="center">
+  <a href="https://angelmtenor.github.io/ai-open-training/"><b>📖 Read the course as a website → angelmtenor.github.io/ai-open-training</b></a>
+</p>
+
 Eighteen practical modules in four levels, built around one small product. You start with a Linux
 development environment and plain Python scripts. You finish by running the same product as
 microservices on Docker Compose and Kubernetes, with observability, evals and CI/CD. Every module
@@ -11,7 +15,13 @@ The course covers the four areas of DeepLearning.AI's
 [AI Engineering Skills Map](https://www.deeplearning.ai/resources/ai-engineering-skills), plus the
 architecture, data, infrastructure and observability foundations that production AI systems need.
 
-> 🌐 **Browse it as a website:** clone the repo and open `docs/index.html` in your browser.
+<p align="center">
+  <a href="https://angelmtenor.github.io/ai-open-training/"><img src="docs/img/figures/course-map.svg" alt="Course map: 18 modules in four levels, from your development environment to a capstone on Kubernetes" width="100%"></a>
+</p>
+
+> 🌐 **Browse it as a website:** [angelmtenor.github.io/ai-open-training](https://angelmtenor.github.io/ai-open-training/),
+> with every module, a sidebar and an interactive self-assessment. Offline, run `make serve` in your
+> clone (or open `docs/index.html`).
 >
 > 🧭 **Not sure where to start?** Take the [self-assessment quiz](assessment/quiz.md). It tells you
 > which module to begin with.
@@ -199,18 +209,18 @@ with your coding agent, and compare.
 
 ## Assessment and progress
 
-Everything works on GitHub itself or from a local clone. Nothing needs to be hosted anywhere else.
+Everything works on GitHub itself, on the course website, or from a local clone.
 
-| What | On GitHub | From a local clone |
+| What | On GitHub | On the [website](https://angelmtenor.github.io/ai-open-training/) (or `make serve` in a clone) |
 |---|---|---|
-| **Lessons** | Module READMEs (this repo) | `docs/index.html`: the same content as a website |
-| **Self-assessment** | [assessment/quiz.md](assessment/quiz.md), with answers behind "Show answer" toggles | `docs/assessment.html`: automatic scoring and a recommended start |
+| **Lessons** | Module READMEs (this repo) | The same content, with a sidebar, previous/next links and copy buttons on code |
+| **Self-assessment** | [assessment/quiz.md](assessment/quiz.md), with answers behind "Show answer" toggles | [The interactive quiz](https://angelmtenor.github.io/ai-open-training/assessment.html): automatic scoring and a recommended start |
 | **Progress** | A **"My progress" issue** in your own copy: tick boxes, see "12 of 62 tasks" ([how](assessment/README.md#track-your-progress)) | Checklists on the site remember your ticks |
 | **Grading** | [Lab and capstone rubrics](assessment/README.md) | — |
 
-To browse the site locally, clone the repo and open `docs/index.html` in your browser (or run
-`make serve`). Maintainers can also publish `docs/` with GitHub Pages from this same repository
-(Settings → Pages → Branch `main`, folder `/docs`).
+The website is `docs/`, published by GitHub Pages from this repository (branch `main`, folder
+`/docs`). In your own copy, turn it on in Settings → Pages to get your own site; offline, run
+`make serve` (or open `docs/index.html`).
 
 ## Repository layout
 

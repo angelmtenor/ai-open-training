@@ -18,6 +18,8 @@ own agent can all use them.
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/07-agents-mcp-scripts.svg" alt="The agent loop with guardrails in code (allow-list, human approval, step limit, audit log) and the crm-mcp server serving the same tools to Claude Code, the lab's agent and Open WebUI" width="100%"></p>
+
 ### Workflow or agent?
 
 ```text

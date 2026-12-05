@@ -25,6 +25,10 @@
 <p>Module 11 gave every service JSON logs and one request id across all of them. You could follow a
 request with <code>grep</code>, one log file at a time. This module adds the other two signals and one
 place to look at all three:</p>
+<p align="center"><img src="../img/figures/14-observability.svg" alt="Services under opentelemetry-instrument send OTLP to the lgtm container (collector, Tempo, Prometheus, Loki, Grafana); below, one trace as a span waterfall" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code> web ─▶ crm-api ─▶ prediction          each service, started under `opentelemetry-instrument`,
   │        └─────▶ llm-gateway ◀─ rag  sends traces, metrics and logs (OTLP) ─┐
   └──────────────▶ rag                                                         ▼
@@ -34,6 +38,7 @@ place to look at all three:</p>
                                            Grafana: dashboard + alert ◀──┘   http://grafana.localhost:8080
 </code></pre></div>
 
+</details>
 <h2 id="concepts">Concepts</h2>
 <h3 id="three-signals">Three signals</h3>
 <table>

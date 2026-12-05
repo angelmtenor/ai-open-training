@@ -1,24 +1,24 @@
 /* AI Open Training — site styles. Source: scripts/site/style.css (copied to docs/assets by make site). */
 @import url("pygments.css");
 
+/* White Tron: the light theme of the AI Open Framework (white surfaces, Tron blue and cyan). */
 :root {
-  --bg: #fbfbfa; --surface: #ffffff; --text: #1d1f23; --muted: #5d6470; --border: #e3e5e8;
-  --accent: #0f766e; --accent-soft: #e6f4f2; --code-bg: #f4f5f7;
-  --ok: #15803d; --wip: #a16207;
+  color-scheme: light;
+  --bg: #ffffff; --surface: #ffffff; --surface-2: #f4f8fc; --text: #16202b; --text-h: #0a1520; --muted: #5b7086;
+  --border: #d7e3ee; --border-strong: #a9c3db;
+  --accent: #0072e0; --accent-2: #33c7ff; --accent-soft: rgba(0, 114, 224, 0.08); --code-bg: #eef3f8;
+  --ok: #17b06b; --wip: #c98a00; --bad: #e0355f;
+  --shadow: 0 8px 24px rgba(16, 24, 40, 0.08), 0 0 0 1px rgba(16, 24, 40, 0.03);
   --radius: 10px; --maxw: 1180px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, sans-serif;
   --mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111317; --surface: #181b20; --text: #e6e8eb; --muted: #9aa3ae; --border: #2a2f36;
-    --accent: #2dd4bf; --accent-soft: #12302d; --code-bg: #1e2228; --ok: #4ade80; --wip: #facc15;
-  }
 }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 4.5rem; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 var(--font); }
+body::before { content: ""; display: block; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+h1, h2, h3 { color: var(--text-h); }
 a { color: var(--accent); text-underline-offset: 2px; }
 code, pre { font-family: var(--mono); font-size: 0.9em; }
 :not(pre) > code { background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 5px; }
@@ -28,7 +28,7 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
   gap: 1rem; padding: 0.7rem 1.5rem; background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .brand { font-weight: 700; color: var(--text); text-decoration: none; white-space: nowrap; }
-.logo { color: var(--accent); }
+.logo { color: var(--accent-2); text-shadow: 0 0 10px rgba(51, 199, 255, 0.5); }
 .topbar nav { display: flex; gap: 1.1rem; flex-wrap: wrap; }
 .topbar nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
 .topbar nav a:hover, .topbar nav a[aria-current] { color: var(--text); }
@@ -63,7 +63,7 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
 .prose blockquote p { margin: 0.3rem 0; }
 .prose table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.93rem; display: block; overflow-x: auto; }
 .prose th, .prose td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; vertical-align: top; }
-.prose th { background: var(--code-bg); }
+.prose th { background: var(--surface-2); }
 .prose pre, .highlight pre { background: var(--code-bg); padding: 0.9rem 1rem; border-radius: var(--radius); overflow-x: auto;
   line-height: 1.45; border: 1px solid var(--border); }
 .highlight { position: relative; background: transparent !important; }
@@ -86,11 +86,12 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
 .chip { font-family: var(--mono); color: var(--accent); }
 .badge::before { content: ""; display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%;
   background: currentColor; margin-right: 0.35em; vertical-align: 0.08em; }
-.badge-ready { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 40%, transparent); }
+.badge-ready { color: var(--accent); border-color: var(--border-strong); background: var(--accent-soft); }
 .badge-outline, .badge-planned { color: var(--wip); border-color: color-mix(in srgb, var(--wip) 40%, transparent); }
 
 /* Home */
 .hero { max-width: var(--maxw); margin: 0 auto; padding: 3.5rem 1.5rem 2rem; }
+main:has(> .hero) { background: radial-gradient(1200px 420px at 15% -10%, rgba(51, 199, 255, 0.14), transparent 70%); }
 .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0.3rem 0 1rem; letter-spacing: -0.02em; }
 .eyebrow { color: var(--accent); font-weight: 600; font-size: 0.9rem; margin: 0; }
 .lead { font-size: 1.15rem; color: var(--muted); max-width: 760px; }
@@ -98,7 +99,8 @@ code, pre { font-family: var(--mono); font-size: 0.9em; }
 .btn { display: inline-block; padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid var(--border);
   background: var(--surface); color: var(--text); text-decoration: none; font: 600 0.95rem var(--font); cursor: pointer; }
 .btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; box-shadow: 0 4px 14px rgba(0, 114, 224, 0.25); }
+.btn.primary:hover { background: #005fbd; }
 h2 { font-size: 1.6rem; margin: 2rem 0 0.6rem; }
 .level h3 { margin: 1.6rem 0 0.2rem; }
 .grid { display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
@@ -110,7 +112,7 @@ h2 { font-size: 1.6rem; margin: 2rem 0 0.6rem; }
 .card p { margin: 0.35rem 0; }
 .card-title { font-weight: 700; }
 .module-card { color: var(--text); text-decoration: none; transition: border-color 0.15s, transform 0.15s; }
-.module-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.module-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
 .card-top { display: flex; justify-content: space-between; align-items: center; }
 .num { font-family: var(--mono); font-weight: 700; color: var(--accent); }
 .rung-name { font-weight: 700; color: var(--accent); }
@@ -136,7 +138,7 @@ select { font: inherit; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px 
   border-radius: 8px; cursor: pointer; }
 .q label.opt:hover { border-color: var(--accent); }
 .q label.correct { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); }
-.q label.wrong { border-color: #dc2626; background: color-mix(in srgb, #dc2626 10%, transparent); }
+.q label.wrong { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, transparent); }
 .q .explain { margin-top: 0.5rem; font-size: 0.92rem; color: var(--muted); }
 .bar { height: 0.55rem; border-radius: 999px; background: var(--border); overflow: hidden; }
 .bar span { display: block; height: 100%; background: var(--accent); }
@@ -146,3 +148,8 @@ select { font: inherit; padding: 0.4rem 0.6rem; border-radius: 8px; border: 1px 
 
 .content img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 .prose pre.mermaid { background: transparent; text-align: center; }
+
+/* Figures (SVGs from scripts/figures.py, or images in a module README) */
+.figure { margin: 1.2rem 0 2rem; }
+.figure img, .prose img { display: block; max-width: 100%; height: auto; margin: 1.2rem auto; border-radius: 18px; }
+.prose img { box-shadow: 0 6px 24px rgb(0 0 0 / 0.18); }

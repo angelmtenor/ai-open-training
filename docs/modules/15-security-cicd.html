@@ -25,6 +25,10 @@
 <p>Until now, anyone who could reach port 8080 could read every customer, the LLM key travelled as an
 environment variable, and the agent did whatever text it read told it to do. This module closes
 those three doors, and adds a pipeline so they stay closed:</p>
+<p align="center"><img src="../img/figures/15-security-cicd.svg" alt="Sign-in through oauth2-proxy and Keycloak, tokens checked by crm-api; layers against prompt injection; where secrets live; and the pipeline every pull request runs" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code> browser ─▶ proxy ─▶ signin (oauth2-proxy) ─▶ web ──user's token──▶ crm-api ✔ checks it
                │          │  not signed in?                              ▲
                │          └─▶ Keycloak login page (auth.localhost)        │ its own token
@@ -36,6 +40,7 @@ those three doors, and adds a pipeline so they stay closed:</p>
  every PR:    tests → red-team eval → build → scan → SBOM → (main) publish
 </code></pre></div>
 
+</details>
 <h2 id="concepts">Concepts</h2>
 <h3 id="who-is-calling-tokens-from-an-identity-provider">Who is calling? Tokens from an identity provider</h3>
 <p>Every service could keep its own users and passwords. Then every service stores passwords, and a

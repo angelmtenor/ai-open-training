@@ -18,6 +18,8 @@ trains a model on.
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/03-data-scripts.svg" alt="Raw CSV to bronze, a contract splitting rows into silver and quarantine, then the gold customer_360 table; below, the five tables and their grain" width="100%"></p>
+
 ### The data you will use
 
 Acme Cloud's CRM exports five files (synthetic, committed in

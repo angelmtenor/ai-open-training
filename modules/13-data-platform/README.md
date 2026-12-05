@@ -13,6 +13,11 @@ In module 03 you ran the pipeline by hand, on files in a folder, once. In module
 like that: it arrives every night, sometimes late, sometimes broken, and several teams read it.
 This module adds the four pieces that turn a pipeline into a platform, to the stack of module 12:
 
+<p align="center"><img src="../../docs/img/figures/13-data-platform.svg" alt="The CRM extract lands in the SeaweedFS lake; the scheduler runs the pipeline, the quality gate publishes by moving a pointer or raises an alert, changes flow through Redpanda to the scorer, and retraining feeds the MLflow registry" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
            the CRM (simulated)
                  │ nightly full extract
@@ -27,6 +32,8 @@ This module adds the four pieces that turn a pipeline into a platform, to the st
                  │         (redpanda: Kafka API)                                            registry
             quality gate
 ```
+
+</details>
 
 | Piece | Here | The same idea at scale |
 |---|---|---|

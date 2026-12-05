@@ -16,6 +16,11 @@ die, spreads them over machines, adds replicas, and swaps versions without downt
 The images are module 12's, unchanged. Only the description changes: `compose.yaml` becomes a set
 of Kubernetes manifests.
 
+<p align="center"><img src="../../docs/img/figures/16-kubernetes.svg" alt="localhost:8090 through the k3d load balancer and Traefik into the crm-copilot namespace: Deployments, a StatefulSet, a Job, a CronJob, Secrets; beside it, Kustomize's base, components and overlays" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
  http://localhost:8090 ─▶ [ k3d load balancer ] ─▶ Traefik (Ingress) ─┬─ localhost         ─▶ Service web ─▶ 2 pods
                                                                       ├─ api.localhost     ─▶ Service crm-api ─▶ 2 pods
@@ -26,6 +31,8 @@ of Kubernetes manifests.
      Volumes:      postgres data · models · (qdrant data · hf-cache)
      Secrets:      crm-secrets (database password) · llm-key (the API key, as a file)
 ```
+
+</details>
 
 ## Concepts
 

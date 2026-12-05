@@ -25,6 +25,10 @@
 <p>In module 10, <code>crm-api</code> was alone. Here it gets the three AI services from the
 <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml">module 09 design</a>, and its first endpoint that needs
 them all:</p>
+<p align="center"><img src="../img/figures/11-microservices.svg" alt="crm-api calling crm-db, prediction (2 s, retried) and llm-gateway (90 s, not retried), rag calling the gateway, each with a fallback; beside it, the circuit breaker's closed, open and half-open states" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code>            GET /customers/C0754/insight
                         │
                    ┌────▼────┐   reads    ┌────────┐
@@ -43,6 +47,7 @@ them all:</p>
                      └───────┘
 </code></pre></div>
 
+</details>
 <p>Every arrow has a <strong>timeout</strong> and a <strong>fallback</strong>, copied from <code>architecture.yaml</code>. That is the
 whole module: what happens on each arrow when the other side is slow, broken or gone.</p>
 <h2 id="concepts">Concepts</h2>

@@ -30,6 +30,8 @@ pays off most. Everything here is standard practice, and none of it is specific 
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/01-python-tooling.svg" alt="The acme_crm library (models, health, config, logging) called by thin shells (the CLI, later crm-api), with make check as the gate: ruff, pyrefly, pytest" width="100%"></p>
+
 ### Anatomy of the lab project
 
 ```text

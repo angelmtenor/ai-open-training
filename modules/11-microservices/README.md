@@ -12,6 +12,11 @@ In module 10, `crm-api` was alone. Here it gets the three AI services from the
 [module 09 design](../09-architecture/lab/architecture.yaml), and its first endpoint that needs
 them all:
 
+<p align="center"><img src="../../docs/img/figures/11-microservices.svg" alt="crm-api calling crm-db, prediction (2 s, retried) and llm-gateway (90 s, not retried), rag calling the gateway, each with a fallback; beside it, the circuit breaker's closed, open and half-open states" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
             GET /customers/C0754/insight
                         │
@@ -30,6 +35,8 @@ them all:
                      │ :8102 │
                      └───────┘
 ```
+
+</details>
 
 Every arrow has a **timeout** and a **fallback**, copied from `architecture.yaml`. That is the
 whole module: what happens on each arrow when the other side is slow, broken or gone.

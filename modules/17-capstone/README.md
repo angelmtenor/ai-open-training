@@ -15,6 +15,8 @@ of 10 and 11, the stack of 12 to 15, the cluster of 16.
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/17-capstone.svg" alt="The build loop from a one-pager through weekly batches, demos to one real user and a build log; beside it, the four rungs, from scripts to Kubernetes" width="100%"></p>
+
 ### Problem first
 
 Most failed AI products are good models for a problem nobody had. Before any code, write down:

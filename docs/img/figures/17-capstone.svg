@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Capstone: shape and ship">
+<title>Capstone: shape and ship</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33c7ff"/></marker></defs>
+<rect width="1160" height="560" rx="18" fill="#0b1020"/>
+<rect x="40.0" y="108.0" width="650.0" height="420.0" rx="14" fill="#f472b6" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.35"/>
+<text x="58.0" y="135.0" font-size="13" font-weight="800" fill="#f472b6" letter-spacing="1.5" text-anchor="start">THE BUILD LOOP<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">batches of a week or less</tspan></text>
+<rect x="720.0" y="108.0" width="400.0" height="420.0" rx="14" fill="#33c7ff" fill-opacity="0.06" stroke="#33c7ff" stroke-opacity="0.35"/>
+<text x="738.0" y="135.0" font-size="13" font-weight="800" fill="#33c7ff" letter-spacing="1.5" text-anchor="start">CHOOSE THE RUNG<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">the lowest that fits</tspan></text>
+<path d="M284.0,192.0 C322.0,192.0 322.0,188.0 360.0,188.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M536.0,226.0 C536.0,258.0 558.0,258.0 558.0,290.0" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M558.0,366.0 C558.0,393.0 536.0,393.0 536.0,420.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M404.0,420.0 L404.0,226.0" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M760.0,420.0 L760.0,170.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Capstone: shape and ship</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">Problem first. Small batches, each shown to one real user. Climb a rung only for a real need.</text>
+<rect x="64.0" y="150.0" width="220.0" height="84.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="78.0" y="180.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">One-pager</text>
+<text x="78.0" y="199.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">problem · metric · scope</text>
+<text x="78.0" y="216.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">(in and OUT) · rung · risks</text>
+<rect x="360.0" y="150.0" width="220.0" height="76.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="374.0" y="176.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">A batch</text>
+<text x="374.0" y="195.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">≤ 1 week, ends in</text>
+<text x="374.0" y="212.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">something to show</text>
+<rect x="447.0" y="287.0" width="222.0" height="82.0" rx="13" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="5"/>
+<rect x="450.0" y="290.0" width="216.0" height="76.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="464.0" y="324.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Demo</text>
+<text x="464.0" y="343.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">to the same real user</text>
+<rect x="360.0" y="420.0" width="220.0" height="76.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="374.0" y="446.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Build log</text>
+<text x="374.0" y="465.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">their feedback, written</text>
+<text x="374.0" y="482.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">down the same day</text>
+<rect x="737.0" y="427.0" width="256.0" height="72.0" rx="13" fill="none" stroke="#33c7ff" stroke-opacity="0.25" stroke-width="5"/>
+<rect x="740.0" y="430.0" width="250.0" height="66.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="754.0" y="459.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">1 · Scripts</text>
+<text x="754.0" y="478.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">one user, data in files</text>
+<rect x="780.0" y="340.0" width="250.0" height="66.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="794.0" y="369.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">2 · Local services</text>
+<text x="794.0" y="388.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">another program must call it</text>
+<rect x="820.0" y="250.0" width="250.0" height="66.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="834.0" y="279.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">3 · Docker Compose</text>
+<text x="834.0" y="298.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">a team, several services</text>
+<rect x="860.0" y="160.0" width="250.0" height="66.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="874.0" y="189.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">4 · Kubernetes</text>
+<text x="874.0" y="208.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">many users, uptime matters</text>
+<rect x="363.6" y="312.0" width="80.8" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="404.0" y="327.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">next batch</text>
+<text x="64.0" y="290.0" font-size="12.5" font-weight="400" fill="#9aa8c7">Batch 1: a script, real data</text>
+<text x="64.0" y="308.0" font-size="12.5" font-weight="400" fill="#9aa8c7">and a baseline.</text>
+<text x="64.0" y="326.0" font-size="12.5" font-weight="400" fill="#9aa8c7"></text>
+<text x="64.0" y="344.0" font-size="12.5" font-weight="400" fill="#9aa8c7">Final demo, 10 minutes:</text>
+<text x="64.0" y="362.0" font-size="12.5" font-weight="400" fill="#9aa8c7">problem, live path, metric</text>
+<text x="64.0" y="380.0" font-size="12.5" font-weight="400" fill="#9aa8c7">vs baseline, one architecture</text>
+<text x="64.0" y="398.0" font-size="12.5" font-weight="400" fill="#9aa8c7">picture, honest limits.</text>
+</svg>

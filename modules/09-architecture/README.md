@@ -42,6 +42,12 @@ state    crm-db · vectors · models          owned by exactly one service each
 A call may go **down** a layer or stay in it, never up. If `prediction` called `crm-api`, the two
 would depend on each other: neither could change, start or fail alone.
 
+Here is the whole design at a glance. Every grey arrow is a call; the yellow path is one request
+(the *insight* flow you will walk in step 4), numbered hop by hop. The figure is generated from
+[`architecture.yaml`](lab/architecture.yaml), so it changes when the design does.
+
+<p align="center"><img src="../../docs/img/figures/09-architecture.svg" alt="The CRM Copilot by layer: edge, apps, domain, ai and state, with the insight flow lit from the account manager through proxy, web, crm-api, the database, prediction and the LLM gateway to the model provider" width="100%"></p>
+
 ### Boundaries and state
 
 - **One owner per store.** Only `crm-api` touches `crm-db`. Anyone else who needs a customer calls

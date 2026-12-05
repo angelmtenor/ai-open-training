@@ -1,0 +1,231 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 994" width="1120" height="994" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="AI Open Training: course map">
+<title>AI Open Training: course map</title>
+<defs><marker id="lv0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="lv1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="lv2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="lv3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#38bdf8" stop-opacity="0.28"/><stop offset="0.6" stop-color="#38bdf8" stop-opacity="0"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity="0.28"/><stop offset="0.6" stop-color="#a78bfa" stop-opacity="0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34d399" stop-opacity="0.28"/><stop offset="0.6" stop-color="#34d399" stop-opacity="0"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f472b6" stop-opacity="0.28"/><stop offset="0.6" stop-color="#f472b6" stop-opacity="0"/></linearGradient><linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0.00" stop-color="#38bdf8"/><stop offset="0.33" stop-color="#a78bfa"/><stop offset="0.67" stop-color="#34d399"/><stop offset="1.00" stop-color="#f472b6"/></linearGradient></defs>
+<rect width="1120" height="994" rx="18" fill="#0b1020"/>
+<text x="40.0" y="58.0" font-size="30" font-weight="800" fill="#f1f5ff" letter-spacing="-0.5">AI Open Training</text>
+<text x="40.0" y="86.0" font-size="15" font-weight="400" fill="#9aa8c7">18 modules · ~66 hours · four levels · one product, the CRM Copilot, from scripts to Kubernetes</text>
+<rect x="40" y="104" width="1040" height="4" rx="2" fill="url(#bar)"/>
+<text x="40" y="144" font-size="17" font-weight="700" fill="#f1f5ff"><tspan font-size="13" font-weight="800" fill="#38bdf8" letter-spacing="2">LEVEL 0</tspan><tspan dx="10">Foundations</tspan><tspan dx="10" font-size="14" font-weight="600" fill="#9aa8c7">~9 h</tspan></text>
+<text x="40.0" y="166.0" font-size="13" font-weight="400" fill="#9aa8c7">A working Linux dev environment, Python tooling and a coding agent you can direct.</text>
+<rect x="40.0" y="182" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="40.0" y="182" width="155.0" height="124" rx="12" fill="url(#g0)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="54.0" y="212.0" font-size="22" font-weight="800" fill="#38bdf8" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">00</text>
+<text x="181.0" y="209.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">2 h</text>
+<text x="54.0" y="236.0" font-size="14" font-weight="650" fill="#f1f5ff">Your development</text>
+<text x="54.0" y="254.0" font-size="14" font-weight="650" fill="#f1f5ff">environment</text>
+<circle cx="59.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="73.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="87.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="101.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<rect x="217.0" y="182" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="217.0" y="182" width="155.0" height="124" rx="12" fill="url(#g0)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="231.0" y="212.0" font-size="22" font-weight="800" fill="#38bdf8" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">01</text>
+<text x="358.0" y="209.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="231.0" y="236.0" font-size="14" font-weight="650" fill="#f1f5ff">Python projects</text>
+<text x="231.0" y="254.0" font-size="14" font-weight="650" fill="#f1f5ff">done right</text>
+<circle cx="236.0" cy="290" r="4.5" fill="#38bdf8" stroke="#38bdf8"/>
+<circle cx="250.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="264.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="278.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M199.0,244.0 h13" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv0)"/>
+<rect x="394.0" y="182" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="394.0" y="182" width="155.0" height="124" rx="12" fill="url(#g0)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="408.0" y="212.0" font-size="22" font-weight="800" fill="#38bdf8" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">02</text>
+<text x="535.0" y="209.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="408.0" y="236.0" font-size="14" font-weight="650" fill="#f1f5ff">Working with a</text>
+<text x="408.0" y="254.0" font-size="14" font-weight="650" fill="#f1f5ff">coding agent</text>
+<circle cx="413.0" cy="290" r="4.5" fill="#38bdf8" stroke="#38bdf8"/>
+<circle cx="427.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="441.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="455.0" cy="290" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M376.0,244.0 h13" stroke="#38bdf8" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv0)"/>
+<text x="40" y="352" font-size="17" font-weight="700" fill="#f1f5ff"><tspan font-size="13" font-weight="800" fill="#a78bfa" letter-spacing="2">LEVEL 1</tspan><tspan dx="10">AI with scripts</tspan><tspan dx="10" font-size="14" font-weight="600" fill="#9aa8c7">~19 h</tspan></text>
+<text x="40.0" y="374.0" font-size="13" font-weight="400" fill="#9aa8c7">Data, ML, LLMs, RAG, agents and evals as plain scripts — every AI idea with nothing else in the way.</text>
+<rect x="40.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="40.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="54.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">03</text>
+<text x="181.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="54.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">Data with scripts</text>
+<circle cx="59.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="73.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="87.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="101.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<rect x="217.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="217.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="231.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">04</text>
+<text x="358.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="231.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">Machine learning</text>
+<text x="231.0" y="462.0" font-size="14" font-weight="650" fill="#f1f5ff">with scripts</text>
+<circle cx="236.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="250.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="264.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="278.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M199.0,452.0 h13" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv1)"/>
+<rect x="394.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="394.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="408.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">05</text>
+<text x="535.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="408.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">LLM foundations</text>
+<text x="408.0" y="462.0" font-size="14" font-weight="650" fill="#f1f5ff">with scripts</text>
+<circle cx="413.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="427.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="441.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="455.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M376.0,452.0 h13" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv1)"/>
+<rect x="571.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="571.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="585.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">06</text>
+<text x="712.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="585.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">RAG with scripts</text>
+<circle cx="590.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="604.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="618.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="632.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M553.0,452.0 h13" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv1)"/>
+<rect x="748.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="748.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="762.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">07</text>
+<text x="889.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="762.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">Agents and MCP</text>
+<text x="762.0" y="462.0" font-size="14" font-weight="650" fill="#f1f5ff">with scripts</text>
+<circle cx="767.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="781.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="795.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="809.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M730.0,452.0 h13" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv1)"/>
+<rect x="925.0" y="390" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="925.0" y="390" width="155.0" height="124" rx="12" fill="url(#g1)" stroke="#a78bfa" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="939.0" y="420.0" font-size="22" font-weight="800" fill="#a78bfa" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">08</text>
+<text x="1066.0" y="417.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="939.0" y="444.0" font-size="14" font-weight="650" fill="#f1f5ff">Evals with</text>
+<text x="939.0" y="462.0" font-size="14" font-weight="650" fill="#f1f5ff">scripts</text>
+<circle cx="944.0" cy="498" r="4.5" fill="#a78bfa" stroke="#a78bfa"/>
+<circle cx="958.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="972.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="986.0" cy="498" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M907.0,452.0 h13" stroke="#a78bfa" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv1)"/>
+<text x="40" y="560" font-size="17" font-weight="700" fill="#f1f5ff"><tspan font-size="13" font-weight="800" fill="#34d399" letter-spacing="2">LEVEL 2</tspan><tspan dx="10">Services and architecture</tspan><tspan dx="10" font-size="14" font-weight="600" fill="#9aa8c7">~17 h</tspan></text>
+<text x="40.0" y="582.0" font-size="13" font-weight="400" fill="#9aa8c7">Turn the scripts into a system — microservices, a Docker Compose app and a small data platform.</text>
+<rect x="40.0" y="598" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="40.0" y="598" width="155.0" height="124" rx="12" fill="url(#g2)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="54.0" y="628.0" font-size="22" font-weight="800" fill="#34d399" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">09</text>
+<text x="181.0" y="625.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="54.0" y="652.0" font-size="14" font-weight="650" fill="#f1f5ff">Architecture:</text>
+<text x="54.0" y="670.0" font-size="14" font-weight="650" fill="#f1f5ff">from scripts to a</text>
+<text x="54.0" y="688.0" font-size="14" font-weight="650" fill="#f1f5ff">system</text>
+<circle cx="59.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="73.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="87.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="101.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<rect x="217.0" y="598" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="217.0" y="598" width="155.0" height="124" rx="12" fill="url(#g2)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="231.0" y="628.0" font-size="22" font-weight="800" fill="#34d399" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">10</text>
+<text x="358.0" y="625.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="231.0" y="652.0" font-size="14" font-weight="650" fill="#f1f5ff">Your first</text>
+<text x="231.0" y="670.0" font-size="14" font-weight="650" fill="#f1f5ff">microservice</text>
+<circle cx="236.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="250.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="264.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="278.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M199.0,660.0 h13" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv2)"/>
+<rect x="394.0" y="598" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="394.0" y="598" width="155.0" height="124" rx="12" fill="url(#g2)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="408.0" y="628.0" font-size="22" font-weight="800" fill="#34d399" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">11</text>
+<text x="535.0" y="625.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">3 h</text>
+<text x="408.0" y="652.0" font-size="14" font-weight="650" fill="#f1f5ff">Microservices</text>
+<text x="408.0" y="670.0" font-size="14" font-weight="650" fill="#f1f5ff">that talk to each</text>
+<text x="408.0" y="688.0" font-size="14" font-weight="650" fill="#f1f5ff">other</text>
+<circle cx="413.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="427.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="441.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="455.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M376.0,660.0 h13" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv2)"/>
+<rect x="571.0" y="598" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="571.0" y="598" width="155.0" height="124" rx="12" fill="url(#g2)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="585.0" y="628.0" font-size="22" font-weight="800" fill="#34d399" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">12</text>
+<text x="712.0" y="625.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="585.0" y="652.0" font-size="14" font-weight="650" fill="#f1f5ff">A full app with</text>
+<text x="585.0" y="670.0" font-size="14" font-weight="650" fill="#f1f5ff">Docker Compose</text>
+<circle cx="590.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="604.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="618.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="632.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M553.0,660.0 h13" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv2)"/>
+<rect x="748.0" y="598" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="748.0" y="598" width="155.0" height="124" rx="12" fill="url(#g2)" stroke="#34d399" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="762.0" y="628.0" font-size="22" font-weight="800" fill="#34d399" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">13</text>
+<text x="889.0" y="625.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="762.0" y="652.0" font-size="14" font-weight="650" fill="#f1f5ff">A small data</text>
+<text x="762.0" y="670.0" font-size="14" font-weight="650" fill="#f1f5ff">platform</text>
+<circle cx="767.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="781.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="795.0" cy="706" r="4.5" fill="#34d399" stroke="#34d399"/>
+<circle cx="809.0" cy="706" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M730.0,660.0 h13" stroke="#34d399" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv2)"/>
+<text x="40" y="768" font-size="17" font-weight="700" fill="#f1f5ff"><tspan font-size="13" font-weight="800" fill="#f472b6" letter-spacing="2">LEVEL 3</tspan><tspan dx="10">Production</tspan><tspan dx="10" font-size="14" font-weight="600" fill="#9aa8c7">~21 h</tspan></text>
+<text x="40.0" y="790.0" font-size="13" font-weight="400" fill="#9aa8c7">Observability, security and CI/CD, Kubernetes, and shipping a product end to end.</text>
+<rect x="40.0" y="806" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="40.0" y="806" width="155.0" height="124" rx="12" fill="url(#g3)" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="54.0" y="836.0" font-size="22" font-weight="800" fill="#f472b6" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">14</text>
+<text x="181.0" y="833.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="54.0" y="860.0" font-size="14" font-weight="650" fill="#f1f5ff">Observability</text>
+<circle cx="59.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="73.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="87.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="101.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<rect x="217.0" y="806" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="217.0" y="806" width="155.0" height="124" rx="12" fill="url(#g3)" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="231.0" y="836.0" font-size="22" font-weight="800" fill="#f472b6" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">15</text>
+<text x="358.0" y="833.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">4 h</text>
+<text x="231.0" y="860.0" font-size="14" font-weight="650" fill="#f1f5ff">Security,</text>
+<text x="231.0" y="878.0" font-size="14" font-weight="650" fill="#f1f5ff">reliability and</text>
+<text x="231.0" y="896.0" font-size="14" font-weight="650" fill="#f1f5ff">CI/CD</text>
+<circle cx="236.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="250.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="264.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="278.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<path d="M199.0,868.0 h13" stroke="#f472b6" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv3)"/>
+<rect x="394.0" y="806" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="394.0" y="806" width="155.0" height="124" rx="12" fill="url(#g3)" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="408.0" y="836.0" font-size="22" font-weight="800" fill="#f472b6" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">16</text>
+<text x="535.0" y="833.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">5 h</text>
+<text x="408.0" y="860.0" font-size="14" font-weight="650" fill="#f1f5ff">Infrastructure</text>
+<text x="408.0" y="878.0" font-size="14" font-weight="650" fill="#f1f5ff">with Kubernetes</text>
+<circle cx="413.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="427.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="441.0" cy="914" r="4.5" fill="none" stroke="#56648a"/>
+<circle cx="455.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<path d="M376.0,868.0 h13" stroke="#f472b6" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv3)"/>
+<rect x="571.0" y="806" width="155.0" height="124" rx="12" fill="#131b33"/>
+<rect x="571.0" y="806" width="155.0" height="124" rx="12" fill="url(#g3)" stroke="#f472b6" stroke-opacity="0.55" stroke-width="1.3"/>
+<text x="585.0" y="836.0" font-size="22" font-weight="800" fill="#f472b6" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">17</text>
+<text x="712.0" y="833.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="end">8 h</text>
+<text x="585.0" y="860.0" font-size="14" font-weight="650" fill="#f1f5ff">Capstone: shape</text>
+<text x="585.0" y="878.0" font-size="14" font-weight="650" fill="#f1f5ff">and ship</text>
+<circle cx="590.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="604.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="618.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<circle cx="632.0" cy="914" r="4.5" fill="#f472b6" stroke="#f472b6"/>
+<path d="M553.0,868.0 h13" stroke="#f472b6" stroke-opacity="0.7" stroke-width="1.6" marker-end="url(#lv3)"/>
+<text x="40.0" y="964.0" font-size="13" font-weight="600" fill="#9aa8c7">Runtime rungs a module runs on:</text>
+<circle cx="307" cy="959" r="4" fill="#f1f5ff" stroke="#f1f5ff"/>
+<circle cx="319" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="331" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="343" cy="959" r="4" fill="none" stroke="#56648a"/>
+<text x="358.0" y="964.0" font-size="13" font-weight="400" fill="#f1f5ff">1 Scripts</text>
+<circle cx="456.2" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="468.2" cy="959" r="4" fill="#f1f5ff" stroke="#f1f5ff"/>
+<circle cx="480.2" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="492.2" cy="959" r="4" fill="none" stroke="#56648a"/>
+<text x="507.2" y="964.0" font-size="13" font-weight="400" fill="#f1f5ff">2 Local services</text>
+<circle cx="658.5999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="670.5999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="682.5999999999999" cy="959" r="4" fill="#f1f5ff" stroke="#f1f5ff"/>
+<circle cx="694.5999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<text x="709.6" y="964.0" font-size="13" font-weight="400" fill="#f1f5ff">3 Docker Compose</text>
+<circle cx="860.9999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="872.9999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="884.9999999999999" cy="959" r="4" fill="none" stroke="#56648a"/>
+<circle cx="896.9999999999999" cy="959" r="4" fill="#f1f5ff" stroke="#f1f5ff"/>
+<text x="912.0" y="964.0" font-size="13" font-weight="400" fill="#f1f5ff">4 Kubernetes</text>
+</svg>

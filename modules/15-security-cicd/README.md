@@ -12,6 +12,11 @@ Until now, anyone who could reach port 8080 could read every customer, the LLM k
 environment variable, and the agent did whatever text it read told it to do. This module closes
 those three doors, and adds a pipeline so they stay closed:
 
+<p align="center"><img src="../../docs/img/figures/15-security-cicd.svg" alt="Sign-in through oauth2-proxy and Keycloak, tokens checked by crm-api; layers against prompt injection; where secrets live; and the pipeline every pull request runs" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
  browser ─▶ proxy ─▶ signin (oauth2-proxy) ─▶ web ──user's token──▶ crm-api ✔ checks it
                │          │  not signed in?                              ▲
@@ -23,6 +28,8 @@ those three doors, and adds a pipeline so they stay closed:
  the agent:   tool output is cleaned and marked as data; every write is checked by code
  every PR:    tests → red-team eval → build → scan → SBOM → (main) publish
 ```
+
+</details>
 
 ## Concepts
 

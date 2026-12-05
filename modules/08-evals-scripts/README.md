@@ -17,6 +17,8 @@ difference: LLM outputs are text, so "correct" needs more care to define.
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/08-evals-scripts.svg" alt="Golden sets run through the real code of modules 05 to 07, scored by code checks, an LLM judge and a human sample, then compared with thresholds.yaml to pass or fail" width="100%"></p>
+
 ### What to check, and how
 
 Use the cheapest check that can decide:

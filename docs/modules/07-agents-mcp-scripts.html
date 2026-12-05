@@ -30,6 +30,8 @@ anything that changes data.</p>
 your tools once as an MCP server, and Claude Code, Claude Desktop, Open WebUI, LibreChat or your
 own agent can all use them.</p>
 <h2 id="concepts">Concepts</h2>
+<p align="center"><img src="../img/figures/07-agents-mcp-scripts.svg" alt="The agent loop with guardrails in code (allow-list, human approval, step limit, audit log) and the crm-mcp server serving the same tools to Claude Code, the lab's agent and Open WebUI" width="100%"></p>
+
 <h3 id="workflow-or-agent">Workflow or agent?</h3>
 <div class="highlight"><pre><span></span><code>WORKFLOW (steps fixed in code)                  AGENT (the model chooses the next step)
 brief → summary → if at risk: draft a task      task ─► model ─► tool? ─► run it ─► model ─► … ─► answer

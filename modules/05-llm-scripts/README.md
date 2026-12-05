@@ -19,10 +19,17 @@ questions by looking data up.
 
 ### One call, end to end
 
+<p align="center"><img src="../../docs/img/figures/05-llm-scripts.svg" alt="A sequence between your code and the model: the request, a tool_use reply, your code running the tool, the tool_result, the final answer, then JSON validation; beside it, switching provider and pricing a call" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
 your code ──► messages.create(model, system, messages, tools?) ──► Claude API  (or Ollama on your laptop)
           ◄── reply: content blocks (text, tool_use…) + usage (input/output tokens) + stop_reason
 ```
+
+</details>
 
 - **System prompt:** standing instructions ("You are the CRM Copilot… use only the data given").
 - **Messages:** the conversation so far, alternating `user` and `assistant`. The model has no

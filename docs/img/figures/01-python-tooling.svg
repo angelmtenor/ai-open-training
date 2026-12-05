@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 520" width="1160" height="520" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Python projects done right">
+<title>Python projects done right</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33c7ff"/></marker></defs>
+<rect width="1160" height="520" rx="18" fill="#0b1020"/>
+<rect x="250.0" y="112.0" width="530.0" height="244.0" rx="14" fill="#34d399" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.35"/>
+<text x="268.0" y="139.0" font-size="13" font-weight="800" fill="#34d399" letter-spacing="1.5" text-anchor="start">SRC/ACME_CRM<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">the library: importable, testable</tspan></text>
+<rect x="820.0" y="112.0" width="300.0" height="244.0" rx="14" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.35"/>
+<text x="838.0" y="139.0" font-size="13" font-weight="800" fill="#a78bfa" letter-spacing="1.5" text-anchor="start">SHELLS<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">thin, no logic</tspan></text>
+<rect x="40.0" y="384.0" width="1080.0" height="110.0" rx="14" fill="#33c7ff" fill-opacity="0.06" stroke="#33c7ff" stroke-opacity="0.35"/>
+<text x="58.0" y="411.0" font-size="13" font-weight="800" fill="#33c7ff" letter-spacing="1.5" text-anchor="start">MAKE CHECK<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">the gate: the same for you, your coding agent and CI</tspan></text>
+<path d="M210.0,228.0 C242.0,228.0 242.0,196.0 274.0,196.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M504.0,196.0 C515.0,196.0 515.0,196.0 526.0,196.0" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M844.0,196.0 C800.0,196.0 800.0,196.0 756.0,196.0" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M844.0,296.0 C800.0,296.0 800.0,222.6 756.0,222.6" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)" stroke-dasharray="5 4"/>
+<path d="M235.8,449.0 C258.8,449.0 258.8,449.0 281.8,449.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M417.2,449.0 C440.2,449.0 440.2,449.0 463.2,449.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M613.1,449.0 C636.1,449.0 636.1,449.0 659.1,449.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Python projects done right</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">One library does the work. Thin shells call it. One command proves it works.</text>
+<path d="M40.0,195 v66 a85.0,9 0 0 0 170.0,0 v-66" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="125.0" cy="195" rx="85.0" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="125.0" y="234.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">customers</text>
+<text x="125.0" y="251.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">sample CSV</text>
+<rect x="274.0" y="158.0" width="230.0" height="76.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="288.0" y="184.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">models.py</text>
+<text x="288.0" y="203.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Customer: validated</text>
+<text x="288.0" y="220.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">at the boundary</text>
+<rect x="526.0" y="158.0" width="230.0" height="76.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="540.0" y="184.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">health.py</text>
+<text x="540.0" y="203.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">the score: pure logic,</text>
+<text x="540.0" y="220.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">no I/O inside</text>
+<rect x="274.0" y="258.0" width="230.0" height="76.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="288.0" y="284.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">config.py</text>
+<text x="288.0" y="303.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">typed settings</text>
+<text x="288.0" y="320.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">read from .env</text>
+<rect x="526.0" y="258.0" width="230.0" height="76.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="540.0" y="284.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">logging.py</text>
+<text x="540.0" y="303.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">text or JSON logs,</text>
+<text x="540.0" y="320.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">never print()</text>
+<rect x="844.0" y="158.0" width="252.0" height="76.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="858.0" y="184.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">cli.py</text>
+<text x="858.0" y="203.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">parses arguments, prints:</text>
+<text x="858.0" y="220.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">acme-crm score …</text>
+<rect x="844.0" y="258.0" width="252.0" height="76.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="858.0" y="284.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">crm-api</text>
+<text x="858.0" y="303.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">module 10: the same</text>
+<text x="858.0" y="320.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">library, over HTTP</text>
+<rect x="64.0" y="436.0" width="171.8" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="149.9" y="453.5" font-size="13.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">ruff · lint + format</text>
+<rect x="281.8" y="436.0" width="135.4" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="349.5" y="453.5" font-size="13.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">pyrefly · types</text>
+<rect x="463.2" y="436.0" width="149.9" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="538.1" y="453.5" font-size="13.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">pytest + coverage</text>
+<rect x="659.1" y="436.0" width="163.7" height="26" rx="13" fill="#fbbf24" stroke="#fbbf24" stroke-opacity="0.7"/>
+<text x="740.9" y="453.5" font-size="13.5" font-weight="700" fill="#0b1020" text-anchor="middle">✓ ready to commit</text>
+<rect x="221.0" y="201.0" width="41.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="242.0" y="216.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">rows</text>
+<rect x="775.8" y="185.0" width="48.4" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="800.0" y="200.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">calls</text>
+<text x="878.8" y="446.0" font-size="13" font-weight="400" fill="#9aa8c7">pre-commit + gitleaks</text>
+<text x="878.8" y="464.0" font-size="13" font-weight="400" fill="#9aa8c7">run on every git commit</text>
+</svg>

@@ -64,6 +64,10 @@ every module that follows.</p>
 shared convention that most of them read.</p>
 <h2 id="concepts">Concepts</h2>
 <h3 id="how-a-coding-agent-works">How a coding agent works</h3>
+<p align="center"><img src="../img/figures/02-coding-agents.svg" alt="The agent loop (context, model, tool call, result back into context) next to the six-step workflow: explore, plan, implement, verify, review, commit" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code>        ┌─────────────────────────────────────────────────────────────┐
         │  context: your prompt + AGENTS.md/CLAUDE.md + files it read   │
         └───────────────┬─────────────────────────────────────────────┘
@@ -76,6 +80,7 @@ shared convention that most of them read.</p>
                         (until it decides it is done, or asks you)
 </code></pre></div>
 
+</details>
 <p>Three consequences follow:</p>
 <ol>
 <li><strong>It only knows what is in its context.</strong> It does not remember yesterday's session. Conventions

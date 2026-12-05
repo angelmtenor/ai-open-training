@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 730" width="1160" height="730" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="A full app with Docker Compose">
+<title>A full app with Docker Compose</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8bb0"/></marker></defs>
+<rect width="1160" height="730" rx="18" fill="#0b1020"/>
+<rect x="40.0" y="236.0" width="1080.0" height="470.0" rx="14" fill="#94a3b8" fill-opacity="0.06" stroke="#94a3b8" stroke-opacity="0.35"/>
+<text x="1102.0" y="263.0" font-size="13" font-weight="800" fill="#94a3b8" letter-spacing="1.5" text-anchor="end">THE STACK&#x27;S PRIVATE NETWORK<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">services call each other by name</tspan></text>
+<path d="M310.2,130.0 C372.1,130.0 372.1,156.0 434.0,156.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M481.1,130.0 C496.6,130.0 496.6,156.0 512.0,156.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M667.8,130.0 C628.9,130.0 628.9,156.0 590.0,156.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M512.0,214.0 C331.0,214.0 331.0,280.0 150.0,280.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M512.0,214.0 C546.0,214.0 546.0,280.0 580.0,280.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M512.0,214.0 C512.0,297.0 365.0,297.0 365.0,380.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M150.0,338.0 C257.5,338.0 257.5,380.0 365.0,380.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M580.0,338.0 C580.0,409.0 580.0,409.0 580.0,480.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M795.0,338.0 C580.0,338.0 580.0,380.0 365.0,380.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M365.0,438.0 C257.5,438.0 257.5,480.0 150.0,480.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M365.0,438.0 C472.5,438.0 472.5,480.0 580.0,480.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M795.0,338.0 C795.0,409.0 902.5,409.0 902.5,480.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M1010.0,338.0 C1010.0,409.0 902.5,409.0 902.5,480.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M580.0,538.0 C580.0,566.0 580.0,566.0 580.0,594.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M670.0,309.0 C687.5,309.0 687.5,309.0 705.0,309.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M812.5,509.0 C741.2,509.0 741.2,509.0 670.0,509.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M365.0,438.0 C365.0,514.0 365.0,514.0 365.0,590.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M150.0,538.0 C150.0,564.0 150.0,564.0 150.0,590.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/>
+<path d="M902.5,538.0 C902.5,564.0 902.5,564.0 902.5,590.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 4"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">A full app with Docker Compose</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">Every box of the module 09 design, in its own container. One door in; everything else is private.</text>
+<rect x="250.0" y="104.0" width="120.5" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="310.2" y="121.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">localhost:8080</text>
+<rect x="404.0" y="104.0" width="154.2" height="26" rx="13" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.7"/>
+<text x="481.1" y="121.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">chat.localhost:8080</text>
+<rect x="594.0" y="104.0" width="147.5" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="667.8" y="121.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">api.localhost:8080</text>
+<rect x="382.0" y="156.0" width="260.0" height="58.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="512.0" y="181.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">proxy</text>
+<text x="512.0" y="200.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">Caddy · the only published port</text>
+<rect x="860.0" y="104.0" width="250.0" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="985.0" y="121.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">core · make up · ~450 MB</text>
+<rect x="860.0" y="138.0" width="250.0" height="26" rx="13" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-opacity="0.7"/>
+<text x="985.0" y="155.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">ai · make up-ai · +700 MB</text>
+<rect x="860.0" y="172.0" width="250.0" height="26" rx="13" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.7"/>
+<text x="985.0" y="189.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">chat · make up-all · +900 MB</text>
+<rect x="60.0" y="280.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="74.0" y="305.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">web</text>
+<text x="74.0" y="324.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">the pages</text>
+<rect x="490.0" y="280.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="504.0" y="305.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">open-webui</text>
+<text x="504.0" y="324.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">the chat app</text>
+<rect x="705.0" y="280.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="719.0" y="305.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-mcp</text>
+<text x="719.0" y="324.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">CRM tools</text>
+<rect x="920.0" y="280.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="934.0" y="305.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">course-mcp</text>
+<text x="934.0" y="324.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">course tools</text>
+<rect x="275.0" y="380.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="289.0" y="405.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api</text>
+<text x="289.0" y="424.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Postgres now</text>
+<rect x="60.0" y="480.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="74.0" y="505.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">prediction</text>
+<text x="74.0" y="524.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">LightGBM</text>
+<rect x="490.0" y="480.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="504.0" y="505.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">llm-gateway</text>
+<text x="504.0" y="524.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">the only key</text>
+<rect x="812.5" y="480.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="826.5" y="505.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">rag</text>
+<text x="826.5" y="524.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Qdrant now</text>
+<path d="M275.0,599 v46 a90.0,9 0 0 0 180.0,0 v-46" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="365.0" cy="599" rx="90.0" ry="9" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="365.0" y="628.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">postgres</text>
+<text x="365.0" y="645.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">pg-data volume</text>
+<path d="M60.0,599 v46 a90.0,9 0 0 0 180.0,0 v-46" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="150.0" cy="599" rx="90.0" ry="9" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="150.0" y="628.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">models</text>
+<text x="150.0" y="645.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">volume</text>
+<path d="M812.5,599 v46 a90.0,9 0 0 0 180.0,0 v-46" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="902.5" cy="599" rx="90.0" ry="9" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="902.5" y="628.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">qdrant</text>
+<text x="902.5" y="645.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">qdrant-data volume</text>
+<rect x="490.0" y="594.0" width="180.0" height="58.0" rx="10" fill="#131b33" stroke="#94a3b8" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="580.0" y="628.0" font-size="13.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">Claude / Ollama / fake</text>
+<text x="150.0" y="680.0" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">job: train runs first</text>
+<text x="365.0" y="680.0" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">job: seed runs first</text>
+<text x="902.5" y="680.0" font-size="12.5" font-weight="700" fill="#fbbf24" text-anchor="middle">job: index runs first</text>
+</svg>

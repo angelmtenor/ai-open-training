@@ -28,8 +28,8 @@ extend-exclude = [".venv", "**/.venv"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
-# The course text uses typographic dashes on purpose.
-allowed-confusables = ["–", "—"]
+# The course text uses typographic dashes (and × in figures) on purpose.
+allowed-confusables = ["–", "—", "×"]
 
 [tool.ruff.lint.per-file-ignores]
 # HTML templates live in f-strings; wrapping them would hurt readability.

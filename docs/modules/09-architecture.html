@@ -88,6 +88,11 @@ state    crm-db · vectors · models          owned by exactly one service each
 
 <p>A call may go <strong>down</strong> a layer or stay in it, never up. If <code>prediction</code> called <code>crm-api</code>, the two
 would depend on each other: neither could change, start or fail alone.</p>
+<p>Here is the whole design at a glance. Every grey arrow is a call; the yellow path is one request
+(the <em>insight</em> flow you will walk in step 4), numbered hop by hop. The figure is generated from
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml"><code>architecture.yaml</code></a>, so it changes when the design does.</p>
+<p align="center"><img src="../img/figures/09-architecture.svg" alt="The CRM Copilot by layer: edge, apps, domain, ai and state, with the insight flow lit from the account manager through proxy, web, crm-api, the database, prediction and the LLM gateway to the model provider" width="100%"></p>
+
 <h3 id="boundaries-and-state">Boundaries and state</h3>
 <ul>
 <li><strong>One owner per store.</strong> Only <code>crm-api</code> touches <code>crm-db</code>. Anyone else who needs a customer calls
@@ -408,6 +413,6 @@ it. One test fails if <code>docs/architecture.md</code> or the diagram in this R
   <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
   <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
 </footer>
-<script src="../assets/app.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad: true, theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "default"});</script>
+<script src="../assets/app.js"></script><script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad: true, theme: "default"});</script>
 </body>
 </html>

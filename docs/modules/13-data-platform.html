@@ -26,6 +26,10 @@
 <code>train</code> jobs still read the scenario's CSV files baked into the image. Real data does not work
 like that: it arrives every night, sometimes late, sometimes broken, and several teams read it.
 This module adds the four pieces that turn a pipeline into a platform, to the stack of module 12:</p>
+<p align="center"><img src="../img/figures/13-data-platform.svg" alt="The CRM extract lands in the SeaweedFS lake; the scheduler runs the pipeline, the quality gate publishes by moving a pointer or raises an alert, changes flow through Redpanda to the scorer, and retraining feeds the MLflow registry" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code>           the CRM (simulated)
                  │ nightly full extract
                  ▼
@@ -40,6 +44,7 @@ This module adds the four pieces that turn a pipeline into a platform, to the st
             quality gate
 </code></pre></div>
 
+</details>
 <table>
 <thead>
 <tr>

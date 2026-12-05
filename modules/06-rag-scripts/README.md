@@ -19,6 +19,11 @@ this module spends most of its time on retrieval, which you can measure for free
 
 ### The pipeline
 
+<p align="center"><img src="../../docs/img/figures/06-rag-scripts.svg" alt="Index once: Markdown files, chunks, embeddings, an index. Ask every time: question, retrieve the top 4, a prompt with numbered sources, the LLM, an answer with citations or a refusal" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
  index (once)                               ask (every question)
  ───────────                                ────────────────────
@@ -27,6 +32,8 @@ this module spends most of its time on retrieval, which you can measure for free
    ▼                                          ▼
  chunks + embeddings ──► output/<scenario>/  numbered sources + question ──► LLM ──► answer with [1][2]
 ```
+
+</details>
 
 ### Do you even need retrieval?
 

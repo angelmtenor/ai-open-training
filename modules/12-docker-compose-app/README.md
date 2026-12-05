@@ -12,6 +12,11 @@ Module 11 ran four processes with a shell script, on your Python, with files for
 module runs the complete design of [module 09](../09-architecture/lab/architecture.yaml), every
 box, each in its own container:
 
+<p align="center"><img src="../../docs/img/figures/12-docker-compose-app.svg" alt="Three host names reach the Caddy proxy, the only published port; on the private network, every service of the design, its volumes and the seed, train and index jobs, coloured by Compose profile" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
                           http://localhost:8080   http://chat.localhost:8080   http://api.localhost:8080
                                        └───────────────────┬──────────────────────────┘
@@ -27,6 +32,8 @@ state              (postgres)   (models)        │            (qdrant)
 jobs                 seed        train          ▼             index
                                           Claude / Ollama / fake
 ```
+
+</details>
 
 Two things change inside the services, and nothing else:
 

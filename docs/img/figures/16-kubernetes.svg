@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Infrastructure with Kubernetes">
+<title>Infrastructure with Kubernetes</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33c7ff"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8bb0"/></marker></defs>
+<rect width="1160" height="660" rx="18" fill="#0b1020"/>
+<rect x="40.0" y="186.0" width="740.0" height="450.0" rx="14" fill="#4f8cff" fill-opacity="0.06" stroke="#4f8cff" stroke-opacity="0.35"/>
+<text x="762.0" y="213.0" font-size="13" font-weight="800" fill="#4f8cff" letter-spacing="1.5" text-anchor="end">NAMESPACE CRM-COPILOT<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">k3s, in Docker</tspan></text>
+<rect x="820.0" y="106.0" width="300.0" height="530.0" rx="14" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.35"/>
+<text x="838.0" y="133.0" font-size="13" font-weight="800" fill="#a78bfa" letter-spacing="1.5" text-anchor="start">KUSTOMIZE<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">one base, profiles</tspan></text>
+<path d="M160.5,131.0 C195.2,131.0 195.2,131.0 230.0,131.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M410.0,131.0 C435.0,131.0 435.0,131.0 460.0,131.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M560.0,156.0 C362.0,156.0 362.0,244.0 164.0,244.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M560.0,156.0 C482.0,156.0 482.0,244.0 404.0,244.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M970.0,216.0 C970.0,233.0 970.0,233.0 970.0,250.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M970.0,276.0 C970.0,298.0 970.0,298.0 970.0,320.0" fill="none" stroke="#7d8bb0" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Infrastructure with Kubernetes</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">You describe what should run. Controllers keep it that way: a deleted pod comes back on its own.</text>
+<rect x="40.0" y="118.0" width="120.5" height="26" rx="13" fill="#33c7ff" fill-opacity="0.13" stroke="#33c7ff" stroke-opacity="0.7"/>
+<text x="100.2" y="135.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">localhost:8090</text>
+<rect x="230.0" y="106.0" width="180.0" height="50.0" rx="10" fill="#131b33" stroke="#94a3b8" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="320.0" y="136.0" font-size="13.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">k3d load balancer</text>
+<rect x="460.0" y="106.0" width="200.0" height="50.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="560.0" y="136.0" font-size="13.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">Traefik · Ingress</text>
+<rect x="71" y="237" width="200" height="64" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.5"/>
+<rect x="64.0" y="244.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="78.0" y="272.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">web</text>
+<text x="78.0" y="291.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Deployment</text>
+<text x="252.0" y="268.0" font-size="11" font-weight="700" fill="#34d399" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">×2</text>
+<rect x="311" y="237" width="200" height="64" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.5"/>
+<rect x="304.0" y="244.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="318.0" y="272.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api</text>
+<text x="318.0" y="291.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Deployment · /readyz</text>
+<text x="492.0" y="268.0" font-size="11" font-weight="700" fill="#34d399" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">×2</text>
+<rect x="544.0" y="244.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="558.0" y="272.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">prediction</text>
+<text x="558.0" y="291.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">init container: train</text>
+<rect x="64.0" y="352.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="78.0" y="380.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">llm-gateway</text>
+<text x="78.0" y="399.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">key mounted as a file</text>
+<rect x="304.0" y="352.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="318.0" y="380.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-mcp</text>
+<text x="318.0" y="399.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Deployment</text>
+<rect x="544.0" y="352.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="558.0" y="380.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">rag · course-mcp</text>
+<text x="558.0" y="399.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">overlay full</text>
+<path d="M64.0,461 v52 a100.0,9 0 0 0 200.0,0 v-52" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="164.0" cy="461" rx="100.0" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="164.0" y="493.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">postgres</text>
+<text x="164.0" y="510.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">StatefulSet + PVC</text>
+<rect x="304.0" y="456.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="318.0" y="484.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">seed</text>
+<text x="318.0" y="503.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Job: retries until ready</text>
+<rect x="544.0" y="456.0" width="200.0" height="64.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="558.0" y="484.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">retrain</text>
+<text x="558.0" y="503.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">CronJob, 03:00</text>
+<rect x="64.0" y="560.0" width="222.0" height="26" rx="13" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.7"/>
+<text x="175.0" y="577.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">Secret crm-secrets</text>
+<rect x="302.0" y="560.0" width="222.0" height="26" rx="13" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.7"/>
+<text x="413.0" y="577.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">Secret llm-key</text>
+<rect x="540.0" y="560.0" width="222.0" height="26" rx="13" fill="#a78bfa" fill-opacity="0.13" stroke="#a78bfa" stroke-opacity="0.7"/>
+<text x="651.0" y="577.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">ConfigMap llm-settings</text>
+<rect x="840.0" y="150.0" width="260.0" height="66.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="854.0" y="179.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">base</text>
+<text x="854.0" y="198.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">crm-api, web, postgres, seed…</text>
+<rect x="840.0" y="250.0" width="80.0" height="26" rx="13" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-opacity="0.7"/>
+<text x="880.0" y="267.5" font-size="12" font-weight="600" fill="#f1f5ff" text-anchor="middle">assistant</text>
+<rect x="930.0" y="250.0" width="80.0" height="26" rx="13" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-opacity="0.7"/>
+<text x="970.0" y="267.5" font-size="12" font-weight="600" fill="#f1f5ff" text-anchor="middle">rag</text>
+<rect x="1020.0" y="250.0" width="80.0" height="26" rx="13" fill="#f472b6" fill-opacity="0.13" stroke="#f472b6" stroke-opacity="0.7"/>
+<text x="1060.0" y="267.5" font-size="12" font-weight="600" fill="#f1f5ff" text-anchor="middle">obs</text>
+<rect x="840.0" y="320.0" width="260.0" height="62.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="854.0" y="347.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">overlays/lite</text>
+<text x="854.0" y="366.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">base + assistant · ~1.9 GB</text>
+<rect x="840.0" y="398.0" width="260.0" height="62.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="854.0" y="425.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">overlays/full</text>
+<text x="854.0" y="444.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">+ rag</text>
+<rect x="840.0" y="476.0" width="260.0" height="62.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="854.0" y="503.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">overlays/obs</text>
+<text x="854.0" y="522.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">+ rag + obs · ~3.5 GB</text>
+<rect x="324.8" y="189.0" width="74.3" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="362.0" y="204.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">localhost</text>
+<rect x="431.9" y="189.0" width="100.2" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="482.0" y="204.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">api.localhost</text>
+<text x="64.0" y="612.0" font-size="12.5" font-weight="400" fill="#9aa8c7">Readiness probes and init containers replace depends_on.</text>
+<text x="840.0" y="242.0" font-size="12" font-weight="700" fill="#9aa8c7">components</text>
+<text x="970.0" y="572.0" font-size="12" font-weight="700" fill="#33c7ff" text-anchor="middle" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">kubectl apply -k k8s/overlays/lite</text>
+</svg>

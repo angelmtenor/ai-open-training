@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1075" width="1180" height="1075" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="CRM Copilot architecture with the insight flow">
+<title>CRM Copilot architecture with the insight flow</title>
+<defs><marker id="faint" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7d8bb0"/></marker><marker id="lit" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#facc15"/></marker></defs>
+<rect width="1180" height="1075" rx="18" fill="#0b1020"/>
+<text x="40.0" y="54.0" font-size="28" font-weight="800" fill="#f1f5ff" letter-spacing="-0.5">CRM Copilot: the architecture</text>
+<text x="40.0" y="82.0" font-size="14" font-weight="400" fill="#9aa8c7">Generated from modules/09-architecture/lab/architecture.yaml · a call may go down a layer, never up</text>
+<path d="M820,48 h34" stroke="#7d8bb0" stroke-width="1.5" marker-end="url(#faint)"/>
+<text x="864.0" y="52.0" font-size="13" font-weight="400" fill="#9aa8c7">call</text>
+<path d="M910,48 h34" stroke="#7d8bb0" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="954.0" y="52.0" font-size="13" font-weight="400" fill="#9aa8c7">owns its store</text>
+<path d="M820,76 h34" stroke="#facc15" stroke-width="3" marker-end="url(#lit)"/>
+<text x="864.0" y="80.0" font-size="13" font-weight="600" fill="#facc15">the insight flow, step by step</text>
+<rect x="30.0" y="196" width="1120.0" height="104" rx="14" fill="#38bdf8" fill-opacity="0.06" stroke="#38bdf8" stroke-opacity="0.35"/>
+<text x="48.0" y="226.0" font-size="15" font-weight="800" fill="#38bdf8" letter-spacing="1.5">EDGE</text>
+<text x="48.0" y="248.0" font-size="11.5" font-weight="400" fill="#9aa8c7">The single door</text>
+<text x="48.0" y="263.0" font-size="11.5" font-weight="400" fill="#9aa8c7">from outside</text>
+<rect x="30.0" y="314" width="1120.0" height="104" rx="14" fill="#a78bfa" fill-opacity="0.06" stroke="#a78bfa" stroke-opacity="0.35"/>
+<text x="48.0" y="344.0" font-size="15" font-weight="800" fill="#a78bfa" letter-spacing="1.5">APPS</text>
+<text x="48.0" y="366.0" font-size="11.5" font-weight="400" fill="#9aa8c7">What people and</text>
+<text x="48.0" y="381.0" font-size="11.5" font-weight="400" fill="#9aa8c7">agents use</text>
+<rect x="30.0" y="432" width="1120.0" height="104" rx="14" fill="#34d399" fill-opacity="0.06" stroke="#34d399" stroke-opacity="0.35"/>
+<text x="48.0" y="462.0" font-size="15" font-weight="800" fill="#34d399" letter-spacing="1.5">DOMAIN</text>
+<text x="48.0" y="484.0" font-size="11.5" font-weight="400" fill="#9aa8c7">Business data</text>
+<text x="48.0" y="499.0" font-size="11.5" font-weight="400" fill="#9aa8c7">and rules</text>
+<rect x="30.0" y="550" width="1120.0" height="104" rx="14" fill="#f472b6" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.35"/>
+<text x="48.0" y="580.0" font-size="15" font-weight="800" fill="#f472b6" letter-spacing="1.5">AI</text>
+<text x="48.0" y="602.0" font-size="11.5" font-weight="400" fill="#9aa8c7">Models,</text>
+<text x="48.0" y="617.0" font-size="11.5" font-weight="400" fill="#9aa8c7">retrieval and</text>
+<text x="48.0" y="632.0" font-size="11.5" font-weight="400" fill="#9aa8c7">the LLM door</text>
+<rect x="30.0" y="668" width="528.2" height="104" rx="14" fill="#fb923c" fill-opacity="0.06" stroke="#fb923c" stroke-opacity="0.35"/>
+<rect x="753.8" y="668" width="396.2" height="104" rx="14" fill="#fb923c" fill-opacity="0.06" stroke="#fb923c" stroke-opacity="0.35"/>
+<text x="48.0" y="698.0" font-size="15" font-weight="800" fill="#fb923c" letter-spacing="1.5">STATE</text>
+<text x="48.0" y="720.0" font-size="11.5" font-weight="400" fill="#9aa8c7">Owned by exactly</text>
+<text x="48.0" y="735.0" font-size="11.5" font-weight="400" fill="#9aa8c7">one service each</text>
+<path d="M458.4,281.0 C458.4,307.0 656.0,307.0 656.0,333.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M260.8,399.0 V417.0 Q260.8,425.0 268.8,425.0 H944.4 Q952.4,425.0 952.4,433.0 V569.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M656.0,399.0 C656.0,484.0 656.0,484.0 656.0,569.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M741.8,366.0 L767.8,366.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M656.0,333.0 C656.0,299.0 1051.2,299.0 1051.2,333.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M853.6,399.0 C853.6,425.0 458.4,425.0 458.4,451.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M853.6,399.0 V417.0 Q853.6,425.0 861.6,425.0 H944.4 Q952.4,425.0 952.4,433.0 V569.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M1051.2,399.0 V417.0 Q1051.2,425.0 1043.2,425.0 H960.4 Q952.4,425.0 952.4,433.0 V569.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M260.8,635.0 C260.8,661.0 260.8,661.0 260.8,687.0" fill="none" stroke="#7d8bb0" stroke-width="1.4" stroke-dasharray="4 4"/>
+<path d="M866.6,602.0 L741.8,602.0" fill="none" stroke="#7d8bb0" stroke-opacity="0.55" stroke-width="1.4" marker-end="url(#faint)"/>
+<path d="M952.4,635.0 C952.4,661.0 952.4,661.0 952.4,687.0" fill="none" stroke="#7d8bb0" stroke-width="1.4" stroke-dasharray="4 4"/>
+<rect x="372.6" y="215.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#38bdf8" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="386.6" y="242.0" font-size="15" font-weight="700" fill="#f1f5ff">proxy</text>
+<text x="386.6" y="262.0" font-size="12" font-weight="400" fill="#9aa8c7">Caddy</text>
+<text x="532.2" y="241.0" font-size="11" font-weight="700" fill="#38bdf8" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m12</text>
+<rect x="175.0" y="333.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="189.0" y="360.0" font-size="15" font-weight="700" fill="#f1f5ff">web</text>
+<text x="189.0" y="380.0" font-size="12" font-weight="400" fill="#9aa8c7">FastAPI + HTML</text>
+<text x="334.6" y="359.0" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m12</text>
+<rect x="570.2" y="333.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="584.2" y="360.0" font-size="15" font-weight="700" fill="#f1f5ff">chat</text>
+<text x="584.2" y="380.0" font-size="12" font-weight="400" fill="#9aa8c7">Open WebUI or LibreChat</text>
+<text x="729.8" y="359.0" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m12</text>
+<rect x="767.8" y="333.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="781.8" y="360.0" font-size="15" font-weight="700" fill="#f1f5ff">crm-mcp</text>
+<text x="781.8" y="380.0" font-size="12" font-weight="400" fill="#9aa8c7">MCP server (Python)</text>
+<text x="927.4" y="359.0" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m07</text>
+<rect x="965.4" y="333.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="979.4" y="360.0" font-size="15" font-weight="700" fill="#f1f5ff">course-mcp</text>
+<text x="979.4" y="380.0" font-size="12" font-weight="400" fill="#9aa8c7">MCP server (Python)</text>
+<text x="1125.0" y="359.0" font-size="11" font-weight="700" fill="#a78bfa" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m07</text>
+<rect x="372.6" y="451.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="386.6" y="478.0" font-size="15" font-weight="700" fill="#f1f5ff">crm-api</text>
+<text x="386.6" y="498.0" font-size="12" font-weight="400" fill="#9aa8c7">FastAPI</text>
+<text x="532.2" y="477.0" font-size="11" font-weight="700" fill="#34d399" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m10</text>
+<rect x="175.0" y="569.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="189.0" y="596.0" font-size="15" font-weight="700" fill="#f1f5ff">prediction</text>
+<text x="189.0" y="616.0" font-size="12" font-weight="400" fill="#9aa8c7">FastAPI + LightGBM</text>
+<text x="334.6" y="595.0" font-size="11" font-weight="700" fill="#f472b6" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m11</text>
+<rect x="866.6" y="569.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="880.6" y="596.0" font-size="15" font-weight="700" fill="#f1f5ff">rag</text>
+<text x="880.6" y="616.0" font-size="12" font-weight="400" fill="#9aa8c7">FastAPI + fastembed</text>
+<text x="1026.2" y="595.0" font-size="11" font-weight="700" fill="#f472b6" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m11</text>
+<rect x="570.2" y="569.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="584.2" y="596.0" font-size="15" font-weight="700" fill="#f1f5ff">llm-gateway</text>
+<text x="584.2" y="616.0" font-size="12" font-weight="400" fill="#9aa8c7">FastAPI</text>
+<text x="729.8" y="595.0" font-size="11" font-weight="700" fill="#f472b6" text-anchor="end" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">m11</text>
+<path d="M372.6,696.0 v48 a85.8,9 0 0 0 171.6,0 v-48" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<ellipse cx="458.4" cy="696.0" rx="85.8" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<text x="458.4" y="727.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">crm-db</text>
+<text x="458.4" y="744.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">Postgres</text>
+<path d="M866.6,696.0 v48 a85.8,9 0 0 0 171.6,0 v-48" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<ellipse cx="952.4" cy="696.0" rx="85.8" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<text x="952.4" y="727.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">vectors</text>
+<text x="952.4" y="744.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">Qdrant</text>
+<path d="M175.0,696.0 v48 a85.8,9 0 0 0 171.6,0 v-48" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<ellipse cx="260.8" cy="696.0" rx="85.8" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.8" stroke-width="1.4"/>
+<text x="260.8" y="727.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">models</text>
+<text x="260.8" y="744.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">Object storage</text>
+<rect x="570.2" y="687.0" width="171.6" height="66" rx="10" fill="#131b33" stroke="#9aa8c7" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="584.2" y="714.0" font-size="15" font-weight="700" fill="#f1f5ff">llm-provider</text>
+<text x="584.2" y="734.0" font-size="12" font-weight="400" fill="#9aa8c7">Claude API or Ollama</text>
+<text x="656.0" y="769.0" font-size="11.5" font-weight="600" fill="#9aa8c7" text-anchor="middle">outside the system</text>
+<circle cx="458.4" cy="123" r="10" fill="none" stroke="#f1f5ff" stroke-width="2"/>
+<path d="M440.4,156 a18,16 0 0 1 36,0" fill="none" stroke="#f1f5ff" stroke-width="2"/>
+<text x="488.4" y="138.0" font-size="15" font-weight="700" fill="#f1f5ff">account manager</text>
+<path d="M458.4,158.0 C458.4,186.5 458.4,186.5 458.4,215.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="458.4" cy="186.5" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="458.4" y="191.0" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">1</text>
+<path d="M458.4,281.0 C458.4,307.0 260.8,307.0 260.8,333.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="359.6" cy="307.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="359.6" y="311.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">2</text>
+<path d="M260.8,399.0 C260.8,425.0 458.4,425.0 458.4,451.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="359.6" cy="425.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="359.6" y="429.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">3</text>
+<path d="M458.4,517.0 C458.4,602.0 458.4,602.0 458.4,687.0" fill="none" stroke="#facc15" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="458.4" cy="602.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="458.4" y="606.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">4</text>
+<path d="M458.4,517.0 C458.4,543.0 260.8,543.0 260.8,569.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="359.6" cy="543.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="359.6" y="547.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">5</text>
+<path d="M458.4,517.0 C458.4,543.0 656.0,543.0 656.0,569.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="557.2" cy="543.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="557.2" y="547.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">6</text>
+<path d="M656.0,635.0 C656.0,661.0 656.0,661.0 656.0,687.0" fill="none" stroke="#facc15" stroke-width="3" marker-end="url(#lit)" stroke-linecap="round"/>
+<circle cx="656.0" cy="661.0" r="11" fill="#facc15" stroke="#0b1020" stroke-width="2"/>
+<text x="656.0" y="665.5" font-size="12.5" font-weight="800" fill="#0b1020" text-anchor="middle">7</text>
+<text x="40" y="828" font-size="17" font-weight="800" fill="#facc15">The insight flow<tspan dx="14" font-size="15" font-weight="500" font-style="italic" fill="#f1f5ff">“Why is Novabase Analytics at risk? Draft an email.”</tspan></text>
+<circle cx="51" cy="857" r="10" fill="#facc15"/>
+<text x="51.0" y="861.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">1</text>
+<text x="72.0" y="862.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">account-manager → proxy</text>
+<text x="370.0" y="862.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end"></text>
+<text x="392.0" y="862.0" font-size="13.5" font-weight="400" fill="#f1f5ff">opens the customer page</text>
+<circle cx="51" cy="884" r="10" fill="#facc15"/>
+<text x="51.0" y="888.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">2</text>
+<text x="72.0" y="889.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">proxy → web</text>
+<text x="370.0" y="889.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end">150 s</text>
+<text x="392.0" y="889.0" font-size="13.5" font-weight="400" fill="#f1f5ff">GET /customers/C0754</text>
+<circle cx="51" cy="911" r="10" fill="#facc15"/>
+<text x="51.0" y="915.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">3</text>
+<text x="72.0" y="916.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">web → crm-api</text>
+<text x="370.0" y="916.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end">120 s</text>
+<text x="392.0" y="916.0" font-size="13.5" font-weight="400" fill="#f1f5ff">GET /customers/C0754/insight</text>
+<circle cx="51" cy="938" r="10" fill="#facc15"/>
+<text x="51.0" y="942.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">4</text>
+<text x="72.0" y="943.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api → crm-db</text>
+<text x="370.0" y="943.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end"></text>
+<text x="392.0" y="943.0" font-size="13.5" font-weight="400" fill="#f1f5ff">read the account and its latest features</text>
+<circle cx="51" cy="965" r="10" fill="#facc15"/>
+<text x="51.0" y="969.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">5</text>
+<text x="72.0" y="970.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api → prediction</text>
+<text x="370.0" y="970.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end">2 s</text>
+<text x="392.0" y="970.0" font-size="13.5" font-weight="400" fill="#f1f5ff">POST /predict — risk 83% and SHAP reasons</text>
+<text x="1140.0" y="970.0" font-size="12.5" font-weight="500" fill="#fb923c" text-anchor="end">if down: the rule-based health score from module 01</text>
+<circle cx="51" cy="992" r="10" fill="#facc15"/>
+<text x="51.0" y="996.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">6</text>
+<text x="72.0" y="997.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api → llm-gateway</text>
+<text x="370.0" y="997.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end">90 s</text>
+<text x="392.0" y="997.0" font-size="13.5" font-weight="400" fill="#f1f5ff">POST /v1/messages — summary and email draft</text>
+<text x="1140.0" y="997.0" font-size="12.5" font-weight="500" fill="#fb923c" text-anchor="end">if down: show the risk and reasons without a written summary</text>
+<circle cx="51" cy="1019" r="10" fill="#facc15"/>
+<text x="51.0" y="1023.5" font-size="12" font-weight="800" fill="#0b1020" text-anchor="middle">7</text>
+<text x="72.0" y="1024.0" font-size="13.5" font-weight="700" fill="#f1f5ff" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">llm-gateway → llm-provider</text>
+<text x="370.0" y="1024.0" font-size="13" font-weight="600" fill="#9aa8c7" text-anchor="end">45 s</text>
+<text x="392.0" y="1024.0" font-size="13.5" font-weight="400" fill="#f1f5ff">the model call</text>
+</svg>

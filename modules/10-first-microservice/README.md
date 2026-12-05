@@ -26,6 +26,8 @@ job      seed         module 03's pipeline → the latest gold snapshot → crm-
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/10-first-microservice.svg" alt="A request through crm-api: validation, a database dependency, the library function and the response model; the runtime's liveness and readiness probes, and the seed job loading crm-db" width="100%"></p>
+
 ### HTTP and REST in five minutes
 
 A REST API is a set of **resources** (nouns, in the URL) and **methods** (verbs) to act on them:

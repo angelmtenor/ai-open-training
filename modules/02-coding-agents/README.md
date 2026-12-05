@@ -32,6 +32,11 @@ shared convention that most of them read.
 
 ### How a coding agent works
 
+<p align="center"><img src="../../docs/img/figures/02-coding-agents.svg" alt="The agent loop (context, model, tool call, result back into context) next to the six-step workflow: explore, plan, implement, verify, review, commit" width="100%"></p>
+
+<details markdown="1">
+<summary>Text version</summary>
+
 ```text
         ┌─────────────────────────────────────────────────────────────┐
         │  context: your prompt + AGENTS.md/CLAUDE.md + files it read   │
@@ -44,6 +49,8 @@ shared convention that most of them read.
    └──────────────  result goes back into context  ◄──────┘
                         (until it decides it is done, or asks you)
 ```
+
+</details>
 
 Three consequences follow:
 

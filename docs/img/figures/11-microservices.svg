@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" width="1160" height="600" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Microservices that talk to each other">
+<title>Microservices that talk to each other</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker></defs>
+<rect width="1160" height="600" rx="18" fill="#0b1020"/>
+<rect x="820.0" y="104.0" width="300.0" height="470.0" rx="14" fill="#fbbf24" fill-opacity="0.06" stroke="#fbbf24" stroke-opacity="0.35"/>
+<text x="838.0" y="131.0" font-size="13" font-weight="800" fill="#fbbf24" letter-spacing="1.5" text-anchor="start">CIRCUIT BREAKER<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">per dependency</tspan></text>
+<path d="M350.0,134.0 C350.0,147.0 350.0,147.0 350.0,160.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M450.0,196.0 C495.0,196.0 495.0,196.0 540.0,196.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M310.0,232.0 C230.0,232.0 230.0,330.0 150.0,330.0" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M390.0,232.0 C390.0,281.0 430.0,281.0 430.0,330.0" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M590.0,378.0 C565.0,378.0 565.0,378.0 540.0,378.0" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M430.0,426.0 C430.0,458.0 430.0,458.0 430.0,490.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M970.0,214.0 C970.0,257.0 970.0,257.0 970.0,300.0" fill="none" stroke="#f87171" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m4)"/>
+<path d="M970.0,364.0 C970.0,407.0 970.0,407.0 970.0,450.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M1090.0,482.0 L1098.0,482.0 Q1106.0,482.0 1106.0,474.0 L1106.0,190.0 Q1106.0,182.0 1098.0,182.0 L1090.0,182.0" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m5)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Microservices that talk to each other</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">Every arrow has a timeout and a fallback. A failed call is not a failed page.</text>
+<rect x="232.0" y="108.0" width="236.0" height="26" rx="13" fill="#fbbf24" fill-opacity="0.13" stroke="#fbbf24" stroke-opacity="0.7"/>
+<text x="350.0" y="125.5" font-size="12.5" font-weight="600" fill="#f1f5ff" text-anchor="middle">GET /customers/C0754/insight</text>
+<rect x="250.0" y="160.0" width="200.0" height="72.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="264.0" y="192.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">crm-api</text>
+<text x="264.0" y="211.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">:8100 · builds the insight</text>
+<path d="M540.0,165 v62 a85.0,9 0 0 0 170.0,0 v-62" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="625.0" cy="165" rx="85.0" ry="9" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="625.0" y="202.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">crm-db</text>
+<text x="625.0" y="219.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">owned by crm-api</text>
+<rect x="40.0" y="330.0" width="220.0" height="96.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="54.0" y="366.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">prediction</text>
+<text x="54.0" y="385.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">:8101 · churn risk + SHAP</text>
+<text x="54.0" y="402.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">fallback: the rule score</text>
+<rect x="320.0" y="330.0" width="220.0" height="96.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="334.0" y="366.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">llm-gateway</text>
+<text x="334.0" y="385.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">:8103 · holds the only key</text>
+<text x="334.0" y="402.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">fallback: no summary</text>
+<rect x="590.0" y="330.0" width="190.0" height="96.0" rx="10" fill="#131b33" stroke="#f472b6" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="604.0" y="366.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">rag</text>
+<text x="604.0" y="385.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">:8102 · search, ask</text>
+<text x="604.0" y="402.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">fallback: chunks only</text>
+<rect x="320.0" y="490.0" width="220.0" height="70.0" rx="10" fill="#131b33" stroke="#94a3b8" stroke-opacity="0.85" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="334.0" y="521.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Claude · Ollama · fake</text>
+<text x="334.0" y="540.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">fake is the default: no key</text>
+<rect x="850.0" y="150.0" width="240.0" height="64.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="970.0" y="178.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">closed</text>
+<text x="970.0" y="197.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">calls go through</text>
+<rect x="850.0" y="300.0" width="240.0" height="64.0" rx="10" fill="#131b33" stroke="#f87171" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="970.0" y="328.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">open</text>
+<text x="970.0" y="347.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">fail at once: use the fallback</text>
+<rect x="850.0" y="450.0" width="240.0" height="64.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="970.0" y="478.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">half-open</text>
+<text x="970.0" y="497.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">let one call through</text>
+<rect x="470.8" y="185.0" width="48.4" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="495.0" y="200.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">reads</text>
+<rect x="179.9" y="270.0" width="100.2" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="230.0" y="285.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">2 s · retried</text>
+<rect x="343.7" y="270.0" width="132.6" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="410.0" y="285.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">90 s · not retried</text>
+<rect x="544.0" y="367.0" width="41.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="565.0" y="382.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">50 s</text>
+<rect x="409.0" y="447.0" width="41.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="430.0" y="462.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">45 s</text>
+<text x="40.0" y="470.0" font-size="12.5" font-weight="400" fill="#9aa8c7">X-Request-ID follows the</text>
+<text x="40.0" y="488.0" font-size="12.5" font-weight="400" fill="#9aa8c7">request through every</text>
+<text x="40.0" y="506.0" font-size="12.5" font-weight="400" fill="#9aa8c7">service&#x27;s log lines.</text>
+<rect x="900.4" y="246.0" width="139.1" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="970.0" y="261.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">3 failures in a row</text>
+<rect x="929.6" y="396.0" width="80.8" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="970.0" y="411.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">after 15 s</text>
+<rect x="1061.3" y="246.0" width="61.4" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="1092.0" y="261.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">success</text>
+<text x="970.0" y="540.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">a failure opens it again</text>
+</svg>

@@ -17,6 +17,8 @@ A number without a reason gets ignored.
 
 ## Concepts
 
+<p align="center"><img src="../../docs/img/figures/04-ml-scripts.svg" alt="Three training snapshots in 2025 and a test snapshot in 2026, each with a six-month label window; then baselines and LightGBM evaluated on the test snapshot and explained with SHAP" width="100%"></p>
+
 ### Framing the problem
 
 Before any code, write down four things:

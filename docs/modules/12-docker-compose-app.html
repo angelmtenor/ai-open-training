@@ -25,6 +25,10 @@
 <p>Module 11 ran four processes with a shell script, on your Python, with files for storage. This
 module runs the complete design of <a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/lab/architecture.yaml">module 09</a>, every
 box, each in its own container:</p>
+<p align="center"><img src="../img/figures/12-docker-compose-app.svg" alt="Three host names reach the Caddy proxy, the only published port; on the private network, every service of the design, its volumes and the seed, train and index jobs, coloured by Compose profile" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code>                          http://localhost:8080   http://chat.localhost:8080   http://api.localhost:8080
                                        └───────────────────┬──────────────────────────┘
 edge                                                   [ proxy ]  Caddy, the only published port
@@ -40,6 +44,7 @@ jobs                 seed        train          ▼             index
                                           Claude / Ollama / fake
 </code></pre></div>
 
+</details>
 <p>Two things change inside the services, and nothing else:</p>
 <ul>
 <li><code>crm-api</code> keeps its data in <strong>Postgres</strong> instead of a SQLite file. Module 10's

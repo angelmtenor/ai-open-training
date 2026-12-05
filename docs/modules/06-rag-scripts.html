@@ -30,6 +30,10 @@ confidently cites the wrong page.</p>
 this module spends most of its time on retrieval, which you can measure for free, without an LLM.</p>
 <h2 id="concepts">Concepts</h2>
 <h3 id="the-pipeline">The pipeline</h3>
+<p align="center"><img src="../img/figures/06-rag-scripts.svg" alt="Index once: Markdown files, chunks, embeddings, an index. Ask every time: question, retrieve the top 4, a prompt with numbered sources, the LLM, an answer with citations or a refusal" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code> index (once)                               ask (every question)
  ───────────                                ────────────────────
  Markdown files                             question
@@ -38,6 +42,7 @@ this module spends most of its time on retrieval, which you can measure for free
  chunks + embeddings ──► output/&lt;scenario&gt;/  numbered sources + question ──► LLM ──► answer with [1][2]
 </code></pre></div>
 
+</details>
 <h3 id="do-you-even-need-retrieval">Do you even need retrieval?</h3>
 <p>The whole Acme knowledge base is about 2,000 words. That fits easily in one prompt. Retrieval
 starts to pay off when the documents no longer fit, cost too much to send every time, or change

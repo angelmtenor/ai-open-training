@@ -28,6 +28,10 @@ of machines. You describe what should be running, and it keeps it that way: it r
 die, spreads them over machines, adds replicas, and swaps versions without downtime.</p>
 <p>The images are module 12's, unchanged. Only the description changes: <code>compose.yaml</code> becomes a set
 of Kubernetes manifests.</p>
+<p align="center"><img src="../img/figures/16-kubernetes.svg" alt="localhost:8090 through the k3d load balancer and Traefik into the crm-copilot namespace: Deployments, a StatefulSet, a Job, a CronJob, Secrets; beside it, Kustomize's base, components and overlays" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code> http://localhost:8090 ─▶ [ k3d load balancer ] ─▶ Traefik (Ingress) ─┬─ localhost         ─▶ Service web ─▶ 2 pods
                                                                       ├─ api.localhost     ─▶ Service crm-api ─▶ 2 pods
  cluster "crm-copilot" (k3s in one Docker container)                  └─ grafana.localhost ─▶ Service lgtm (obs)
@@ -38,6 +42,7 @@ of Kubernetes manifests.</p>
      Secrets:      crm-secrets (database password) · llm-key (the API key, as a file)
 </code></pre></div>
 
+</details>
 <h2 id="concepts">Concepts</h2>
 <h3 id="from-compose-to-kubernetes">From Compose to Kubernetes</h3>
 <table>

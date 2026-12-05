@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 560" width="1160" height="560" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Data with scripts">
+<title>Data with scripts</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d08a4a"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c0cadb"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker></defs>
+<rect width="1160" height="560" rx="18" fill="#0b1020"/>
+<rect x="40.0" y="324.0" width="1080.0" height="210.0" rx="14" fill="#fb923c" fill-opacity="0.06" stroke="#fb923c" stroke-opacity="0.35"/>
+<text x="58.0" y="351.0" font-size="13" font-weight="800" fill="#fb923c" letter-spacing="1.5" text-anchor="start">THE DATA<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">five tables · first know the grain: what one row means</tspan></text>
+<path d="M220.0,192.0 C241.0,192.0 241.0,192.0 262.0,192.0" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M452.0,192.0 C473.0,192.0 473.0,192.0 494.0,192.0" fill="none" stroke="#d08a4a" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M654.0,192.0 C677.0,192.0 677.0,152.0 700.0,152.0" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M654.0,192.0 C654.0,222.0 700.0,222.0 700.0,252.0" fill="none" stroke="#f87171" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M900.0,152.0 C922.0,152.0 922.0,176.4 944.0,176.4" fill="none" stroke="#c0cadb" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m4)"/>
+<path d="M314.0,439.0 C367.0,439.0 367.0,439.0 420.0,439.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M620.0,439.0 C680.0,439.0 680.0,388.0 740.0,388.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M620.0,439.0 C680.0,439.0 680.0,442.0 740.0,442.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M620.0,439.0 C680.0,439.0 680.0,496.0 740.0,496.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Data with scripts</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">Bronze keeps what arrived, silver keeps what passed the contract, gold answers the questions.</text>
+<rect x="40.0" y="140.0" width="180.0" height="104.0" rx="10" fill="#131b33" stroke="#94a3b8" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="54.0" y="180.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">raw CSV</text>
+<text x="54.0" y="199.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">5 files from the CRM,</text>
+<text x="54.0" y="216.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">as exported</text>
+<rect x="262.0" y="140.0" width="190.0" height="104.0" rx="10" fill="#131b33" stroke="#d08a4a" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="276.0" y="171.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">bronze</text>
+<text x="276.0" y="190.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">as received + manifest</text>
+<text x="276.0" y="207.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">rows · checksum</text>
+<text x="276.0" y="224.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">never modified</text>
+<rect x="494.0" y="152.0" width="160.0" height="80.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="574.0" y="180.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">contract</text>
+<text x="574.0" y="199.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">a Pydantic model</text>
+<text x="574.0" y="216.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">per table</text>
+<rect x="700.0" y="112.0" width="200.0" height="80.0" rx="10" fill="#131b33" stroke="#c0cadb" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="714.0" y="140.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">silver</text>
+<text x="714.0" y="159.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">valid, typed rows</text>
+<text x="714.0" y="176.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">Parquet, same grain</text>
+<rect x="700.0" y="212.0" width="200.0" height="80.0" rx="10" fill="#131b33" stroke="#f87171" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="714.0" y="240.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">quarantine</text>
+<text x="714.0" y="259.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">failed rows + reason</text>
+<text x="714.0" y="276.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">visible and fixable</text>
+<rect x="941.0" y="137.0" width="182.0" height="110.0" rx="13" fill="none" stroke="#fbbf24" stroke-opacity="0.25" stroke-width="5"/>
+<rect x="944.0" y="140.0" width="176.0" height="104.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="958.0" y="171.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">gold</text>
+<text x="958.0" y="190.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">customer_360</text>
+<text x="958.0" y="207.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">customer × snapshot</text>
+<text x="958.0" y="224.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">SQL in DuckDB</text>
+<rect x="420.0" y="404.0" width="200.0" height="70.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="520.0" y="435.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="middle">customers</text>
+<text x="520.0" y="454.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="middle">who they are</text>
+<rect x="64.0" y="404.0" width="250.0" height="70.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="78.0" y="435.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">subscriptions</text>
+<text x="78.0" y="454.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">plan, seats, MRR, status</text>
+<rect x="740.0" y="366.0" width="356.0" height="44.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="754.0" y="393.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">monthly_usage</text>
+<rect x="740.0" y="420.0" width="356.0" height="44.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="754.0" y="447.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">interactions</text>
+<rect x="740.0" y="474.0" width="356.0" height="44.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="754.0" y="501.0" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">nps_responses</text>
+<rect x="656.0" y="161.0" width="41.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="677.0" y="176.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">pass</text>
+<rect x="656.0" y="211.0" width="41.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="677.0" y="226.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">fail</text>
+<text x="1032.0" y="272.0" font-size="12.5" font-weight="600" fill="#fbbf24" text-anchor="middle">→ module 04 trains on it</text>
+<rect x="342.8" y="428.0" width="48.4" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="367.0" y="443.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">1 : 1</text>
+<text x="1084.0" y="393.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="end">customer × month</text>
+<text x="1084.0" y="447.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="end">one row per note</text>
+<rect x="655.8" y="429.5" width="48.4" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="680.0" y="444.5" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">1 : N</text>
+<text x="1084.0" y="501.0" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="end">one row per survey answer</text>
+</svg>

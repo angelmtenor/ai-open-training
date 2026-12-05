@@ -30,10 +30,15 @@ mechanics is what separates a demo from a feature you can rely on.</p>
 questions by looking data up.</p>
 <h2 id="concepts">Concepts</h2>
 <h3 id="one-call-end-to-end">One call, end to end</h3>
+<p align="center"><img src="../img/figures/05-llm-scripts.svg" alt="A sequence between your code and the model: the request, a tool_use reply, your code running the tool, the tool_result, the final answer, then JSON validation; beside it, switching provider and pricing a call" width="100%"></p>
+
+<details>
+<summary>Text version</summary>
 <div class="highlight"><pre><span></span><code>your code ──► messages.create(model, system, messages, tools?) ──► Claude API  (or Ollama on your laptop)
           ◄── reply: content blocks (text, tool_use…) + usage (input/output tokens) + stop_reason
 </code></pre></div>
 
+</details>
 <ul>
 <li><strong>System prompt:</strong> standing instructions ("You are the CRM Copilot… use only the data given").</li>
 <li><strong>Messages:</strong> the conversation so far, alternating <code>user</code> and <code>assistant</code>. The model has no
