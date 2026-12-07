@@ -232,6 +232,36 @@
   answer: 1
   explain: A judge is a model too. Calibrate it against human labels before you rely on it.
 
+- module: "18"
+  q: A PDF arrives and its text layer is empty. What does that tell you?
+  options:
+    - The file is corrupt and should be rejected
+    - It is a scan or a photo, so only OCR can read it, with a confidence below 1
+    - It has no text at all
+    - The LLM can read it directly, so nothing changes
+  answer: 1
+  explain: A typed PDF stores its words exactly. A scan stores a picture, so OCR reads it, with errors and a score per line.
+
+- module: "18"
+  q: The LLM extracted an invoice total, and the JSON is valid. Why run more checks?
+  options:
+    - You don't need to; valid JSON means a correct value
+    - Valid JSON says the shape is right, not the value; only checks like "subtotal + VAT = total" or "the customer exists" catch wrong values
+    - To make the pipeline slower on purpose
+    - Because Pydantic cannot parse numbers
+  answer: 1
+  explain: Schema validation checks types. Business checks catch misreads and wrong paper, and send those fields to a person.
+
+- module: "18"
+  q: Which result shows that a document pipeline's confidence scores are useful?
+  options:
+    - Every field has a confidence above 0.9
+    - The fields that go straight through are almost always right, and the wrong ones are the ones sent to review
+    - The average confidence goes up every week
+    - The LLM says it is confident
+  answer: 1
+  explain: That is calibration. A score is useful only if high means right, so errors reach a person instead of the CRM.
+
 - module: "09"
   q: What does "stateless service" mean?
   options:

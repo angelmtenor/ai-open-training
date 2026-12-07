@@ -3,7 +3,7 @@
 Called by build_site.py (`make site`); the SVGs land in docs/img/figures/ and READMEs embed them
 from there, so the same file shows on GitHub and on the site.
 
-  course_map(cur)          the 18 modules by level, from curriculum.yaml
+  course_map(cur)          the modules by level, from curriculum.yaml
   architecture(design)     the CRM Copilot by layer with one flow lit, from module 09's architecture.yaml
 
 Every figure carries its own dark background, so it reads the same in GitHub's light and dark themes.
@@ -71,10 +71,10 @@ def arrow_marker(mid: str, color: str, size: float = 7) -> str:
 def course_map(cur: dict) -> str:
     """Four rows (levels) of module cards, each showing its hours and the runtime rungs it uses."""
     mods, levels = cur["modules"], cur["levels"]
-    w, m = 1120, 40
+    m, gap = 40, 22
     per_row = max(sum(x["level"] == lv["id"] for x in mods) for lv in levels)
-    gap = 22
-    cw = (w - 2 * m - (per_row - 1) * gap) / per_row
+    cw = (1120 - 2 * m - 5 * gap) / 6  # six cards fill 1120 px; a longer row widens the map, never the cards
+    w = max(1120, round(2 * m + per_row * cw + (per_row - 1) * gap))
     ch = 124
     total = sum(x["hours"] for x in mods)
 
@@ -123,7 +123,8 @@ def course_map(cur: dict) -> str:
             out.append(f'<rect x="{x:.1f}" y="{top}" width="{cw:.1f}" height="{ch}" rx="12" fill="{CARD}"/>')
             out.append(
                 f'<rect x="{x:.1f}" y="{top}" width="{cw:.1f}" height="{ch}" rx="12" fill="url(#g{li})" '
-                f'stroke="{color}" stroke-opacity="0.55" stroke-width="1.3"/>'
+                f'stroke="{color}" stroke-opacity="0.55" stroke-width="1.3"'
+                + (' stroke-dasharray="6 4"/>' if mod.get("optional") else "/>")
             )
             out.append(text(x + 14, top + 30, mod["id"], 22, color, 800, font_family=MONO))
             out.append(text(x + cw - 14, top + 27, f"{mod['hours']} h", 12, MUTED, 600, text_anchor="end"))

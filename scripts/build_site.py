@@ -454,7 +454,7 @@ def build_index(cur: dict) -> str:
 </section>
 
 <section class="wrap"><h2>The path</h2>
-<figure class="figure"><img src="img/figures/course-map.svg" alt="Course map: 18 modules in four levels"></figure>
+<figure class="figure"><img src="img/figures/course-map.svg" alt="Course map: {len(mods)} modules in four levels"></figure>
 {"".join(levels_html)}</section>
 
 <section class="wrap"><h2>The runtime ladder</h2>

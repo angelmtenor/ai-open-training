@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 540" width="1160" height="540" font-family="Inter, &#x27;Segoe UI&#x27;, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif" role="img" aria-label="Document intelligence with scripts">
+<title>Document intelligence with scripts</title>
+<defs><marker id="m0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#33c7ff"/></marker><marker id="m1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fb923c"/></marker><marker id="m2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker><marker id="m3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker><marker id="m4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker><marker id="m5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker></defs>
+<rect width="1160" height="540" rx="18" fill="#0b1020"/>
+<rect x="40.0" y="430.0" width="1080.0" height="84.0" rx="14" fill="#f472b6" fill-opacity="0.06" stroke="#f472b6" stroke-opacity="0.35"/>
+<text x="58.0" y="457.0" font-size="13" font-weight="800" fill="#f472b6" letter-spacing="1.5" text-anchor="start">EVAL<tspan dx="10" font-size="12.5" font-weight="500" fill="#9aa8c7" letter-spacing="0">make eval</tspan></text>
+<path d="M220.0,165.0 C245.0,165.0 245.0,165.0 270.0,165.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M220.0,257.0 C245.0,257.0 245.0,257.0 270.0,257.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M460.0,165.0 C485.0,165.0 485.0,190.0 510.0,190.0" fill="none" stroke="#33c7ff" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m0)"/>
+<path d="M460.0,257.0 C485.0,257.0 485.0,230.0 510.0,230.0" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m1)"/>
+<path d="M710.0,210.0 C735.0,210.0 735.0,210.0 760.0,210.0" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m2)"/>
+<path d="M930.0,210.0 C955.0,210.0 955.0,210.0 980.0,210.0" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M1050.0,260.0 C1050.0,295.0 1050.0,295.0 1050.0,330.0" fill="none" stroke="#34d399" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m3)"/>
+<path d="M1001.0,260.0 L1001.0,290.0 Q1001.0,300.0 991.0,300.0 L860.0,300.0 Q850.0,300.0 844.6,310.0 L824.0,348.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m4)"/>
+<path d="M826.0,364.0 C903.0,364.0 903.0,365.0 980.0,365.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m4)"/>
+<path d="M774.0,360.0 C742.0,360.0 742.0,365.0 710.0,365.0" fill="none" stroke="#fbbf24" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m4)" stroke-dasharray="5 4"/>
+<path d="M610.0,400.0 C610.0,415.0 610.0,415.0 610.0,430.0" fill="none" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round" marker-end="url(#m5)"/>
+<text x="40.0" y="52.0" font-size="26" font-weight="800" fill="#f1f5ff" letter-spacing="-0.4">Document intelligence with scripts</text>
+<text x="40.0" y="80.0" font-size="14" font-weight="400" fill="#9aa8c7">A page becomes a record. Checks and a confidence per field decide what a person must look at.</text>
+<rect x="40.0" y="130.0" width="180.0" height="70.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="54.0" y="161.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Typed PDF</text>
+<text x="54.0" y="180.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">has a text layer</text>
+<rect x="40.0" y="222.0" width="180.0" height="70.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="54.0" y="253.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Scanned PDF</text>
+<text x="54.0" y="272.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">a picture only</text>
+<rect x="270.0" y="130.0" width="190.0" height="70.0" rx="10" fill="#131b33" stroke="#33c7ff" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="284.0" y="161.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Text layer</text>
+<text x="284.0" y="180.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">exact · confidence 1.0</text>
+<rect x="270.0" y="222.0" width="190.0" height="70.0" rx="10" fill="#131b33" stroke="#fb923c" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="284.0" y="253.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">OCR</text>
+<text x="284.0" y="272.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">RapidOCR · a score per line</text>
+<rect x="510.0" y="160.0" width="200.0" height="100.0" rx="10" fill="#131b33" stroke="#a78bfa" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="524.0" y="189.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Extract</text>
+<text x="524.0" y="208.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">rules, or an LLM</text>
+<text x="524.0" y="225.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">filling a Pydantic schema</text>
+<text x="524.0" y="242.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">(module 05&#x27;s ask_json)</text>
+<rect x="760.0" y="160.0" width="170.0" height="100.0" rx="10" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="774.0" y="189.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Validate</text>
+<text x="774.0" y="208.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">totals add up</text>
+<text x="774.0" y="225.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">dates make sense</text>
+<text x="774.0" y="242.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">customer in the CRM</text>
+<rect x="980.0" y="160.0" width="140.0" height="100.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="994.0" y="189.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start">Confidence</text>
+<text x="994.0" y="208.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">per field:</text>
+<text x="994.0" y="225.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">where it was read,</text>
+<text x="994.0" y="242.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">did it pass?</text>
+<path d="M980.0,339 v52 a70.0,9 0 0 0 140.0,0 v-52" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<ellipse cx="1050.0" cy="339" rx="70.0" ry="9" fill="#131b33" stroke="#34d399" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="1050.0" y="371.0" font-size="14.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">CRM</text>
+<text x="1050.0" y="388.0" font-size="12" font-weight="400" fill="#9aa8c7" text-anchor="middle">straight through</text>
+<circle cx="800.0" cy="340" r="9" fill="none" stroke="#fbbf24" stroke-width="2"/>
+<path d="M784.0,370 a16,15 0 0 1 32,0" fill="none" stroke="#fbbf24" stroke-width="2"/>
+<text x="800.0" y="390.0" font-size="13.5" font-weight="700" fill="#f1f5ff" text-anchor="middle">A person</text>
+<rect x="510.0" y="330.0" width="200.0" height="70.0" rx="10" fill="#131b33" stroke="#fbbf24" stroke-opacity="0.85" stroke-width="1.4"/>
+<text x="524.0" y="361.5" font-size="15" font-weight="700" fill="#f1f5ff" text-anchor="start" font-family="&#x27;JetBrains Mono&#x27;, &#x27;SFMono-Regular&#x27;, Menlo, Consolas, monospace">documents.yaml</text>
+<text x="524.0" y="380.5" font-size="12.5" font-weight="400" fill="#9aa8c7" text-anchor="start">labelled: what is printed</text>
+<rect x="1032.6" y="293.0" width="54.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="1060.0" y="308.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">≥ 0.95</text>
+<rect x="897.6" y="281.0" width="54.9" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="925.0" y="296.0" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">&lt; 0.95</text>
+<rect x="839.9" y="353.5" width="126.2" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="903.0" y="368.5" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">confirms or fixes</text>
+<rect x="698.4" y="351.5" width="87.3" height="21" rx="6" fill="#0b1020" fill-opacity="0.92"/>
+<text x="742.0" y="366.5" font-size="12" font-weight="600" fill="#9aa8c7" text-anchor="middle">corrections</text>
+<text x="60.0" y="482.0" font-size="13" font-weight="400" fill="#9aa8c7">Per-field accuracy, exact after normalising  ·  calibration: are the trusted fields right, and do the wrong ones reach a person?  ·  a gate in thresholds.yaml</text>
+</svg>

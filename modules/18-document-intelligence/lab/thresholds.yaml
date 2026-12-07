@@ -1,0 +1,9 @@
+# The quality gate for `make eval`: each score must be at least its minimum.
+#
+# straight_through.accuracy  of the fields nobody reviews, the share that is right. The costly
+#                            errors are the ones that slip through, so this one is strict.
+# review.catches_errors      of the fields that were wrong, the share sent to a person.
+# straight_through.rate      the share of fields that need no person: the point of automating.
+straight_through.accuracy: 0.98
+review.catches_errors: 0.9
+straight_through.rate: 0.6
