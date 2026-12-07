@@ -40,7 +40,7 @@ env:
 jobs:
   eval:
     name: Red-team eval
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}  # an organisation edition sets its runner label (EDITIONS.md)
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -55,7 +55,7 @@ jobs:
   images:
     name: Image ${{ matrix.name }}
     needs: eval
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.CI_RUNNER || 'ubuntu-latest' }}  # an organisation edition sets its runner label (EDITIONS.md)
     timeout-minutes: 30
     permissions:
       contents: read

@@ -35,6 +35,9 @@ You need four things:
 **Recommended base:** Ubuntu 26.04 LTS. Ubuntu 24.04 also works, as do most Debian-based systems
 with small changes.
 
+**On a company network?** If downloads fail with certificate errors, or nothing gets out without a
+proxy, read [Behind a corporate proxy](#behind-a-corporate-proxy) before the common steps.
+
 **Hardware:** 8 GB of RAM is enough for levels 0–1, which use only scripts. For Docker Compose and
 Kubernetes (levels 2–3), 16 GB is recommended. Keep at least 30 GB of disk free.
 
@@ -207,6 +210,128 @@ Linux VM, and Colima provides one.
 
 ---
 
+## Behind a corporate proxy
+
+Skip this section at home. Many company networks send all traffic through a **proxy**, and some
+proxies also **inspect HTTPS**: they open the encrypted traffic and sign it again with the company's
+own root certificate (a **CA**). Your browser trusts that CA because IT installed it on Windows or
+macOS. Linux, WSL and containers do not know it, so tools fail with `certificate verify failed` or
+`self-signed certificate in certificate chain`.
+
+The fix always has two parts: tell each tool **where the proxy is**, and make it **trust the
+company CA**. Never switch verification off (`--insecure`, `verify=False`,
+`NODE_TLS_REJECT_UNAUTHORIZED=0`): that also lets anyone in the middle read your traffic and your keys.
+
+### 1. Get the proxy address and the root CA
+
+Ask IT for both: the proxy URL (for example `http://proxy.example.com:8080`) and the root CA as a
+PEM file, a text file that starts with `-----BEGIN CERTIFICATE-----`. On Windows you can export it
+yourself: run `certmgr.msc` → *Trusted Root Certification Authorities* → *Certificates* → right-click
+the company's root → *All Tasks* → *Export* → *Base-64 encoded X.509 (.CER)*. Copy the file into
+Linux as `company-root-ca.crt` (from WSL, your Windows disk is under `/mnt/c`).
+
+### 2. Linux and WSL
+
+Add the CA to the system's list, which `git`, `curl` and `apt` use:
+
+```bash
+sudo cp company-root-ca.crt /usr/local/share/ca-certificates/
+sudo update-ca-certificates        # prints "1 added"
+```
+
+Then add these lines to `~/.bashrc` and open a new terminal:
+
+```bash
+export HTTP_PROXY=http://proxy.example.com:8080
+export HTTPS_PROXY=$HTTP_PROXY
+export NO_PROXY=localhost,127.0.0.1,::1,.localhost   # later modules use *.localhost addresses
+export http_proxy=$HTTP_PROXY https_proxy=$HTTPS_PROXY no_proxy=$NO_PROXY   # some tools read only lower case
+# Tools that carry their own certificate list instead of the system's:
+export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt   # Python and uv
+export REQUESTS_CA_BUNDLE=$SSL_CERT_FILE                   # the requests library
+export NODE_EXTRA_CA_CERTS=/usr/local/share/ca-certificates/company-root-ca.crt   # Node.js and Claude Code
+```
+
+`apt` (used by `setup_sudo.sh`) runs as root and reads its own setting:
+
+```bash
+echo 'Acquire::http::Proxy "http://proxy.example.com:8080"; Acquire::https::Proxy "http://proxy.example.com:8080";' \
+  | sudo tee /etc/apt/apt.conf.d/95proxy
+```
+
+**On WSL:** with Windows 11's mirrored networking (the course's
+[wslconfig.example](windows/wslconfig.example) turns it on), WSL can copy the proxy from Windows'
+settings (`autoProxy`, on by default). Run `env | grep -i proxy` before setting it by hand. WSL
+never copies certificates: step 2's `update-ca-certificates` is always needed.
+
+### 3. Docker: the engine and your containers
+
+The Docker engine downloads images itself, so it needs the proxy too:
+
+```bash
+sudo mkdir -p /etc/systemd/system/docker.service.d
+printf '[Service]\nEnvironment="HTTPS_PROXY=http://proxy.example.com:8080" "NO_PROXY=localhost,127.0.0.1"\n' \
+  | sudo tee /etc/systemd/system/docker.service.d/http-proxy.conf
+sudo systemctl daemon-reload && sudo systemctl restart docker
+```
+
+After the restart it also trusts the CA you added in step 2.
+
+Containers are separate machines: they get neither your proxy nor your CA. For the proxy, put it
+in `~/.docker/config.json`, and Docker passes it to every build and every container:
+
+```json
+{
+  "proxies": {
+    "default": {
+      "httpProxy": "http://proxy.example.com:8080",
+      "httpsProxy": "http://proxy.example.com:8080",
+      "noProxy": "localhost,127.0.0.1,.localhost"
+    }
+  }
+}
+```
+
+For the CA, never copy it into an image you share: the image would only work inside your company.
+Give it to the container from outside instead.
+
+- **When it runs**, mount your system's list over the image's and point the tools at it. From
+  module 12 on, put this in a `compose.override.yaml` next to the lab's compose file (Compose reads
+  it automatically; keep it out of git):
+
+  ```yaml
+  services:
+    crm-api:   # repeat for each service that calls out to the internet
+      volumes:
+        - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+      environment:
+        SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt
+  ```
+
+- **When it builds** (`uv sync` downloads packages inside the Dockerfile), pass the list as a
+  build secret: it is available to that one step and never stored in a layer:
+
+  ```dockerfile
+  RUN --mount=type=secret,id=company_ca,target=/run/secrets/company_ca \
+      SSL_CERT_FILE=/run/secrets/company_ca uv sync --frozen --no-dev
+  ```
+
+  ```bash
+  docker build --secret id=company_ca,src=/etc/ssl/certs/ca-certificates.crt -t my-image .
+  ```
+
+### 4. Check
+
+```bash
+curl -sSI https://pypi.org | head -1                                    # HTTP/2 200
+uv run --no-project python -c "import urllib.request as u; print(u.urlopen('https://pypi.org').status)"   # 200
+docker run --rm hello-world                                             # "Hello from Docker!"
+```
+
+If one of them still fails, the error names the tool: find its line in step 2 or 3.
+
+---
+
 ## Claude Code: sign in
 
 Start it once in any folder and follow the login prompt:
@@ -275,7 +400,7 @@ Items marked `○` are optional and can wait.
 | `Cannot connect to the Docker daemon` | Linux/WSL: `sudo service docker start` · macOS: `colima start` |
 | `uv: command not found` right after setup | Open a new terminal: `~/.local/bin` is added to PATH for new shells |
 | Everything is slow on WSL | Your files are under `/mnt/c`. Move them to `~/` |
-| Corporate network: SSL or certificate errors | Your proxy inspects TLS. Ask IT for the root CA, install it (`sudo cp ca.crt /usr/local/share/ca-certificates/ && sudo update-ca-certificates`) and set `SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt` |
+| Corporate network: SSL or certificate errors, or no connection at all | Your network uses a proxy that may inspect TLS: follow [Behind a corporate proxy](#behind-a-corporate-proxy). Never turn verification off |
 | WSL uses too much memory | Use [windows/wslconfig.example](windows/wslconfig.example) and run `wsl --shutdown` |
 
 ## Challenges

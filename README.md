@@ -233,6 +233,7 @@ The website is `docs/`, published by GitHub Pages from this repository (branch `
 ├── docs/               the generated HTML site (GitHub Pages)
 ├── scripts/            site generator and repo checks
 ├── AGENTS.md           instructions for coding agents working on this repo
+├── EDITIONS.md         extension points for an organisation edition (an overlay, not a fork)
 └── Makefile            make help
 ```
 
@@ -241,6 +242,10 @@ The website is `docs/`, published by GitHub Pages from this repository (branch `
 Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). The course is
 deliberately vendor-neutral: examples use open-source components, and any LLM provider can be
 swapped for another.
+
+**Teaching it inside your organisation?** [EDITIONS.md](EDITIONS.md) lists what you can change
+(LLM gateway, proxy and certificates, sign-in, corpus, CI runner, Kubernetes target) without
+forking the course.
 
 ## License
 

@@ -143,6 +143,11 @@ them itself, and the <code>shap</code> library draws two standard plots:</p>
 <li><strong>Waterfall</strong> (one customer): from the average risk to theirs, one feature at a time.</li>
 </ul>
 <p>SHAP explains what the <em>model</em> uses. It does not prove what <em>causes</em> churn in the real world.</p>
+<p><strong>A second opinion: permutation importance.</strong> Shuffle one feature's column in the validation set
+and measure how much the score drops. A big drop means the model leans on that feature. It works
+with any model, and scikit-learn has it (<code>sklearn.inspection.permutation_importance</code>). Two
+features that carry the same information share the credit, so each can look weak on its own.
+When SHAP and permutation importance agree on the top features, you can trust that ranking more.</p>
 <h2 id="lab">Lab</h2>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>~/ai-open-training/modules/04-ml-scripts/lab
 make<span class="w"> </span>setup
@@ -261,7 +266,9 @@ one downloaded or received.</p>
 <ul>
 <li><a href="https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html">LightGBM parameter tuning guide</a></li>
 <li><a href="https://optuna.readthedocs.io/en/stable/tutorial/index.html">Optuna tutorial</a></li>
-<li><a href="https://shap.readthedocs.io/">SHAP documentation</a></li>
+<li><a href="https://shap.readthedocs.io/">SHAP documentation</a> · <a href="https://scikit-learn.org/stable/modules/permutation_importance.html">scikit-learn: permutation importance</a></li>
+<li><a href="https://scikit-learn.org/stable/modules/learning_curve.html">scikit-learn: learning curves</a>: would more data help, or a better model?</li>
+<li><a href="https://christophm.github.io/interpretable-ml-book/">Interpretable Machine Learning (Molnar)</a>, and more explainability tools in the <a href="https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#explainability-in-depth">ai-circus landscape</a></li>
 <li><a href="https://developers.google.com/machine-learning/guides/rules-of-ml">Google's Rules of ML</a></li>
 <li><a href="https://arxiv.org/abs/1810.03993">Model cards (Mitchell et al.)</a></li>
 </ul>

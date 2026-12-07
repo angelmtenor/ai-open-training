@@ -30,3 +30,6 @@ Thumbs.db
 *.swp
 **/lab/inbox/
 modules/04-ml-scripts/lab/data/
+
+# Local Compose overrides (company CA, proxy, ports): see module 00, "Behind a corporate proxy"
+compose.override.yaml

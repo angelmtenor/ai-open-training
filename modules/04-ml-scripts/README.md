@@ -103,6 +103,12 @@ them itself, and the `shap` library draws two standard plots:
 
 SHAP explains what the *model* uses. It does not prove what *causes* churn in the real world.
 
+**A second opinion: permutation importance.** Shuffle one feature's column in the validation set
+and measure how much the score drops. A big drop means the model leans on that feature. It works
+with any model, and scikit-learn has it (`sklearn.inspection.permutation_importance`). Two
+features that carry the same information share the credit, so each can look weak on its own.
+When SHAP and permutation importance agree on the top features, you can trust that ranking more.
+
 ## Lab
 
 ```bash
@@ -245,6 +251,8 @@ limits. Every model that leaves your laptop needs one.
 
 - [LightGBM parameter tuning guide](https://lightgbm.readthedocs.io/en/stable/Parameters-Tuning.html)
 - [Optuna tutorial](https://optuna.readthedocs.io/en/stable/tutorial/index.html)
-- [SHAP documentation](https://shap.readthedocs.io/)
+- [SHAP documentation](https://shap.readthedocs.io/) · [scikit-learn: permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html)
+- [scikit-learn: learning curves](https://scikit-learn.org/stable/modules/learning_curve.html): would more data help, or a better model?
+- [Interpretable Machine Learning (Molnar)](https://christophm.github.io/interpretable-ml-book/), and more explainability tools in the [ai-circus landscape](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#explainability-in-depth)
 - [Google's Rules of ML](https://developers.google.com/machine-learning/guides/rules-of-ml)
 - [Model cards (Mitchell et al.)](https://arxiv.org/abs/1810.03993)
