@@ -4,7 +4,7 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 is a git tag, and commits follow [Conventional Commits](https://www.conventionalcommits.org/). Each module's
 `status` lives in [curriculum.yaml](curriculum.yaml).
 
-## Unreleased
+## v1.1.1 — 2026-12-07
 
 ### Fixed
 - **Module 18:** the order-form check compares plan names without case, so an LLM's `Business` (copied as printed) is
