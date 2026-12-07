@@ -4,6 +4,14 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 is a git tag, and commits follow [Conventional Commits](https://www.conventionalcommits.org/). Each module's
 `status` lives in [curriculum.yaml](curriculum.yaml).
 
+## Unreleased
+
+### Fixed
+- **Module 18:** the order-form check compares plan names without case, so an LLM's `Business` (copied as printed) is
+  the business plan instead of an "unknown plan" sent to review. Found by running the lab with a local model.
+- **Module 18:** the README and `.env.example` recommend `qwen3:4b-instruct` for Ollama on a CPU (about 1.5 minutes a
+  page, against 10 for `qwen3:4b`, which reasons before answering), with the results of a test run.
+
 ## v1.1.0 — 2026-12-07
 
 **An optional module, and editions without a fork.** Module 18 adds document intelligence after module 08, and an
