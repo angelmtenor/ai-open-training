@@ -89,6 +89,8 @@ assumes it.</p>
 </table>
 <p><strong>Recommended base:</strong> Ubuntu 26.04 LTS. Ubuntu 24.04 also works, as do most Debian-based systems
 with small changes.</p>
+<p><strong>On a company network?</strong> If downloads fail with certificate errors, or nothing gets out without a
+proxy, read <a href="#behind-a-corporate-proxy">Behind a corporate proxy</a> before the common steps.</p>
 <p><strong>Hardware:</strong> 8 GB of RAM is enough for levels 0–1, which use only scripts. For Docker Compose and
 Kubernetes (levels 2–3), 16 GB is recommended. Keep at least 30 GB of disk free.</p>
 <h3 id="first-install-vs-code-on-your-computer">First: install VS Code on your computer</h3>
@@ -232,6 +234,100 @@ Linux VM, and Colima provides one.</p>
 <p><code>bash
    ./modules/00-environment/scripts/setup_user.sh --no-claude   # Claude Code came from the Brewfile</code></p>
 <hr />
+<h2 id="behind-a-corporate-proxy">Behind a corporate proxy</h2>
+<p>Skip this section at home. Many company networks send all traffic through a <strong>proxy</strong>, and some
+proxies also <strong>inspect HTTPS</strong>: they open the encrypted traffic and sign it again with the company's
+own root certificate (a <strong>CA</strong>). Your browser trusts that CA because IT installed it on Windows or
+macOS. Linux, WSL and containers do not know it, so tools fail with <code>certificate verify failed</code> or
+<code>self-signed certificate in certificate chain</code>.</p>
+<p>The fix always has two parts: tell each tool <strong>where the proxy is</strong>, and make it <strong>trust the
+company CA</strong>. Never switch verification off (<code>--insecure</code>, <code>verify=False</code>,
+<code>NODE_TLS_REJECT_UNAUTHORIZED=0</code>): that also lets anyone in the middle read your traffic and your keys.</p>
+<h3 id="1-get-the-proxy-address-and-the-root-ca">1. Get the proxy address and the root CA</h3>
+<p>Ask IT for both: the proxy URL (for example <code>http://proxy.example.com:8080</code>) and the root CA as a
+PEM file, a text file that starts with <code>-----BEGIN CERTIFICATE-----</code>. On Windows you can export it
+yourself: run <code>certmgr.msc</code> → <em>Trusted Root Certification Authorities</em> → <em>Certificates</em> → right-click
+the company's root → <em>All Tasks</em> → <em>Export</em> → <em>Base-64 encoded X.509 (.CER)</em>. Copy the file into
+Linux as <code>company-root-ca.crt</code> (from WSL, your Windows disk is under <code>/mnt/c</code>).</p>
+<h3 id="2-linux-and-wsl">2. Linux and WSL</h3>
+<p>Add the CA to the system's list, which <code>git</code>, <code>curl</code> and <code>apt</code> use:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>cp<span class="w"> </span>company-root-ca.crt<span class="w"> </span>/usr/local/share/ca-certificates/
+sudo<span class="w"> </span>update-ca-certificates<span class="w">        </span><span class="c1"># prints "1 added"</span>
+</code></pre></div>
+
+<p>Then add these lines to <code>~/.bashrc</code> and open a new terminal:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">HTTP_PROXY</span><span class="o">=</span>http://proxy.example.com:8080
+<span class="nb">export</span><span class="w"> </span><span class="nv">HTTPS_PROXY</span><span class="o">=</span><span class="nv">$HTTP_PROXY</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NO_PROXY</span><span class="o">=</span>localhost,127.0.0.1,::1,.localhost<span class="w">   </span><span class="c1"># later modules use *.localhost addresses</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">http_proxy</span><span class="o">=</span><span class="nv">$HTTP_PROXY</span><span class="w"> </span><span class="nv">https_proxy</span><span class="o">=</span><span class="nv">$HTTPS_PROXY</span><span class="w"> </span><span class="nv">no_proxy</span><span class="o">=</span><span class="nv">$NO_PROXY</span><span class="w">   </span><span class="c1"># some tools read only lower case</span>
+<span class="c1"># Tools that carry their own certificate list instead of the system's:</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">SSL_CERT_FILE</span><span class="o">=</span>/etc/ssl/certs/ca-certificates.crt<span class="w">   </span><span class="c1"># Python and uv</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">REQUESTS_CA_BUNDLE</span><span class="o">=</span><span class="nv">$SSL_CERT_FILE</span><span class="w">                   </span><span class="c1"># the requests library</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">NODE_EXTRA_CA_CERTS</span><span class="o">=</span>/usr/local/share/ca-certificates/company-root-ca.crt<span class="w">   </span><span class="c1"># Node.js and Claude Code</span>
+</code></pre></div>
+
+<p><code>apt</code> (used by <code>setup_sudo.sh</code>) runs as root and reads its own setting:</p>
+<div class="highlight"><pre><span></span><code><span class="nb">echo</span><span class="w"> </span><span class="s1">'Acquire::http::Proxy "http://proxy.example.com:8080"; Acquire::https::Proxy "http://proxy.example.com:8080";'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/apt/apt.conf.d/95proxy
+</code></pre></div>
+
+<p><strong>On WSL:</strong> with Windows 11's mirrored networking (the course's
+<a href="https://github.com/angelmtenor/ai-open-training/blob/main/modules/00-environment/windows/wslconfig.example">wslconfig.example</a> turns it on), WSL can copy the proxy from Windows'
+settings (<code>autoProxy</code>, on by default). Run <code>env | grep -i proxy</code> before setting it by hand. WSL
+never copies certificates: step 2's <code>update-ca-certificates</code> is always needed.</p>
+<h3 id="3-docker-the-engine-and-your-containers">3. Docker: the engine and your containers</h3>
+<p>The Docker engine downloads images itself, so it needs the proxy too:</p>
+<div class="highlight"><pre><span></span><code>sudo<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/etc/systemd/system/docker.service.d
+<span class="nb">printf</span><span class="w"> </span><span class="s1">'[Service]\nEnvironment="HTTPS_PROXY=http://proxy.example.com:8080" "NO_PROXY=localhost,127.0.0.1"\n'</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="p">|</span><span class="w"> </span>sudo<span class="w"> </span>tee<span class="w"> </span>/etc/systemd/system/docker.service.d/http-proxy.conf
+sudo<span class="w"> </span>systemctl<span class="w"> </span>daemon-reload<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>sudo<span class="w"> </span>systemctl<span class="w"> </span>restart<span class="w"> </span>docker
+</code></pre></div>
+
+<p>After the restart it also trusts the CA you added in step 2.</p>
+<p>Containers are separate machines: they get neither your proxy nor your CA. For the proxy, put it
+in <code>~/.docker/config.json</code>, and Docker passes it to every build and every container:</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"proxies"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"default"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"httpProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.example.com:8080"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"httpsProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"http://proxy.example.com:8080"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"noProxy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost,127.0.0.1,.localhost"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+
+<p>For the CA, never copy it into an image you share: the image would only work inside your company.
+Give it to the container from outside instead.</p>
+<ul>
+<li><strong>When it runs</strong>, mount your system's list over the image's and point the tools at it. From
+  module 12 on, put this in a <code>compose.override.yaml</code> next to the lab's compose file (Compose reads
+  it automatically; keep it out of git):</li>
+</ul>
+<p><code>yaml
+  services:
+    crm-api:   # repeat for each service that calls out to the internet
+      volumes:
+        - /etc/ssl/certs/ca-certificates.crt:/etc/ssl/certs/ca-certificates.crt:ro
+      environment:
+        SSL_CERT_FILE: /etc/ssl/certs/ca-certificates.crt</code></p>
+<ul>
+<li><strong>When it builds</strong> (<code>uv sync</code> downloads packages inside the Dockerfile), pass the list as a
+  build secret: it is available to that one step and never stored in a layer:</li>
+</ul>
+<p><code>dockerfile
+  RUN --mount=type=secret,id=company_ca,target=/run/secrets/company_ca \
+      SSL_CERT_FILE=/run/secrets/company_ca uv sync --frozen --no-dev</code></p>
+<p><code>bash
+  docker build --secret id=company_ca,src=/etc/ssl/certs/ca-certificates.crt -t my-image .</code></p>
+<h3 id="4-check">4. Check</h3>
+<div class="highlight"><pre><span></span><code>curl<span class="w"> </span>-sSI<span class="w"> </span>https://pypi.org<span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w"> </span>-1<span class="w">                                    </span><span class="c1"># HTTP/2 200</span>
+uv<span class="w"> </span>run<span class="w"> </span>--no-project<span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import urllib.request as u; print(u.urlopen('https://pypi.org').status)"</span><span class="w">   </span><span class="c1"># 200</span>
+docker<span class="w"> </span>run<span class="w"> </span>--rm<span class="w"> </span>hello-world<span class="w">                                             </span><span class="c1"># "Hello from Docker!"</span>
+</code></pre></div>
+
+<p>If one of them still fails, the error names the tool: find its line in step 2 or 3.</p>
+<hr />
 <h2 id="claude-code-sign-in">Claude Code: sign in</h2>
 <p>Start it once in any folder and follow the login prompt:</p>
 <div class="highlight"><pre><span></span><code>claude
@@ -325,8 +421,8 @@ All required tools are ready. On to module 01!
 <td>Your files are under <code>/mnt/c</code>. Move them to <code>~/</code></td>
 </tr>
 <tr>
-<td>Corporate network: SSL or certificate errors</td>
-<td>Your proxy inspects TLS. Ask IT for the root CA, install it (<code>sudo cp ca.crt /usr/local/share/ca-certificates/ &amp;&amp; sudo update-ca-certificates</code>) and set <code>SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt</code></td>
+<td>Corporate network: SSL or certificate errors, or no connection at all</td>
+<td>Your network uses a proxy that may inspect TLS: follow <a href="#behind-a-corporate-proxy">Behind a corporate proxy</a>. Never turn verification off</td>
 </tr>
 <tr>
 <td>WSL uses too much memory</td>

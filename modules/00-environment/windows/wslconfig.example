@@ -6,6 +6,9 @@ processors=6
 swap=4GB
 # Mirrored networking: localhost works both ways between Windows and WSL.
 networkingMode=mirrored
+# On a company network, WSL copies the proxy from Windows' settings (on by default; see
+# module 00, "Behind a corporate proxy"). Certificates are never copied.
+# autoProxy=true
 
 [experimental]
 # Give unused memory back to Windows.
