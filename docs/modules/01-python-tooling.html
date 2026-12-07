@@ -241,8 +241,34 @@ git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </s
 git<span class="w"> </span>switch<span class="w"> </span>main<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>git<span class="w"> </span>merge<span class="w"> </span>feat/risk-column
 </code></pre></div>
 
-<p>Larger teams add a <code>develop</code> branch and pull requests. You will automate the gate in CI in
-module 15.</p>
+<p><strong>Commit messages.</strong> The <code>feat:</code> prefix above is a <a href="https://www.conventionalcommits.org/">Conventional Commit</a>:
+a type (<code>feat</code>, <code>fix</code>, <code>docs</code>, <code>test</code>, <code>refactor</code>…), a colon, then what the change does. The history
+then reads like a list of features and fixes, and writing release notes from it is easy.</p>
+<p><strong>Versions and releases.</strong> When the project is ready to share, give it a version and a tag. Use
+<a href="https://semver.org/">Semantic Versioning</a>: <code>MAJOR.MINOR.PATCH</code>. A fix bumps PATCH, a new feature
+bumps MINOR, and a change that breaks the people who use your project bumps MAJOR. Before 1.0.0,
+anything may still change. Write what changed for people, not for git, in a <code>CHANGELOG.md</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="gh"># Changelog</span>
+
+<span class="gu">## v0.1.0 — 2026-12-07</span>
+
+<span class="gu">### Added</span>
+<span class="k">-</span><span class="w"> </span><span class="sb">`health`</span> command with a risk band per customer.
+</code></pre></div>
+
+<p>Then set <code>version = "0.1.0"</code> in <code>pyproject.toml</code>, commit, and tag that commit:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>commit<span class="w"> </span>-am<span class="w"> </span><span class="s2">"release: v0.1.0"</span>
+git<span class="w"> </span>tag<span class="w"> </span>-a<span class="w"> </span>v0.1.0<span class="w"> </span>-m<span class="w"> </span><span class="s2">"v0.1.0"</span>
+git<span class="w"> </span>tag<span class="w">              </span><span class="c1"># v0.1.0</span>
+</code></pre></div>
+
+<p><strong>git-flow, for teams.</strong> Larger teams keep two long-lived branches. <code>main</code> only ever holds
+released versions, each one tagged. <code>develop</code> is where finished features meet. Work happens on
+short branches: <code>feature/*</code> off <code>develop</code>, <code>release/*</code> to prepare a version (bump it, write the
+changelog), and <code>hotfix/*</code> off <code>main</code> for an urgent fix. Every branch lands through a pull
+request whose checks are green. The open-source repositories this course links to work this way;
+the <a href="https://nvie.com/posts/a-successful-git-branching-model/">git-flow model</a> explains why. You
+will automate the gate in CI in module 15.</p>
 <h3 id="step-8--scaffolds-never-start-from-an-empty-folder-again">Step 8 — Scaffolds: never start from an empty folder again</h3>
 <p>Everything in this lab, including the layout, Makefile, hooks, lint rules, config and logging, is
 the same in every project. A <strong>scaffold</strong> (project template) generates it in seconds, so each new
@@ -278,15 +304,17 @@ Module 02 builds on this.</p>
 <li class="task"><label><input type="checkbox" data-key="01-python-tooling:1"> The <code>health</code> command shows a <code>Risk</code> column, covered by a test</label></li>
 <li class="task"><label><input type="checkbox" data-key="01-python-tooling:2"> You can explain why the package lives under <code>src/</code> and why <code>cli.py</code> contains no business logic</label></li>
 <li class="task"><label><input type="checkbox" data-key="01-python-tooling:3"> <code>~/acme-crm</code> is a git repository whose pre-commit hooks run on every commit</label></li>
-<li class="task"><label><input type="checkbox" data-key="01-python-tooling:4"> You generated a project from a cookiecutter template and ran its <code>make check</code></label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:4"> <code>~/acme-crm</code> has a <code>CHANGELOG.md</code> and a <code>v0.1.0</code> tag</label></li>
+<li class="task"><label><input type="checkbox" data-key="01-python-tooling:5"> You generated a project from a cookiecutter template and ran its <code>make check</code></label></li>
 </ul>
 <h2 id="going-further">Going further</h2>
 <ul>
 <li><a href="https://docs.astral.sh/uv/">uv docs</a> · <a href="https://docs.astral.sh/ruff/rules/">Ruff rules</a> · <a href="https://docs.pytest.org/">pytest</a> · <a href="https://docs.pydantic.dev/latest/concepts/pydantic_settings/">pydantic-settings</a></li>
 <li><a href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/">Python Packaging User Guide: src layout vs flat layout</a></li>
 <li><a href="https://12factor.net/">The Twelve-Factor App</a>, especially config, logs and dev/prod parity</li>
-<li><a href="https://github.com/angelmtenor/ai-circus">ai-circus</a>: reference notes on fundamentals and
-  software engineering practices</li>
+<li><a href="https://www.conventionalcommits.org/">Conventional Commits</a> · <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://keepachangelog.com/">Keep a Changelog</a></li>
+<li><a href="https://github.com/angelmtenor/ai-circus">ai-circus</a>: a small reference backend that applies these conventions to
+  GenAI code, and a <a href="https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure">landscape of tools beyond this course</a></li>
 </ul>
 <nav class="pager"><a class="prev" href="00-environment.html">← 00 Your development environment</a><a class="next" href="02-coding-agents.html">02 Working with a coding agent →</a></nav>
 </main>

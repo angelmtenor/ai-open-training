@@ -37,6 +37,7 @@ Notes:
 - [ ] The `health` command shows a `Risk` column, covered by a test
 - [ ] You can explain why the package lives under `src/` and why `cli.py` contains no business logic
 - [ ] `~/acme-crm` is a git repository whose pre-commit hooks run on every commit
+- [ ] `~/acme-crm` has a `CHANGELOG.md` and a `v0.1.0` tag
 - [ ] You generated a project from a cookiecutter template and ran its `make check`
 
 Notes:

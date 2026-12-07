@@ -193,8 +193,39 @@ git commit -am "feat: show risk band in health command"
 git switch main && git merge feat/risk-column
 ```
 
-Larger teams add a `develop` branch and pull requests. You will automate the gate in CI in
-module 15.
+**Commit messages.** The `feat:` prefix above is a [Conventional Commit](https://www.conventionalcommits.org/):
+a type (`feat`, `fix`, `docs`, `test`, `refactor`…), a colon, then what the change does. The history
+then reads like a list of features and fixes, and writing release notes from it is easy.
+
+**Versions and releases.** When the project is ready to share, give it a version and a tag. Use
+[Semantic Versioning](https://semver.org/): `MAJOR.MINOR.PATCH`. A fix bumps PATCH, a new feature
+bumps MINOR, and a change that breaks the people who use your project bumps MAJOR. Before 1.0.0,
+anything may still change. Write what changed for people, not for git, in a `CHANGELOG.md`:
+
+```markdown
+# Changelog
+
+## v0.1.0 — 2026-12-07
+
+### Added
+- `health` command with a risk band per customer.
+```
+
+Then set `version = "0.1.0"` in `pyproject.toml`, commit, and tag that commit:
+
+```bash
+git commit -am "release: v0.1.0"
+git tag -a v0.1.0 -m "v0.1.0"
+git tag              # v0.1.0
+```
+
+**git-flow, for teams.** Larger teams keep two long-lived branches. `main` only ever holds
+released versions, each one tagged. `develop` is where finished features meet. Work happens on
+short branches: `feature/*` off `develop`, `release/*` to prepare a version (bump it, write the
+changelog), and `hotfix/*` off `main` for an urgent fix. Every branch lands through a pull
+request whose checks are green. The open-source repositories this course links to work this way;
+the [git-flow model](https://nvie.com/posts/a-successful-git-branching-model/) explains why. You
+will automate the gate in CI in module 15.
 
 ### Step 8 — Scaffolds: never start from an empty folder again
 
@@ -235,6 +266,7 @@ want in every project?
 - [ ] The `health` command shows a `Risk` column, covered by a test
 - [ ] You can explain why the package lives under `src/` and why `cli.py` contains no business logic
 - [ ] `~/acme-crm` is a git repository whose pre-commit hooks run on every commit
+- [ ] `~/acme-crm` has a `CHANGELOG.md` and a `v0.1.0` tag
 - [ ] You generated a project from a cookiecutter template and ran its `make check`
 
 ## Going further
@@ -242,5 +274,6 @@ want in every project?
 - [uv docs](https://docs.astral.sh/uv/) · [Ruff rules](https://docs.astral.sh/ruff/rules/) · [pytest](https://docs.pytest.org/) · [pydantic-settings](https://docs.pydantic.dev/latest/concepts/pydantic_settings/)
 - [Python Packaging User Guide: src layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
 - [The Twelve-Factor App](https://12factor.net/), especially config, logs and dev/prod parity
-- [ai-circus](https://github.com/angelmtenor/ai-circus): reference notes on fundamentals and
-  software engineering practices
+- [Conventional Commits](https://www.conventionalcommits.org/) · [Semantic Versioning](https://semver.org/) · [Keep a Changelog](https://keepachangelog.com/)
+- [ai-circus](https://github.com/angelmtenor/ai-circus): a small reference backend that applies these conventions to
+  GenAI code, and a [landscape of tools beyond this course](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure)
