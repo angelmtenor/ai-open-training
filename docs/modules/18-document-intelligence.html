@@ -271,6 +271,17 @@ useful confidence looks like.</p>
 make<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="nv">EXTRACTOR</span><span class="o">=</span>llm
 </code></pre></div>
 
+<p>With Ollama on a CPU, pick a model that does not think out loud. <code>qwen3:4b</code> reasons before every
+answer: about 10 minutes per page. <code>qwen3:4b-instruct</code> answers directly, in about a minute and a
+half per page, so the whole eval takes some 15 minutes:</p>
+<div class="highlight"><pre><span></span><code>ollama<span class="w"> </span>pull<span class="w"> </span>qwen3:4b-instruct
+<span class="nv">LLM_MODEL</span><span class="o">=</span>qwen3:4b-instruct<span class="w"> </span>make<span class="w"> </span><span class="nb">eval</span><span class="w"> </span><span class="nv">EXTRACTOR</span><span class="o">=</span>llm
+</code></pre></div>
+
+<p>On a test run it passed the gate with the same straight-through accuracy as the rules (1.00). It
+also made a classic mistake: on D11 it put the Subtotal, VAT and Total rows inside the invoice's
+table lines. The line check caught it ("a line is missing its quantity, unit price or amount"), so
+the field went to a person instead of the CRM.</p>
 <p>Compare with the rules. Where is the LLM better (names with their spaces back, a split table row)?
 Where is it worse, or more expensive? The checks and the confidence do not change: a value the model
 reformatted or invented is "not on the page as written", and a total that does not add up fails its

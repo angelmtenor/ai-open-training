@@ -64,10 +64,11 @@ def _order_total(record: BaseModel) -> list[Issue]:
     discount, total = getattr(record, "discount_pct", None), getattr(record, "monthly_total", None)
     if plan is None or seats is None or discount is None or total is None:
         return []
-    if plan not in PRICES:
+    price = PRICES.get(squash(plan))  # 'Business', 'business' and 'BUSINESS' are the same plan
+    if price is None:
         return [Issue("plan", f"unknown plan {plan!r}")]
-    expected = (seats * PRICES[plan] * (100 - discount) / 100).quantize(CENT)
-    return [] if total == expected else [Issue("monthly_total", f"{seats} × {PRICES[plan]} - {discount}% = {expected}")]
+    expected = (seats * price * (100 - discount) / 100).quantize(CENT)
+    return [] if total == expected else [Issue("monthly_total", f"{seats} × {price} - {discount}% = {expected}")]
 
 
 def _invoice_totals(record: BaseModel) -> list[Issue]:

@@ -46,6 +46,11 @@ def test_clean_documents_pass(settings):
     assert validate(invoice(), settings.crm_dir, AS_OF) == []
 
 
+def test_plan_names_are_compared_without_case(settings):
+    """An LLM copies 'Business' as printed; the rules lowercase it. Both are the business plan."""
+    assert validate(order(plan="Business"), settings.crm_dir, AS_OF) == []
+
+
 def test_order_checks(settings):
     assert {f for f, _ in messages(order(monthly_total=Decimal(1054)), settings)} == {"monthly_total"}
     assert {f for f, _ in messages(order(customer_id="C9754"), settings)} == {"customer_id"}

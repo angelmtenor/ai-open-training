@@ -269,6 +269,20 @@ make extract DOC=D12 EXTRACTOR=llm
 make eval EXTRACTOR=llm
 ```
 
+With Ollama on a CPU, pick a model that does not think out loud. `qwen3:4b` reasons before every
+answer: about 10 minutes per page. `qwen3:4b-instruct` answers directly, in about a minute and a
+half per page, so the whole eval takes some 15 minutes:
+
+```bash
+ollama pull qwen3:4b-instruct
+LLM_MODEL=qwen3:4b-instruct make eval EXTRACTOR=llm
+```
+
+On a test run it passed the gate with the same straight-through accuracy as the rules (1.00). It
+also made a classic mistake: on D11 it put the Subtotal, VAT and Total rows inside the invoice's
+table lines. The line check caught it ("a line is missing its quantity, unit price or amount"), so
+the field went to a person instead of the CRM.
+
 Compare with the rules. Where is the LLM better (names with their spaces back, a split table row)?
 Where is it worse, or more expensive? The checks and the confidence do not change: a value the model
 reformatted or invented is "not on the page as written", and a total that does not add up fails its
