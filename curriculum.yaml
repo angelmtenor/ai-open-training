@@ -6,6 +6,18 @@ title: AI Open Training
 tagline: A hands-on path from an empty laptop to production AI systems.
 repo_url: https://github.com/angelmtenor/ai-open-training
 
+# The AI Open family this course belongs to: shown on the site's home page and in every footer.
+family:
+  tagline: "Part of AI Open: open, governed AI, written for humans and agents."
+  note: >-
+    Part of the AI Open family: Platform, Training, Toolkit and Starter. The family was first called AI Circus, a nod
+    to Monty Python's Flying Circus, so the repository paths and the ai-circus package keep that name.
+  members:
+    - {name: AI Open Platform, url: "https://github.com/angelmtenor/ai-circus-framework", role: the running platform}
+    - {name: AI Open Training, url: "https://github.com/angelmtenor/ai-open-training", role: this course}
+    - {name: AI Open Toolkit, url: "https://github.com/angelmtenor/ai-circus", role: a compact reference backend and the tool landscape}
+    - {name: AI Open Starter, url: "https://github.com/angelmtenor/ai-circus-template", role: the project template}
+
 # The running example every lab builds on: one small, realistic AI product.
 case_study:
   name: CRM Copilot

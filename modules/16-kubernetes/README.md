@@ -457,4 +457,4 @@ To pause it instead: `k3d cluster stop crm-copilot`, and later `k3d cluster star
 - [Configure liveness, readiness and startup probes](https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/)
 - [Kubernetes failure stories](https://k8s.af/): how real clusters break, and what people learned
 - Infrastructure as code, to create the VM or the cloud cluster itself: [OpenTofu](https://opentofu.org/) or [Terraform](https://developer.hashicorp.com/terraform);
-  more tools in the [ai-circus landscape](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure)
+  more tools in the [AI Open Toolkit landscape](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure)

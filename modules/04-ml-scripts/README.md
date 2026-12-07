@@ -253,6 +253,6 @@ limits. Every model that leaves your laptop needs one.
 - [Optuna tutorial](https://optuna.readthedocs.io/en/stable/tutorial/index.html)
 - [SHAP documentation](https://shap.readthedocs.io/) · [scikit-learn: permutation importance](https://scikit-learn.org/stable/modules/permutation_importance.html)
 - [scikit-learn: learning curves](https://scikit-learn.org/stable/modules/learning_curve.html): would more data help, or a better model?
-- [Interpretable Machine Learning (Molnar)](https://christophm.github.io/interpretable-ml-book/), and more explainability tools in the [ai-circus landscape](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#explainability-in-depth)
+- [Interpretable Machine Learning (Molnar)](https://christophm.github.io/interpretable-ml-book/), and more explainability tools in the [AI Open Toolkit landscape](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#explainability-in-depth)
 - [Google's Rules of ML](https://developers.google.com/machine-learning/guides/rules-of-ml)
 - [Model cards (Mitchell et al.)](https://arxiv.org/abs/1810.03993)

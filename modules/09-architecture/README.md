@@ -340,4 +340,4 @@ it. One test fails if `docs/architecture.md` or the diagram in this README is ou
 - [Architecture Decision Records](https://adr.github.io/)
 - [The Twelve-Factor App](https://12factor.net/)
 - [Mermaid](https://mermaid.js.org/) · [Building Evolutionary Architectures (fitness functions)](https://www.thoughtworks.com/insights/books/building-evolutionary-architectures-second-edition)
-- [AI Open Framework](https://github.com/angelmtenor/ai-circus-framework): a larger reference architecture with ADRs
+- [AI Open Platform](https://github.com/angelmtenor/ai-circus-framework): a larger reference architecture with ADRs

@@ -201,7 +201,7 @@ def page(cur: dict, title: str, body: str, depth: int, active: str = "", extra_j
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} · {esc(cur["title"])}</title>
-<meta name="description" content="{esc(cur["tagline"])}">
+<meta name="description" content="{esc(cur["tagline"])} {esc(cur["family"]["tagline"])}">
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>
 <body>
@@ -214,11 +214,20 @@ def page(cur: dict, title: str, body: str, depth: int, active: str = "", extra_j
   <p>{esc(cur["title"])} · MIT licence · Mapped to DeepLearning.AI's
   <a href="{esc(cur["skills_map"]["source"])}">AI Engineering Skills Map</a> ·
   <a href="{esc(cur["repo_url"])}">Source on GitHub</a></p>
+  <p>The AI Open family: {family_links(cur)}</p>
+  <p>{esc(cur["family"]["note"])}</p>
 </footer>
 {scripts}
 </body>
 </html>
 """
+
+
+def family_links(cur: dict) -> str:
+    """The four AI Open repositories, each linked with its role, for the footer."""
+    return " · ".join(
+        f'<a href="{esc(m["url"])}">{esc(m["name"])}</a> ({esc(m["role"])})' for m in cur["family"]["members"]
+    )
 
 
 def status_badge(status: str) -> str:
@@ -340,6 +349,7 @@ def build_index(cur: dict) -> str:
 <section class="hero">
   <p class="eyebrow">Open course · {len(mods)} modules · ~{total} hours · {progress}</p>
   <h1>{esc(cur["title"])}</h1>
+  <p class="eyebrow">{esc(cur["family"]["tagline"])}</p>
   <p class="lead">{esc(cur["tagline"])} From plain Python scripts to microservices, Docker Compose and Kubernetes,
   with data, ML, LLMs, RAG, agents, evals, observability and security, built on one realistic case study.</p>
   <p class="cta"><a class="btn primary" href="modules/00-environment.html">Start with module 00</a>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>01 Python projects done right · AI Open Training</title>
-<meta name="description" content="A hands-on path from an empty laptop to production AI systems.">
+<meta name="description" content="A hands-on path from an empty laptop to production AI systems. Part of AI Open: open, governed AI, written for humans and agents.">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -273,8 +273,9 @@ will automate the gate in CI in module 15.</p>
 <p>Everything in this lab, including the layout, Makefile, hooks, lint rules, config and logging, is
 the same in every project. A <strong>scaffold</strong> (project template) generates it in seconds, so each new
 project starts at the quality bar instead of working towards it.</p>
-<p>Generate a project from an open-source template that follows these conventions and adds more
-(Dockerfile, CI, security scanning, <code>AGENTS.md</code> for coding agents):</p>
+<p>Generate a project from <a href="https://github.com/angelmtenor/ai-circus-template">AI Open Starter</a>, an
+open-source template that follows these conventions and adds more (Dockerfile, CI, security
+scanning, <code>AGENTS.md</code> for coding agents):</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>/tmp
 uvx<span class="w"> </span>cookiecutter<span class="w"> </span>https://github.com/angelmtenor/ai-circus-template
 <span class="c1"># answer the prompts, then:</span>
@@ -313,7 +314,7 @@ Module 02 builds on this.</p>
 <li><a href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/">Python Packaging User Guide: src layout vs flat layout</a></li>
 <li><a href="https://12factor.net/">The Twelve-Factor App</a>, especially config, logs and dev/prod parity</li>
 <li><a href="https://www.conventionalcommits.org/">Conventional Commits</a> · <a href="https://semver.org/">Semantic Versioning</a> · <a href="https://keepachangelog.com/">Keep a Changelog</a></li>
-<li><a href="https://github.com/angelmtenor/ai-circus">ai-circus</a>: a small reference backend that applies these conventions to
+<li><a href="https://github.com/angelmtenor/ai-circus">AI Open Toolkit</a>: a small reference backend that applies these conventions to
   GenAI code, and a <a href="https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure">landscape of tools beyond this course</a></li>
 </ul>
 <nav class="pager"><a class="prev" href="00-environment.html">← 00 Your development environment</a><a class="next" href="02-coding-agents.html">02 Working with a coding agent →</a></nav>
@@ -323,6 +324,8 @@ Module 02 builds on this.</p>
   <p>AI Open Training · MIT licence · Mapped to DeepLearning.AI's
   <a href="https://www.deeplearning.ai/resources/ai-engineering-skills">AI Engineering Skills Map</a> ·
   <a href="https://github.com/angelmtenor/ai-open-training">Source on GitHub</a></p>
+  <p>The AI Open family: <a href="https://github.com/angelmtenor/ai-circus-framework">AI Open Platform</a> (the running platform) · <a href="https://github.com/angelmtenor/ai-open-training">AI Open Training</a> (this course) · <a href="https://github.com/angelmtenor/ai-circus">AI Open Toolkit</a> (a compact reference backend and the tool landscape) · <a href="https://github.com/angelmtenor/ai-circus-template">AI Open Starter</a> (the project template)</p>
+  <p>Part of the AI Open family: Platform, Training, Toolkit and Starter. The family was first called AI Circus, a nod to Monty Python&#x27;s Flying Circus, so the repository paths and the ai-circus package keep that name.</p>
 </footer>
 <script src="../assets/app.js"></script>
 </body>

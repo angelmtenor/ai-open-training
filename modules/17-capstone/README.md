@@ -279,7 +279,7 @@ uses only the past, and that the brief checker catches each gap.
 ## Going further
 
 - [AI Engineering Skills Map: Shaping the build](https://www.deeplearning.ai/resources/ai-engineering-skills)
-- [AI Open Framework](https://github.com/angelmtenor/ai-circus-framework): ideas for scenarios at full scale
+- [AI Open Platform](https://github.com/angelmtenor/ai-circus-framework): ideas for scenarios at full scale
 - [Shape Up](https://basecamp.com/shapeup): appetite, scope cuts and small batches
 - [SZZ, unleashed](https://arxiv.org/abs/1903.01742): how the "which commit caused the bug" label is built properly, and its limits
 - [Hidden technical debt in machine learning systems](https://papers.nips.cc/paper/5656-hidden-technical-debt-in-machine-learning-systems): why the model is the small box
