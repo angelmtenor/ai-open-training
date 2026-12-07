@@ -108,6 +108,15 @@ def test_pipeline_least_privilege_and_pinned_actions():
                 assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", step["uses"]), step["uses"]
 
 
+def test_every_workflow_pins_its_actions_by_commit():
+    """The rule holds for the repository's other workflows too, not just the pipeline."""
+    for path in sorted((REPO / ".github" / "workflows").glob("*.yml")):
+        for job in load(path)["jobs"].values():
+            for step in job["steps"]:
+                if "uses" in step:
+                    assert re.fullmatch(r"[\w./-]+@[0-9a-f]{40}", step["uses"]), f"{path.name}: {step['uses']}"
+
+
 def test_pipeline_scans_and_only_publishes_from_main():
     steps = {s.get("name", s.get("uses")): s for s in PIPELINE["jobs"]["images"]["steps"]}
     scan = steps["Scan (fail on a CRITICAL vulnerability that has a fix)"]["with"]
