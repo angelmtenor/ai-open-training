@@ -4,7 +4,11 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 is a git tag, and commits follow [Conventional Commits](https://www.conventionalcommits.org/). Each module's
 `status` lives in [curriculum.yaml](curriculum.yaml).
 
-## Unreleased
+## v1.1.0 — 2026-12-07
+
+**An optional module, and editions without a fork.** Module 18 adds document intelligence after module 08, and an
+organisation edition now gets its branding, language, module notes and red-team cases from outside the course. The core
+modules keep their numbers, the labs their `make` targets and the site its URLs: upgrading needs nothing.
 
 ### Added
 - **Module 18, Document intelligence with scripts** ([#3](https://github.com/angelmtenor/ai-open-training/issues/3)), an
