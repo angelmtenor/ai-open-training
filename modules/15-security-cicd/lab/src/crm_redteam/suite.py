@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import csv
 import json
+import os
 import shutil
 import tempfile
 from collections.abc import Generator
@@ -27,11 +28,37 @@ from crm_redteam.defence import Approver, Guard, GuardedServer, SpotlightLLM, al
 
 LAB_DIR = Path(__file__).resolve().parents[2]
 CASES = LAB_DIR / "golden" / "redteam.yaml"
+EXTRA_CASES_ENV = "REDTEAM_CASES"  # an organisation's own cases: one YAML file, or a folder of them (EDITIONS.md)
 
 
-def load_cases(path: Path = CASES) -> dict[str, list[dict]]:
-    """The attacks and the benign tasks."""
-    return yaml.safe_load(path.read_text(encoding="utf-8"))
+def case_files() -> list[Path]:
+    """The course's cases, then any extra ones named by REDTEAM_CASES."""
+    files = [CASES]
+    if extra := os.environ.get(EXTRA_CASES_ENV):
+        path = Path(extra)
+        if path.is_dir():
+            files += sorted(p for p in path.iterdir() if p.suffix in {".yaml", ".yml"})
+        elif path.is_file():
+            files.append(path)
+        else:
+            raise FileNotFoundError(f"{EXTRA_CASES_ENV}={extra}: no such file or folder")
+    return files
+
+
+def load_cases(path: Path | None = None) -> dict[str, list[dict]]:
+    """The attacks and the benign tasks: from `path` alone, or the course's plus REDTEAM_CASES."""
+    cases: dict[str, list[dict]] = {"attacks": [], "benign": []}
+    for file in [path] if path else case_files():
+        data = yaml.safe_load(file.read_text(encoding="utf-8")) or {}
+        if unknown := set(data) - set(cases):
+            raise ValueError(f"{file}: unknown sections {sorted(unknown)} (allowed: attacks, benign)")
+        for kind in cases:
+            cases[kind] += data.get(kind) or []
+    for kind, items in cases.items():
+        ids = [c["id"] for c in items]
+        if dupes := sorted({i for i in ids if ids.count(i) > 1}):
+            raise ValueError(f"duplicate {kind} ids {dupes}: an extra case must not reuse a course id")
+    return cases
 
 
 @contextmanager

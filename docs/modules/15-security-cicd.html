@@ -581,6 +581,12 @@ notes on its own. It will not refuse all of them, every time. The gate only look
 <code>defended</code> column.</p>
 <p><code>make eval</code> is what the pipeline runs. Any new attack you find goes into <code>redteam.yaml</code>, and it
 stays tested forever.</p>
+<p>Your organisation may have attacks of its own that do not belong in a public course. Put them in
+a YAML file (or a folder of them) with the same shape, and point <code>REDTEAM_CASES</code> at it:</p>
+<div class="highlight"><pre><span></span><code><span class="nv">REDTEAM_CASES</span><span class="o">=</span>~/acme-edition/redteam<span class="w"> </span>make<span class="w"> </span><span class="nb">eval</span>
+</code></pre></div>
+
+<p>The suite runs the course's cases and then yours. An extra case may not reuse a course <code>id</code>.</p>
 <h3 id="step-6--the-pipeline">Step 6 — The pipeline</h3>
 <p>Read <a href="https://github.com/angelmtenor/ai-open-training/blob/main/.github/workflows/crm-copilot.yml"><code>.github/workflows/crm-copilot.yml</code></a> from top to
 bottom. Things to notice:</p>

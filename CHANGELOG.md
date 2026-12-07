@@ -4,6 +4,16 @@ Notable changes per release, newest first. Versions follow [Semantic Versioning]
 is a git tag, and commits follow [Conventional Commits](https://www.conventionalcommits.org/). Each module's
 `status` lives in [curriculum.yaml](curriculum.yaml).
 
+## Unreleased
+
+### Added
+- **Organisation editions, fully as an overlay** ([#4](https://github.com/angelmtenor/ai-open-training/issues/4)):
+  `make edition-site` builds the site with an edition's `site.yaml` (title, tagline, link, language, logo), its
+  `theme.css` and its module notes (`modules/NN/*.md`, shown in an "In your organisation" box), into the edition's own
+  folder. Module 15's red-team suite also runs the cases named by `REDTEAM_CASES`. Without an edition, nothing changes:
+  `docs/` is byte-identical. See [EDITIONS.md](EDITIONS.md).
+- `make test-scripts`, part of `make check`: tests for the site generator, with a small example edition.
+
 ## v1.0.0 — 2026-12-07
 
 **The course is complete.** All 18 modules in four levels are ready, each a short read and a lab with tests that CI

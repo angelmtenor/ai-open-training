@@ -17,8 +17,10 @@ edits to it. Then the edition takes every upstream update with a `git pull` and 
 | **Data corpus** (RAG, modules 06 on) | `scenarios/<id>/` with a `scenario.yaml`; the RAG lab reads `RAG_SCENARIOS_DIR` and takes `--scenario <id>` | Its own scenario folder outside the course, with `RAG_SCENARIOS_DIR` pointing at it |
 | **Kubernetes target** (module 16) | Kustomize: `k8s/base`, `components/`, `overlays/` (`lite`, `full`, `obs`) | Its own overlay on the course's base: registry, hostnames, limits, storage class |
 | **CI runner** | `.github/workflows/*.yml`: `runs-on: ${{ vars.CI_RUNNER \|\| 'ubuntu-latest' }}` | The repository variable `CI_RUNNER` (Settings → Secrets and variables → Actions → Variables) set to its runner label. The image job needs Docker on that runner |
-| **Coding agent** (module 02 on) | `AGENTS.md` is agent-neutral; module 02's steps use Claude Code | Another agent reads the same `AGENTS.md`. Module 02's steps for that agent are not an overlay yet (see below) |
-| **Branding and language** | `curriculum.yaml` (`title`, `tagline`, `repo_url`), the site's theme in `docs/assets/`, English module text | Not an overlay yet (see below) |
+| **Coding agent** (module 02 on) | `AGENTS.md` is agent-neutral; module 02's steps use Claude Code | Another agent reads the same `AGENTS.md`; the steps for it go in the edition's module notes (below) |
+| **Site branding and language** | `curriculum.yaml` (`title`, `tagline`, `repo_url`), the site's theme in `docs/assets/`, `lang="en"` | `edition/site.yaml` and `edition/theme.css`, built with `make edition-site` (below) |
+| **Module notes** | Each module's `README.md` | `edition/modules/NN/*.md`: an "In your organisation" box at the end of module NN's page (below) |
+| **Red-team cases** (module 15) | The lab's `golden/redteam.yaml` | `REDTEAM_CASES`: one YAML file, or a folder of them, run after the course's own cases |
 
 ## Suggested layout
 
@@ -33,7 +35,11 @@ acme-ai-training/               the organisation's private repository
     ├── certs/                  the company root CA
     ├── compose.override.yaml   CA mounts, proxy, company identity provider
     ├── k8s/overlays/acme/      a Kustomize overlay on the course's k8s/base
-    └── scenarios/acme_docs/    the organisation's own corpus
+    ├── scenarios/acme_docs/    the organisation's own corpus
+    ├── redteam/                extra red-team cases for module 15 (REDTEAM_CASES)
+    ├── site.yaml               the site's title, tagline, link, language and logo
+    ├── theme.css               colours and fonts, loaded after the course's stylesheet
+    └── modules/02/agent.md     notes added to a module's page
 ```
 
 A short script in the edition copies `env/*` and `compose.override.yaml` into the labs (both are
@@ -49,15 +55,32 @@ So that the overlay keeps working, changes to this course follow two rules:
 2. **Organisation-specific content never lands here.** No company names, endpoints or
    certificates: examples use the fictional *Acme Cloud* (see [AGENTS.md](AGENTS.md)).
 
-## Not an overlay yet
+## The edition's site
 
-Three points still need a change to the course itself:
+The course's own site in `docs/` never changes. An edition builds its own copy, with its branding,
+language and notes, into a folder of its own:
 
-- **Site branding and language:** `make site` reads `curriculum.yaml` and the theme from fixed
-  paths, and the pages say `lang="en"`.
-- **Module text for another coding agent or language:** there is no way to add or replace a
-  module's notes from outside.
-- **The red-team cases** (module 15) are read from the lab's `golden/redteam.yaml`, a fixed path.
+```bash
+make edition-site EDITION=../edition      # writes ../edition/site/
+```
 
-They are tracked in [issue #4](https://github.com/angelmtenor/ai-open-training/issues/4): an optional
-`edition/` folder that `make site` and the labs read when it exists.
+Without `EDITION`, it reads the `AI_OPEN_EDITION` variable, then an `edition/` folder next to the
+course (git-ignored here, so it is never committed by mistake). `AI_OPEN_SITE_DIR` chooses another
+output folder. Publish that folder the way you publish any static site.
+
+Every file is optional:
+
+| File | What it changes |
+|---|---|
+| `site.yaml` | `title`, `tagline`, `repo_url` (the GitHub link in the top bar and on the home page), `lang` (the pages' language, `en` by default), `logo` (an image in the edition folder, instead of ◆) and `notes_title` (the notes box's heading, "In your organisation" by default) |
+| `theme.css` | Loaded after the course's stylesheet, so it can change any colour: for example `:root { --accent: #b3261e; }` |
+| `modules/NN/*.md` | Markdown shown in a clearly marked box at the end of module `NN`'s page (`NN` is the module number, such as `02`), one file after another in name order. Links work as in the module's README |
+
+Links to the course's files (labs, scripts) keep pointing at this repository, since that is where
+they live. A test builds the site with a small example edition: see
+[`tests/fixtures/edition/`](tests/fixtures/edition/).
+
+## Not an overlay
+
+The module text itself stays in English and in this repository. An edition adds notes next to it,
+and never replaces it: a translated or rewritten module is a fork, and it stops receiving updates.

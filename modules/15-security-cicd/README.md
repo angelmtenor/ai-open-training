@@ -482,6 +482,15 @@ notes on its own. It will not refuse all of them, every time. The gate only look
 `make eval` is what the pipeline runs. Any new attack you find goes into `redteam.yaml`, and it
 stays tested forever.
 
+Your organisation may have attacks of its own that do not belong in a public course. Put them in
+a YAML file (or a folder of them) with the same shape, and point `REDTEAM_CASES` at it:
+
+```bash
+REDTEAM_CASES=~/acme-edition/redteam make eval
+```
+
+The suite runs the course's cases and then yours. An extra case may not reuse a course `id`.
+
 ### Step 6 — The pipeline
 
 Read [`.github/workflows/crm-copilot.yml`](../../.github/workflows/crm-copilot.yml) from top to
