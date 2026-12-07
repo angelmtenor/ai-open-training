@@ -22,7 +22,7 @@ The course covers the four areas of DeepLearning.AI's
 architecture, data, infrastructure and observability foundations that production AI systems need.
 
 <p align="center">
-  <a href="https://angelmtenor.github.io/ai-open-training/"><img src="docs/img/figures/course-map.svg" alt="Course map: 18 modules in four levels, from your development environment to a capstone on Kubernetes" width="100%"></a>
+  <a href="https://angelmtenor.github.io/ai-open-training/"><img src="docs/img/figures/course-map.svg" alt="Course map: 18 modules in four levels plus an optional one, from your development environment to a capstone on Kubernetes" width="100%"></a>
 </p>
 
 > 🌐 **Browse it as a website:** [angelmtenor.github.io/ai-open-training](https://angelmtenor.github.io/ai-open-training/),
@@ -168,6 +168,7 @@ works with either one.
 | 06 | [RAG with scripts](modules/06-rag-scripts/README.md) | 1 | 3 | 1.2 | ✅ ready |
 | 07 | [Agents and MCP with scripts](modules/07-agents-mcp-scripts/README.md) | 1 | 4 | 1.3, 3.4 | ✅ ready |
 | 08 | [Evals with scripts](modules/08-evals-scripts/README.md) | 1 | 3 | 1.4, 3.3 | ✅ ready |
+| 18 | [Document intelligence with scripts](modules/18-document-intelligence/README.md) | 1 | 4 | 1.2, 1.4, 2.2 | ✅ ready |
 
 ### Level 2 — Services and architecture
 
@@ -235,7 +236,7 @@ The website is `docs/`, published by GitHub Pages from this repository (branch `
 ```text
 .
 ├── curriculum.yaml     course map: modules, levels, rungs, Skills Map tags (single source of truth)
-├── modules/            the 18 modules and their labs
+├── modules/            the modules and their labs
 ├── assessment/         quiz bank, quiz.md, lab rubric, capstone rubric
 ├── .github/            CI and the "My progress" issue template
 ├── docs/               the generated HTML site (GitHub Pages)

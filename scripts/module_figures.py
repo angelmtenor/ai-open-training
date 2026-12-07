@@ -880,6 +880,63 @@ def m17() -> str:
     return f.svg()
 
 
+def m18() -> str:
+    f = Fig(
+        1160,
+        540,
+        "Document intelligence with scripts",
+        "A page becomes a record. Checks and a confidence per field decide what a person must look at.",
+    )
+    typed = f.box(40, 130, 180, 70, "Typed PDF", ["has a text layer"], CYAN)
+    scan = f.box(40, 222, 180, 70, "Scanned PDF", ["a picture only"], ORANGE)
+    layer = f.box(270, 130, 190, 70, "Text layer", ["exact · confidence 1.0"], CYAN)
+    ocr = f.box(270, 222, 190, 70, "OCR", ["RapidOCR · a score per line"], ORANGE)
+    f.arrow(typed.right, layer.left, CYAN)
+    f.arrow(scan.right, ocr.left, ORANGE)
+    extract = f.box(
+        510,
+        160,
+        200,
+        100,
+        "Extract",
+        ["rules, or an LLM", "filling a Pydantic schema", "(module 05's ask_json)"],
+        VIOLET,
+    )
+    f.arrow(layer.right, extract.pt("left", 0.3), CYAN)
+    f.arrow(ocr.right, extract.pt("left", 0.7), ORANGE)
+    checks = f.box(760, 160, 170, 100, "Validate", ["totals add up", "dates make sense", "customer in the CRM"], GREEN)
+    f.arrow(extract.right, checks.left, VIOLET)
+    conf = f.box(980, 160, 140, 100, "Confidence", ["per field:", "where it was read,", "did it pass?"], GOLD)
+    f.arrow(checks.right, conf.left, GREEN)
+    crm = f.store(980, 330, 140, 70, "CRM", "straight through", GREEN)
+    f.arrow(conf.bottom, crm.top, GREEN, label="≥ 0.95", label_at=(1060, 304))
+    person = f.person(800, 330, "A person", GOLD)
+    f.arrow(
+        conf.pt("bottom", 0.15),
+        (person.cx + 24, person.y + 18),
+        GOLD,
+        via=[(1001, 300), (850, 300)],
+        label="< 0.95",
+        label_at=(925, 292),
+    )
+    f.arrow((person.cx + 26, person.y + 34), crm.left, GOLD, label="confirms or fixes")
+    golden = f.box(510, 330, 200, 70, "documents.yaml", ["labelled: what is printed"], GOLD, mono=True)
+    f.arrow((person.cx - 26, person.y + 30), golden.right, GOLD, dashed=True, label="corrections")
+    f.band(40, 430, 1080, 84, "Eval", PINK, "make eval")
+    f.lines(
+        60,
+        482,
+        [
+            "Per-field accuracy, exact after normalising  ·  calibration: are the trusted fields right, "
+            "and do the wrong ones reach a person?  ·  a gate in thresholds.yaml"
+        ],
+        13,
+        MUTED,
+    )
+    f.arrow(golden.bottom, (golden.cx, 430), PINK)
+    return f.svg()
+
+
 MODULE_FIGURES = {
     "00-environment": m00,
     "01-python-tooling": m01,
@@ -898,4 +955,5 @@ MODULE_FIGURES = {
     "15-security-cicd": m15,
     "16-kubernetes": m16,
     "17-capstone": m17,
+    "18-document-intelligence": m18,
 }

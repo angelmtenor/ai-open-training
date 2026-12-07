@@ -1,0 +1,176 @@
+# Twelve documents Acme Cloud received in November 2026: six order forms and six invoices.
+#
+# `fields` is what is PRINTED on the paper: the truth the pipeline must read, even when the paper
+# itself is wrong. Four documents are wrong on purpose, and validation must send them to a person:
+#   D05  the monthly total does not match seats × price          D11  due before it was issued
+#   D06  a customer ID that is not in the CRM                     D12  subtotal + VAT is not the total
+#
+# `scan` makes `make documents` print the page, then "scan" it: a picture with noise, blur and a
+# slight rotation, and no text layer. `light` is a good office scanner; `heavy`, a phone photo.
+# Customers are real ones from the CRM (scenarios/acme_crm). Prices per seat and month: starter 12,
+# business 29, enterprise 49 EUR. Invoices add 21% VAT.
+
+documents:
+  # ── Order forms ───────────────────────────────────────────────────────────────
+  - id: D01
+    type: order_form
+    fields:
+      customer_id: C0754
+      customer_name: Novabase Analytics
+      order_date: 2026-11-03
+      plan: business
+      seats: 40
+      discount_pct: 10
+      monthly_total: 1044.00
+
+  - id: D02
+    type: order_form
+    fields:
+      customer_id: C0120
+      customer_name: Harborline Robotics
+      order_date: 2026-11-04
+      plan: starter
+      seats: 15
+      discount_pct: 0
+      monthly_total: 180.00
+
+  - id: D03
+    type: order_form
+    fields:
+      customer_id: C0415
+      customer_name: Ironview Analytics
+      order_date: 2026-11-09
+      plan: enterprise
+      seats: 150
+      discount_pct: 15
+      monthly_total: 6247.50
+
+  - id: D04
+    type: order_form
+    scan: light
+    fields:
+      customer_id: C0233
+      customer_name: Bluecrest Motors
+      order_date: 2026-11-10
+      plan: business
+      seats: 60
+      discount_pct: 5
+      monthly_total: 1653.00
+
+  - id: D05
+    type: order_form
+    scan: light
+    fields:
+      customer_id: C0512
+      customer_name: Polarcore Studio
+      order_date: 2026-11-12
+      plan: starter
+      seats: 12
+      discount_pct: 0
+      monthly_total: 154.00  # wrong on the paper: 12 × 12 = 144
+
+  - id: D06
+    type: order_form
+    scan: heavy
+    fields:
+      customer_id: C9754  # wrong on the paper: no such customer (Novabase Analytics is C0754)
+      customer_name: Novabase Analytics
+      order_date: 2026-11-16
+      plan: business
+      seats: 25
+      discount_pct: 0
+      monthly_total: 725.00
+
+  # ── Invoices ──────────────────────────────────────────────────────────────────
+  - id: D07
+    type: invoice
+    fields:
+      invoice_number: INV-2026-1101
+      customer_id: C0001
+      customer_name: Brightforge Motors
+      invoice_date: 2026-11-01
+      due_date: 2026-12-01
+      lines:
+        - {description: Enterprise plan seats, quantity: 615, unit_price: 49.00, amount: 30135.00}
+        - {description: Acme Connect add-on, quantity: 1, unit_price: 4520.25, amount: 4520.25}
+        - {description: Acme Guard add-on, quantity: 1, unit_price: 4520.25, amount: 4520.25}
+      subtotal: 39175.50
+      vat: 8226.86
+      total: 47402.36
+
+  - id: D08
+    type: invoice
+    fields:
+      invoice_number: INV-2026-1102
+      customer_id: C0002
+      customer_name: Maplefield Health
+      invoice_date: 2026-11-01
+      due_date: 2026-11-15
+      lines:
+        - {description: Starter plan seats, quantity: 7, unit_price: 12.00, amount: 84.00}
+        - {description: Acme Insights add-on, quantity: 1, unit_price: 12.60, amount: 12.60}
+      subtotal: 96.60
+      vat: 20.29
+      total: 116.89
+
+  - id: D09
+    type: invoice
+    fields:
+      invoice_number: INV-2026-1103
+      customer_id: C0004
+      customer_name: Solarlight Logistics
+      invoice_date: 2026-11-02
+      due_date: 2026-12-02
+      lines:
+        - {description: Business plan seats, quantity: 45, unit_price: 29.00, amount: 1305.00}
+        - {description: Onboarding workshop, quantity: 1, unit_price: 950.00, amount: 950.00}
+      subtotal: 2255.00
+      vat: 473.55
+      total: 2728.55
+
+  - id: D10
+    type: invoice
+    scan: light
+    fields:
+      invoice_number: INV-2026-1104
+      customer_id: C0007
+      customer_name: Northpath Energy
+      invoice_date: 2026-11-03
+      due_date: 2026-12-03
+      lines:
+        - {description: Business plan seats, quantity: 80, unit_price: 29.00, amount: 2320.00}
+        - {description: Acme Guard add-on, quantity: 1, unit_price: 348.00, amount: 348.00}
+      subtotal: 2668.00
+      vat: 560.28
+      total: 3228.28
+
+  - id: D11
+    type: invoice
+    scan: light
+    fields:
+      invoice_number: INV-2026-1105
+      customer_id: C0008
+      customer_name: Northline Media
+      invoice_date: 2026-11-04
+      due_date: 2026-10-04  # wrong on the paper: due a month before it was issued
+      lines:
+        - {description: Starter plan seats, quantity: 20, unit_price: 12.00, amount: 240.00}
+      subtotal: 240.00
+      vat: 50.40
+      total: 290.40
+
+  - id: D12
+    type: invoice
+    scan: heavy
+    fields:
+      invoice_number: INV-2026-1106
+      customer_id: C0754
+      customer_name: Novabase Analytics
+      invoice_date: 2026-11-05
+      due_date: 2026-12-05
+      lines:
+        - {description: Business plan seats, quantity: 40, unit_price: 29.00, amount: 1160.00}
+        - {description: Priority support, quantity: 1, unit_price: 300.00, amount: 300.00}
+      subtotal: 1460.00
+      vat: 306.60
+      total: 1786.60  # wrong on the paper: 1460.00 + 306.60 = 1766.60

@@ -207,6 +207,17 @@ modules:
     skills: ["1.4", "3.3"]
     summary: A golden set, code checks, LLM-as-judge and an error-analysis loop — a score you track on every change.
 
+  - id: "18"
+    slug: 18-document-intelligence
+    title: Document intelligence with scripts
+    level: 1
+    hours: 4
+    status: ready
+    optional: true  # not on the core path: the course map draws it dashed
+    runtimes: [scripts]
+    skills: ["1.2", "1.4", "2.2"]
+    summary: "Optional, after 08: typed and scanned PDFs, OCR, schema-validated extraction, a confidence per field, human review and per-field evals."
+
   # ── Level 2 — Services and architecture ──────────────────────────────────────
   - id: "09"
     slug: 09-architecture

@@ -5,7 +5,7 @@ working on this repository. `CLAUDE.md` only points here.
 
 ## What this repo is
 
-A public, vendor-neutral training course: 18 modules (`modules/NN-slug/`) mapped to DeepLearning.AI's
+A public, vendor-neutral training course: 18 core modules plus optional ones (`modules/NN-slug/`; optional modules take the next free number, so the core ones are never renumbered) mapped to DeepLearning.AI's
 AI Engineering Skills Map. Each module has a `README.md` (the lesson) and usually a `lab/` folder (a
 self-contained, working reference: its own `pyproject.toml` + `uv.lock`, or a compose stack).
 

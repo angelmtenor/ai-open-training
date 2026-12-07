@@ -1,0 +1,7 @@
+# A small organisation edition used by tests/test_build_site.py (EDITIONS.md explains each key).
+title: Acme Cloud AI Academy
+tagline: The course, as Acme Cloud teaches it.
+repo_url: https://example.com/acme-cloud/ai-academy
+lang: es
+logo: logo.svg
+notes_title: En tu organización

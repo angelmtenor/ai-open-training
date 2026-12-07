@@ -115,6 +115,16 @@ Notes:
 
 Notes:
 
+### [18 — Document intelligence with scripts](https://github.com/angelmtenor/ai-open-training/blob/main/modules/18-document-intelligence/README.md)
+
+- [ ] `make compare` shows the same page read from its text layer and with OCR, and you can say why they differ
+- [ ] `make extract` sends D05, D06, D11 and D12 to review for the right reason
+- [ ] You reviewed the queue and `output/reviewed.yaml` has your corrections
+- [ ] `make eval` passes the gate, and you can read its calibration table
+- [ ] `make check` is green
+
+Notes:
+
 ## Level 2 — Services and architecture
 
 ### [09 — Architecture: from scripts to a system](https://github.com/angelmtenor/ai-open-training/blob/main/modules/09-architecture/README.md)
