@@ -1,5 +1,11 @@
 # AI Open Training
 
+> **About the name.** Part of the AI Open family: Platform, Training, Toolkit and Starter.
+> The family was first called AI Circus, a nod to Monty Python's Flying Circus, so the
+> repository paths and the `ai-circus` package keep that name.
+
+**Part of AI Open: open, governed AI, written for humans and agents.**
+
 **A hands-on path from an empty laptop to production AI systems.**
 
 <p align="center">
@@ -78,12 +84,14 @@ than 20 years of professional experience.
   many years he has built project scaffolds, Python packages, MLOps templates and coding standards,
   including AI-first ones such as `AGENTS.md`, so that teams and their agents start from a proven
   base.
-- **Open source.** He is the author of [AI Open Framework](https://github.com/angelmtenor/ai-circus-framework)
-  (a multi-tenant platform for ML, RAG and agentic GenAI with governance built in),
-  [ai-circus-template](https://github.com/angelmtenor/ai-circus-template) and
-  [ai-circus](https://github.com/angelmtenor/ai-circus).
+- **Open source.** He is the author of the rest of the AI Open family:
+  [AI Open Platform](https://github.com/angelmtenor/ai-circus-framework) (a multi-tenant platform
+  for ML, RAG and agentic GenAI with governance built in),
+  [AI Open Starter](https://github.com/angelmtenor/ai-circus-template) (the project template) and
+  [AI Open Toolkit](https://github.com/angelmtenor/ai-circus) (a compact reference backend and the
+  tool landscape).
 
-This course turns that experience into a learning path. When you finish it, AI Open Framework is
+This course turns that experience into a learning path. When you finish it, AI Open Platform is
 the natural next step: the same ideas at full scale, multi-tenant and governed, with dozens of
 scenarios.
 

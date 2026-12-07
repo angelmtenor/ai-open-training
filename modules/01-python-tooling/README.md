@@ -233,8 +233,9 @@ Everything in this lab, including the layout, Makefile, hooks, lint rules, confi
 the same in every project. A **scaffold** (project template) generates it in seconds, so each new
 project starts at the quality bar instead of working towards it.
 
-Generate a project from an open-source template that follows these conventions and adds more
-(Dockerfile, CI, security scanning, `AGENTS.md` for coding agents):
+Generate a project from [AI Open Starter](https://github.com/angelmtenor/ai-circus-template), an
+open-source template that follows these conventions and adds more (Dockerfile, CI, security
+scanning, `AGENTS.md` for coding agents):
 
 ```bash
 cd /tmp
@@ -275,5 +276,5 @@ want in every project?
 - [Python Packaging User Guide: src layout vs flat layout](https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/)
 - [The Twelve-Factor App](https://12factor.net/), especially config, logs and dev/prod parity
 - [Conventional Commits](https://www.conventionalcommits.org/) · [Semantic Versioning](https://semver.org/) · [Keep a Changelog](https://keepachangelog.com/)
-- [ai-circus](https://github.com/angelmtenor/ai-circus): a small reference backend that applies these conventions to
+- [AI Open Toolkit](https://github.com/angelmtenor/ai-circus): a small reference backend that applies these conventions to
   GenAI code, and a [landscape of tools beyond this course](https://github.com/angelmtenor/ai-circus/blob/main/reference/landscape.md#engineering-and-infrastructure)
